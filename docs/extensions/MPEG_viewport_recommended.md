@@ -31,7 +31,7 @@ Links a camera to timed recommended-viewport information.
 - Earlier pull request: [KhronosGroup/glTF#2203](https://github.com/KhronosGroup/glTF/pull/2203) — merged
 - Disposition: replace folder by link after community merge (Khronos step 7)
 - glTF-Community pull request: [#14](https://github.com/KhronosGroup/glTF-Community/pull/14) — awaiting review
-- Requested changes: Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693): a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797
+- Review comments: Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693): a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797
 - Next action: await further Khronos review of KhronosGroup/glTF-Community#14; no MPEG action pending
 - Procedure: [docs/khronos-submission.md](../khronos-submission.md)
 

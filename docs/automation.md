@@ -48,6 +48,14 @@ the workflows**: the assurance of the PR quality gate depends on them.
   (a branch-based Pages build from `/docs` would publish `docs/` without
   approval), and Actions disabled until the settings below are in place, or
   the immediate start of the workflows accepted explicitly;
+- trusted-base bootstrap of the PR quality gate: the gate runs its tools from
+  the base commit (see [Security](#security)), so on the pull request that
+  introduces `tools/` it fails closed ("tools/requirements.txt not found").
+  This is expected and is not worked around. How that first pull request is
+  merged, and how the gate is then confirmed to run on the next pull request,
+  is part of the deployment decision and is recorded with it. The gate, its
+  base-commit checkout and its fail-closed behaviour are not changed for the
+  bootstrap;
 - default workflow token permission "read"; GitHub Actions not allowed to
   create or approve pull requests;
 

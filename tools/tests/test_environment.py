@@ -272,6 +272,26 @@ class ContributorViews(unittest.TestCase):
         self.assertIn(env.COMMUNITY_PR.format(11), page)
         self.assertEqual(page.count("](extensions/"), len(REG["extensions"]))
 
+    def test_review_comment_kind_is_rendered_not_called_a_request(self):
+        kh = {"verified": "2026-12-13", "prefix": {"name": "MPEG", "state": "merged", "pr": 11,
+                                                   "url": env.COMMUNITY_PR.format(11)},
+              "submissions": [{"title": "t", "pr": 14, "url": env.COMMUNITY_PR.format(14), "state": "open",
+                               "review_state": "awaiting-review", "scope": "s",
+                               "reviews": [{"date": "2026-12-12", "url": "https://example.org/c", "topic": "x",
+                                            "kind": "suggestion", "comment": "Suggested y.", "status": "addressed"}]}],
+              "timeline": {"migration_deadline": None}, "guidance": []}
+        text = "\n".join(env.khronos_summary(kh))
+        self.assertIn("(suggestion): Suggested y.", text)
+        self.assertNotIn("change request", text)
+        kh["submissions"][0]["reviews"][0]["kind"] = "change-request"
+        self.assertIn("(formal change request)", "\n".join(env.khronos_summary(kh)))
+
+    def test_extension_page_labels_review_comments_by_review_state(self):
+        e = next(x for x in REG["extensions"] if (x.get("lifecycle") or {}).get("submission", {}).get("requested_changes"))
+        page = self.files[f"docs/extensions/{env.view_file(e)}"]
+        self.assertIn("- Review comments: ", page)
+        self.assertNotIn("- Requested changes: ", page)
+
 
 try:
     import markdown  # noqa: F401  (preview dependency; not installed in CI)

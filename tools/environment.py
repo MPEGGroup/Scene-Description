@@ -295,7 +295,10 @@ def extension_view(e, imp, today, root=ROOT):
         state = f" — {sub['review_state'].replace('-', ' ')}" if sub.get("review_state") else ""
         out.append(f"- glTF-Community pull request: [#{com['pr']}]({COMMUNITY_PR.format(com['pr'])}){state}")
         if sub.get("requested_changes"):
-            out.append(f"- Requested changes: {cell(sub['requested_changes'])}")
+            # Only a formal "changes requested" review is labelled as requested changes; other review comments
+            # (suggestions, questions) are not.
+            label = "Requested changes" if sub.get("review_state") == "changes-requested" else "Review comments"
+            out.append(f"- {label}: {cell(sub['requested_changes'])}")
         if sub.get("next_action"):
             out.append(f"- Next action: {cell(sub['next_action'])}")
     elif com.get("path"):
@@ -434,6 +437,8 @@ GUIDANCE_LABEL = {"resolved": "resolved", "under-review": "under review", "pendi
                   "under-discussion": "under discussion"}
 REVIEW_LABEL = {"open": "open", "response-prepared": "response prepared", "addressed": "addressed",
                 "declined": "declined"}
+REVIEW_KIND_LABEL = {"suggestion": "suggestion", "question": "question",
+                     "change-request": "formal change request"}
 
 
 def khronos_summary(kh):
@@ -451,7 +456,8 @@ def khronos_summary(kh):
                    f"{sub['review_state'].replace('-', ' ')}; {cell(sub.get('scope'))}."
                    + (f" Checks at {cell(sub.get('checks_at'))}: {checks}." if checks else ""))
         for rv in sub.get("reviews") or []:
-            out.append(f"  - Review {rv['date']} ([comment]({rv['url']})), {cell(rv['topic'])}: {cell(rv['request'])} "
+            out.append(f"  - Review comment {rv['date']} ([comment]({rv['url']})), {cell(rv['topic'])} "
+                       f"({REVIEW_KIND_LABEL[rv['kind']]}): {cell(rv['comment'])} "
                        f"Status: {REVIEW_LABEL[rv['status']]}." + (f" {cell(rv['response'])}" if rv.get("response") else ""))
     tl = kh["timeline"]
     out.append(f"- **Migration deadline:** {tl['migration_deadline'] or 'none in force'}. {cell(tl.get('note'))}")

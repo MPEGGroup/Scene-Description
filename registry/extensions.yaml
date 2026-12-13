@@ -144,8 +144,9 @@ extensions:
       package_validated:
         done: true
         evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
-          238 PASS, 0 FAIL, 10 NOT RUN (external links offline; runtime conformance), 2026-12-13; Khronos CI at 8f5d0ff: reuse-compliance-check,
-          Code style and file formatting, Prefix registrations and license/cla passed (2026-12-13)'
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
       community_pr_recorded:
         done: true
         evidence: register:community.pr = 14
@@ -342,8 +343,9 @@ extensions:
       package_validated:
         done: true
         evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
-          238 PASS, 0 FAIL, 10 NOT RUN (external links offline; runtime conformance), 2026-12-13; Khronos CI at 8f5d0ff: reuse-compliance-check,
-          Code style and file formatting, Prefix registrations and license/cla passed (2026-12-13)'
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
       community_pr_recorded:
         done: true
         evidence: register:community.pr = 14
@@ -540,8 +542,9 @@ extensions:
       package_validated:
         done: true
         evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
-          238 PASS, 0 FAIL, 10 NOT RUN (external links offline; runtime conformance), 2026-12-13; Khronos CI at 8f5d0ff: reuse-compliance-check,
-          Code style and file formatting, Prefix registrations and license/cla passed (2026-12-13)'
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
       community_pr_recorded:
         done: true
         evidence: register:community.pr = 14
@@ -736,8 +739,9 @@ extensions:
       package_validated:
         done: true
         evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
-          238 PASS, 0 FAIL, 10 NOT RUN (external links offline; runtime conformance), 2026-12-13; Khronos CI at 8f5d0ff: reuse-compliance-check,
-          Code style and file formatting, Prefix registrations and license/cla passed (2026-12-13)'
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
       community_pr_recorded:
         done: true
         evidence: register:community.pr = 14
@@ -932,8 +936,9 @@ extensions:
       package_validated:
         done: true
         evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
-          238 PASS, 0 FAIL, 10 NOT RUN (external links offline; runtime conformance), 2026-12-13; Khronos CI at 8f5d0ff: reuse-compliance-check,
-          Code style and file formatting, Prefix registrations and license/cla passed (2026-12-13)'
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
       community_pr_recorded:
         done: true
         evidence: register:community.pr = 14
@@ -1126,8 +1131,9 @@ extensions:
       package_validated:
         done: true
         evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
-          238 PASS, 0 FAIL, 10 NOT RUN (external links offline; runtime conformance), 2026-12-13; Khronos CI at 8f5d0ff: reuse-compliance-check,
-          Code style and file formatting, Prefix registrations and license/cla passed (2026-12-13)'
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
       community_pr_recorded:
         done: true
         evidence: register:community.pr = 14
@@ -1322,8 +1328,9 @@ extensions:
       package_validated:
         done: true
         evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
-          238 PASS, 0 FAIL, 10 NOT RUN (external links offline; runtime conformance), 2026-12-13; Khronos CI at 8f5d0ff: reuse-compliance-check,
-          Code style and file formatting, Prefix registrations and license/cla passed (2026-12-13)'
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
       community_pr_recorded:
         done: true
         evidence: register:community.pr = 14
@@ -1519,8 +1526,9 @@ extensions:
       package_validated:
         done: true
         evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
-          238 PASS, 0 FAIL, 10 NOT RUN (external links offline; runtime conformance), 2026-12-13; Khronos CI at 8f5d0ff: reuse-compliance-check,
-          Code style and file formatting, Prefix registrations and license/cla passed (2026-12-13)'
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
       community_pr_recorded:
         done: true
         evidence: register:community.pr = 14
@@ -1714,8 +1722,9 @@ extensions:
       package_validated:
         done: true
         evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
-          238 PASS, 0 FAIL, 10 NOT RUN (external links offline; runtime conformance), 2026-12-13; Khronos CI at 8f5d0ff: reuse-compliance-check,
-          Code style and file formatting, Prefix registrations and license/cla passed (2026-12-13)'
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
       community_pr_recorded:
         done: true
         evidence: register:community.pr = 14

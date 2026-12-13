@@ -48,8 +48,10 @@ submissions:
   - date: '2026-12-12'
     url: https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693
     topic: REUSE annotations
-    request: Leave the repository-level REUSE.toml unchanged; give each extension directory its own REUSE.toml with
-      paths relative to that directory, so that adding or removing an extension is adding or removing its folder.
+    kind: suggestion
+    comment: Suggested, with two options, leaving the repository-level REUSE.toml unchanged and giving each extension
+      directory its own REUSE.toml with paths relative to that directory, so that adding or removing an extension is
+      adding or removing its folder. Not a formal change request.
     response: 'Pushed 8f5d0ff from the official account (fast-forward of 13c7ac0): one REUSE.toml per extension
       directory, repository file restored to upstream, effective licensing of every file unchanged. Reply:
       https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797'

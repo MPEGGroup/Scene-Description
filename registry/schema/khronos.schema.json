@@ -58,12 +58,14 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["date", "url", "topic", "request", "status"],
+              "required": ["date", "url", "topic", "kind", "comment", "status"],
               "properties": {
                 "date": {"$ref": "#/$defs/date"},
                 "url": {"$ref": "#/$defs/url"},
                 "topic": {"type": "string"},
-                "request": {"type": "string"},
+                "kind": {"enum": ["suggestion", "question", "change-request"],
+                         "description": "change-request only for a formal GitHub review with changes requested"},
+                "comment": {"type": "string"},
                 "response": {"type": "string"},
                 "status": {"enum": ["open", "response-prepared", "addressed", "declined"]}
               }
