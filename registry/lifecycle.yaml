@@ -1,0 +1,260 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+#
+# PROPOSED lifecycle model for MPEG glTF extensions (docs/lifecycle.md).
+# Schema: registry/schema/lifecycle.schema.json. Evaluated by tools/lifecycle.py.
+#
+# The model is an operational aid. It does not replace a WG 3 decision: every
+# approval below is a record of a human decision taken elsewhere (WG 3 output
+# document, meeting decision, approval record of the submission gate). No
+# automated workflow may add an approval or advance a stage.
+lifecycle_version: 1
+status: proposed
+
+dimensions:
+  mpeg_approval:
+    description: ISO stage of the WG 3 text that contains the identifier (N1835 3.2, Stage 3).
+    values: [none, tuc, wd, cd, dis, fdis, published]
+  publication:
+    description: Publication state (docs/publication.md).
+    values: [restricted, eligible, public-package]
+  khronos:
+    description: Khronos state. legacy-* refer to KhronosGroup/glTF, the others to KhronosGroup/glTF-Community.
+    values: [none, legacy-open, legacy-merged, candidate, ready, submitted, changes-requested, merged]
+  implementation:
+    description: Reference implementation state (ISO/IEC 23090-24; N1835 5.1, 5.3).
+    values: [none, tracking, path-agreed, available, verified, null]  # null = not evidenced
+  conformance:
+    description: Conformance material state (ISO/IEC 23090-24).
+    values: [none, planned, in-progress, evidence, published, null]
+  validator:
+    description: Validator coverage (N1835 3.6 Stage 6).
+    values: [none, tracking, rules, upstream, null]
+
+roles:
+  wg3: ISO/IEC JTC 1/SC 29/WG 3 (meeting decision or output document)
+  convenor: WG 3 convenor
+  bog-chair: Scene Description break-out group chair
+  editor: Project editor of ISO/IEC 23090-14 or 23090-24
+  extension-coordinator: Extension coordinator assigned by WG 3
+  register-maintainer: Maintainer of registry/ (designated by the WG 3 leadership)
+  gate-approver: Approver of the submission and publication gate (docs/submission-approval-gate.md)
+  liaison-officer: Responsible for the MPEG-Khronos liaison process
+
+# Checklist items. 'source' cites the requirement (registry/requirements.yaml ids
+# start with the source document). 'evidence' says what the evidence field holds.
+checklist:
+  proposal_issue:
+    text: Proposal recorded in a technology-proposal issue or MPEG input contribution
+    evidence: issue number or m-number
+    source: [N1835-3.6]
+  use_case:
+    text: Use case, scope and dependencies described
+    evidence: issue or contribution
+    source: [N1835-3.6, N1835-5.1]
+  overlap_analysis:
+    text: Overlap analysis against ratified and in-development Khronos, MPEG and external extensions completed and its result stated
+    evidence: issue field or contribution
+    source: [N1835-3.8]
+  coordinator_assigned:
+    text: Extension coordinator assigned (name is published only when WG 3 publishes it)
+    evidence: WG 3 decision reference
+    source: [N1835-3.6, N1835-3.2]
+  required_content:
+    text: Schema, semantics, presentation-engine processing model and conformance requirements available
+    evidence: contribution or document reference
+    source: [N1835-5.1]
+  naming_rules:
+    text: Name follows the extension principles (prefix, case, structure) or a WG 3-approved exception is recorded
+    evidence: tool output or decision reference
+    source: [N1835-5.2]
+  schema_text_sync:
+    text: Extension schema and normative draft synchronised; examples and expected processing behaviour added
+    evidence: commit or document reference
+    source: [N1835-3.6]
+  one_meeting_deliverables:
+    text: One-meeting deliverables provided (valid example, expected behaviour, dependency information, validator tracking issue) or missing items recorded with a WG 3 decision
+    evidence: links or decision reference
+    source: [N1835-5.3]
+  iso_snapshot_tag:
+    text: Immutable tag identifying edition, amendment and ISO stage created for the approved text and schemas
+    evidence: tag name and commit
+    source: [N1835-3.6]
+  consistency_checks:
+    text: Required consistency checks passed (name and case, edition references, Khronos dependencies, required/optional semantics, examples validate, software and validator states recorded, superseded items marked)
+    evidence: tool output
+    source: [N1835-3.6]
+  publication_basis:
+    text: Publication basis recorded (ISO-published, public repository or WG 3 authorisation)
+    evidence: registry field publication.identifier_basis
+    source: [N1835-3.6, N1891-07]
+  public_package:
+    text: Public package with normative-reference metadata, implementation status, test assets, known limitations, and approved content distinguished from exploratory material
+    evidence: path or commit in the MPEG public repository
+    source: [N1835-3.6]
+  licence_metadata:
+    text: ISO/IEC copyright notice and licence information represented; no licence stated unless verified
+    evidence: tool output (check_reuse.py, mpeg_ext_validate.py)
+    source: [N1835-3.2, m78838-5-03, N1891-07]
+  prefix_registered:
+    text: MPEG prefix registered in KhronosGroup/glTF-Community
+    evidence: glTF-Community pull request
+    source: [m78838-2-04, m78838-6-02]
+  cla_accepted:
+    text: Community Hosting CLA accepted for the submitting identity (external dependency, not a technical gap)
+    evidence: CLA status reference
+    source: [N1835-3.7, m78838-2-08, N1891-06]
+  package_validated:
+    text: Package validated (tools/mpeg_ext_validate.py, 0 failures) against the pinned baseline
+    evidence: validation report reference
+    source: [N1835-3.6]
+  legacy_disposition:
+    text: Relation to legacy KhronosGroup/glTF pull requests and folders recorded
+    evidence: registry field khronos_legacy.disposition
+    source: [m78838-5-13]
+  community_pr_recorded:
+    text: glTF-Community pull request recorded in the register (registry field community.pr)
+    evidence: pull request number
+    source: [N1835-3.6, N1835-3.7]
+  review_tracking:
+    text: Review state, requested changes, effect on the ISO/IEC text and next MPEG action recorded
+    evidence: issue reference
+    source: [N1835-3.7]
+  hosted_location:
+    text: Hosted location recorded; replaced submissions marked superseded with a link to the successor
+    evidence: path in KhronosGroup/glTF-Community
+    source: [N1835-3.6]
+  two_meeting_deliverables:
+    text: Two-meeting deliverables provided (reference implementation or agreed path, positive and negative validation cases, test-scenario evidence, implementation-status update) or missing items recorded with a WG 3 decision
+    evidence: links or decision reference
+    source: [N1835-5.3]
+  validator_rules:
+    text: Validator rules with positive and negative cases available
+    evidence: link
+    source: [N1835-3.6]
+
+# Approval gates. Each is a human decision; the register only records it.
+approvals:
+  wg3-tuc:
+    text: WG 3 accepts the technology into the Technologies under Consideration
+    role: wg3
+    record: MPEG input contribution disposition or WG 3 output document
+  wg3-wd:
+    text: WG 3 decides to move the technology into a WD or amendment text
+    role: wg3
+    record: WG 3 output document
+  wg3-stage:
+    text: WG 3 approves the text at an ISO stage (DIS/DAM, FDIS/FDAM) or ISO publishes it
+    role: wg3
+    record: WG 3 output document or ISO/IEC publication
+  publication-gate:
+    text: Publication approved after the publication check (docs/submission-approval-gate.md)
+    role: gate-approver
+    record: approval record
+  submission-gate:
+    text: External submission approved (docs/submission-approval-gate.md)
+    role: gate-approver
+    record: approval record
+  wg3-maintenance:
+    text: WG 3 confirms that the extension is in maintenance (deliverables complete)
+    role: wg3
+    record: WG 3 output document or meeting decision
+  wg3-supersede:
+    text: WG 3 decides that the entry is superseded or withdrawn
+    role: wg3
+    record: WG 3 output document
+
+# Stages in order. 'requires' lists what must hold to ENTER the stage; the
+# requirements of all earlier stages remain required (cumulative), except
+# items listed under an entry's lifecycle.grandfathered with a reason.
+stages:
+  - id: proposed
+    title: Proposed
+    description: A technology proposal has been raised.
+    source: [N1835-3.6]
+    requires:
+      checklist: [proposal_issue]
+  - id: tuc
+    title: Technology under Consideration
+    description: Maintained in the TuC until the required information is sufficiently complete.
+    source: [N1835-3.6, N1835-5.1]
+    requires:
+      checklist: [use_case, overlap_analysis, coordinator_assigned]
+      approvals: [wg3-tuc]
+      dimensions: {mpeg_approval: [tuc, wd, cd, dis, fdis, published]}
+  - id: development
+    title: MPEG development
+    description: In a WD or amendment text; one development branch per feature.
+    source: [N1835-3.6, N1835-5.1, N1835-5.3]
+    requires:
+      checklist: [required_content, naming_rules, schema_text_sync]
+      approvals: [wg3-wd]
+      dimensions: {mpeg_approval: [wd, cd, dis, fdis, published]}
+      fields: [incorporated_meeting]
+  - id: mpeg-approved
+    title: MPEG approval and ISO snapshot
+    description: Text approved at an ISO stage; immutable snapshot tagged.
+    source: [N1835-3.6]
+    requires:
+      checklist: [one_meeting_deliverables, iso_snapshot_tag, consistency_checks]
+      approvals: [wg3-stage]
+      dimensions: {mpeg_approval: [dis, fdis, published]}
+  - id: published
+    title: Public MPEG publication
+    description: Package published in the MPEG public repository.
+    source: [N1835-3.6]
+    requires:
+      checklist: [publication_basis, public_package, licence_metadata]
+      approvals: [publication-gate]
+      dimensions: {publication: [public-package]}
+  - id: khronos-submitted
+    title: Khronos submission
+    description: Pull request open in KhronosGroup/glTF-Community.
+    source: [N1835-3.6, N1835-3.7, N1891-06]
+    requires:
+      checklist: [prefix_registered, cla_accepted, package_validated, legacy_disposition, community_pr_recorded, review_tracking]
+      approvals: [submission-gate]
+      dimensions: {khronos: [submitted, changes-requested, merged]}
+      fields: [submission.pr_url, submission.submitted, submission.submitter, submission.cla.status]
+  - id: khronos-hosted
+    title: Hosted by Khronos
+    description: Merged in KhronosGroup/glTF-Community.
+    source: [N1835-3.6]
+    requires:
+      checklist: [hosted_location]
+      dimensions: {khronos: [merged]}
+  - id: maintained
+    title: Maintenance
+    description: Implementation, validation and conformance deliverables complete; changes follow docs/maintenance.md.
+    source: [N1835-3.6, N1835-5.3]
+    requires:
+      checklist: [two_meeting_deliverables, validator_rules]
+      approvals: [wg3-maintenance]
+      dimensions: {implementation: [available, verified], conformance: [evidence, published], validator: [rules, upstream]}
+
+terminal:
+  - id: superseded
+    title: Superseded
+    requires: {approvals: [wg3-supersede], fields: [superseded_by]}
+  - id: withdrawn
+    title: Withdrawn
+    requires: {approvals: [wg3-supersede]}
+
+transitions:
+  forward: next stage only; no stage may be skipped
+  backward: allowed to any earlier stage with a WG 3 decision recorded in 'approvals' (gate wg3-stage or wg3-tuc), e.g. return to TuC after a missing deliverable (N1835-5.3)
+  terminal: allowed from any stage with gate wg3-supersede
+  blocked: while lifecycle.blocked is set, no forward transition is allowed
+
+blocked_reasons:
+  normative-discrepancy: The ISO/IEC text, the schema and the repository disagree; needs a WG 3 decision or a maintenance action.
+  external-dependency: Repository, CLA, licensing or infrastructure issue (N1835-3.7). Not a technical gap of the extension.
+  decision-pending: A recorded decision (WG 3, coordinator or Khronos review) is open.
+  missing-deliverable: A delivery obligation is overdue (N1835-5.3); WG 3 decides to retain, return to TuC, defer or remove.
+
+# Readiness shown on the dashboard (computed by tools/lifecycle.py).
+readiness:
+  blocked: lifecycle.blocked is set
+  ready: every requirement of the next stage holds except its approvals (a human decision is the only thing missing)
+  in-progress: requirements of the next stage are open
+  complete: stage maintained, superseded or withdrawn

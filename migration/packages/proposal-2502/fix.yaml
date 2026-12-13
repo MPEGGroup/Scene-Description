@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+# Class C proposal (technical compatibility); requires a WG 3 decision.
+message: |-
+  PROPOSAL (class C): MPEG_haptic_material texture $ref to the renamed glTF core schema
+
+  KhronosGroup/glTF #2711 (af9ae986, 2026-11-16) renamed textureInfo.schema.json
+  to material.textureInfo.schema.json. Old and new core files differ only in
+  $id, title and descriptions; the constraints are identical. The reference
+  string is updated; no MPEG constraint changes. Requires glTF core >= af9ae986.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+transforms:
+- id: C-ref-textureInfo
+  category: C
+  schema: true
+  type: replace
+  old: '"$ref": "textureInfo.schema.json"'
+  new: '"$ref": "material.textureInfo.schema.json"'
+  files:
+  - extensions/MPEG/MPEG_haptic_material/schema/MPEG_haptic_material.material.texture.schema.json
+  expected_total: 1
+  description: core schema renamed in KhronosGroup/glTF#2711; constraints identical (see the package record)

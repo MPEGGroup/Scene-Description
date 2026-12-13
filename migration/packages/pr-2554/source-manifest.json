@@ -1,0 +1,28 @@
+[
+  {
+    "source_repo": "MPEGGroup/glTF (rel/MPEG_material_stereo, KhronosGroup/glTF#2554)",
+    "commit": "527a1b59d1c9f2bab4bbdc41449b9b5f05e4b6aa",
+    "source_path": "extensions/2.0/Vendor/MPEG_material_stereo/README.md",
+    "source_git_blob": "9dd390d675c60f5381a7a13d3f32ac32b0bd04ed",
+    "source_sha256": "b63c4395595ccfe1c59043cf7c1fceebade72d347d8dc1f840183ba9c62fe21a",
+    "source_bytes": 5872,
+    "destination": "extensions/MPEG/MPEG_material_stereo/README.md",
+    "destination_sha256": "ad59b84a479ef9137930ede109613b2e1b0e2ea503fc6b9fb61490e83a7e075a",
+    "destination_git_blob": "b83aa51fa63454d95e94b9b19b072aa7432204a2",
+    "byte_identical": false,
+    "kind": "md"
+  },
+  {
+    "source_repo": "MPEGGroup/glTF (rel/MPEG_material_stereo, KhronosGroup/glTF#2554)",
+    "commit": "527a1b59d1c9f2bab4bbdc41449b9b5f05e4b6aa",
+    "source_path": "extensions/2.0/Vendor/MPEG_material_stereo/schema/MPEG_material_stereo.schema.json",
+    "source_git_blob": "42495d8aa64fb46420becb6f65dfa1f71b0129e4",
+    "source_sha256": "68f9c68f217ff12131eaa7116dec7444a0f957ee58186272825ea2bc0105ec24",
+    "source_bytes": 1665,
+    "destination": "extensions/MPEG/MPEG_material_stereo/schema/MPEG_material_stereo.schema.json",
+    "destination_sha256": "76af258396b7733a85d98fe2de9b32162b41d5b98259037a82128fc52ad2d283",
+    "destination_git_blob": "ed308bdbd8108caa3ed0e1a7c2958ceabfe879ca",
+    "byte_identical": false,
+    "kind": "json"
+  }
+]

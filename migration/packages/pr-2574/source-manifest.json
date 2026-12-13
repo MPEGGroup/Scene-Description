@@ -1,0 +1,54 @@
+[
+  {
+    "source_repo": "MPEGGroup/glTF (rel/MPEG_node_avatar, KhronosGroup/glTF#2574)",
+    "commit": "cfe552c07dd71fe7d7465c10bda83aea306bc0a6",
+    "source_path": "extensions/2.0/Vendor/MPEG_node_avatar/README.md",
+    "source_git_blob": "0c9916ee9e465fb51f4a48ed9c4e5ae2c385f912",
+    "source_sha256": "54f63144547d38fdd9d04bbcce09b50cefc0cd21cbe58da21928e5625f28622f",
+    "source_bytes": 8650,
+    "destination": "extensions/MPEG/MPEG_node_avatar/README.md",
+    "destination_sha256": "d2d3f3bbc1340da3b7250f0c48a169c195d1d5a4abb3b30b542114cb45ceff63",
+    "destination_git_blob": "8809ea0bbe8a8f24e5c4ebab54fe719912a17324",
+    "byte_identical": false,
+    "kind": "md"
+  },
+  {
+    "source_repo": "MPEGGroup/glTF (rel/MPEG_node_avatar, KhronosGroup/glTF#2574)",
+    "commit": "cfe552c07dd71fe7d7465c10bda83aea306bc0a6",
+    "source_path": "extensions/2.0/Vendor/MPEG_node_avatar/figures/pipeline.png",
+    "source_git_blob": "c6b506e04b4d29a7b2ed2bd506f68cf248a9149a",
+    "source_sha256": "dfcafa3639e456376312e79c9b7815d694cef8342592fc7c008465f338e15b13",
+    "source_bytes": 15310,
+    "destination": "extensions/MPEG/MPEG_node_avatar/figures/pipeline.png",
+    "destination_sha256": "dfcafa3639e456376312e79c9b7815d694cef8342592fc7c008465f338e15b13",
+    "destination_git_blob": "c6b506e04b4d29a7b2ed2bd506f68cf248a9149a",
+    "byte_identical": true,
+    "kind": "png"
+  },
+  {
+    "source_repo": "MPEGGroup/glTF (rel/MPEG_node_avatar, KhronosGroup/glTF#2574)",
+    "commit": "cfe552c07dd71fe7d7465c10bda83aea306bc0a6",
+    "source_path": "extensions/2.0/Vendor/MPEG_node_avatar/schema/MPEG_node_avatar.mapping.schema.json",
+    "source_git_blob": "b5856420d33e1eb8cce6af4fbe9557fdb0126115",
+    "source_sha256": "37026decf0a38aad43d5fc734a17c8933321c9a0fc930f398cba61ecb3fc2d32",
+    "source_bytes": 468,
+    "destination": "extensions/MPEG/MPEG_node_avatar/schema/MPEG_node_avatar.mapping.schema.json",
+    "destination_sha256": "7c50f8fbd17fb0993b4f83551e492c889d4faf6a8b8f328eaa1462c890ab6f8d",
+    "destination_git_blob": "cf49d6bdd70434f9d4baf086e070d7bfd9600e6c",
+    "byte_identical": false,
+    "kind": "json"
+  },
+  {
+    "source_repo": "MPEGGroup/glTF (rel/MPEG_node_avatar, KhronosGroup/glTF#2574)",
+    "commit": "cfe552c07dd71fe7d7465c10bda83aea306bc0a6",
+    "source_path": "extensions/2.0/Vendor/MPEG_node_avatar/schema/MPEG_node_avatar.schema.json",
+    "source_git_blob": "5759c9e3c32f6f586e1af744b168f96deae105ed",
+    "source_sha256": "d5fddfd5675122c19d00148190a5028e4b8306254cedf301037dd4f7d2ed285e",
+    "source_bytes": 560,
+    "destination": "extensions/MPEG/MPEG_node_avatar/schema/MPEG_node_avatar.schema.json",
+    "destination_sha256": "5f129bc3821873d566302b040b0b6a56d6ab35d80d9ba5ce4483d431439d6266",
+    "destination_git_blob": "b1d9ec8253e77229502833cfc002e144f8885ea9",
+    "byte_identical": false,
+    "kind": "json"
+  }
+]

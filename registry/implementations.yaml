@@ -1,0 +1,2270 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+#
+# PROPOSED implementation evidence per register entry. Schema: registry/schema/implementations.schema.json.
+# Rules: tools/environment.py (docstring). Generated views: docs/implementations.md, docs/extensions/.
+# MPEG deliverables (providers iso, mpeg-gitlab, mpeg-github) are kept apart from external implementation
+# experience (5g-mag, other). External evidence is never MPEG reference software or proof of conformance.
+# Initial content 2026-12-11: ISO/IEC 23090-14 and 23090-24 public electronic inserts (read, not executed),
+# MPEGGroup/glTF-Validator PR 1, and a read-only audit of the public 5G-MAG Reference Tools repositories.
+# The live MPEG GitLab was not accessible to this audit; nothing here is 'verified' from it.
+evidence_version: 0.1-proposed
+verified: '2026-12-11'
+entries:
+- id: 0
+  identifier: MPEG_accessor_timed
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_accessor_timed/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_accessor_timed*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/gltf/timedaccessor.py (unit test present)
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_extensions/MPEG_accessor_timed/mpeg_accessor_timed.dart
+    verified: '2026-12-11'
+  - category: conformance-validator
+    provider: mpeg-github
+    status: in-review
+    name: MPEGGroup/glTF-Validator pull request 1
+    version: e779804
+    edition: ISO/IEC 23090-14 (not stated)
+    url: https://github.com/MPEGGroup/glTF-Validator/pull/1
+    source: 'PR files: implementation and unit test for the identifier'
+    verified: '2026-12-11'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145
+    source: Extensions.cs; Schema/AccessorExtension.cs
+    verified: '2026-12-11'
+    notes: Constant AccessorTimed + import case.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime partial (immutable=false unsupported); header (timestamp_delta, count) since v1.2.0-rc1. Runtime
+      code lives in rt-xr-gITFast; device behaviour not verified by this audit.
+  - category: authoring-tool
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-blender-exporter
+    version: 8c55d75 (main; latest release v1.1.0)
+    edition: undated ISO/IEC 23090-14
+    url: https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_media.py
+    source: exp/mpeg_media.py
+    verified: '2026-12-11'
+    notes: Writes MPEG_accessor_timed on timed accessors.
+  - category: external-content
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-content
+    version: 6c04a78 (main)
+    edition: 'ISO/IEC 23090-14:2024(E) (PRs #41, #47)'
+    url: https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf
+    source: TV/scene.gltf, video/scene-video-header.gltf
+    verified: '2026-12-11'
+    notes: '22 scene(s) on main list it in extensionsUsed. Header test scenes added by PR #47.'
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: ACC-002..006, TEX-002, SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  - category: external-validator
+    provider: 5g-mag
+    status: in-review
+    name: '5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)'
+    version: c7a14ca
+    edition: undated ISO/IEC 23090-14 (clause numbers per commit)
+    url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_accessor_timed/mpeg_accessor_timed.dart
+    source: lib/src/ext/MPEG_accessor_timed/
+    verified: '2026-12-11'
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Buffer/header/immutable
+      checks.'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-maf-native
+    version: e21d046 (main; release tag '7' = 28c0125)
+    edition: ISO/IEC 23090-14:2024 (code comments); README links edition 1
+    url: https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/subprojects/avpipeline/include/Decoder.hpp
+    source: subprojects/avpipeline/include/Decoder.hpp
+    verified: '2026-12-11'
+    notes: Timed accessor information header written by the pipeline (comment marks an implementation convention).
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 1
+  identifier: MPEG_animation_timing
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_animation_timing/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_animation_timing*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier not found in reference-v3.0
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab reference software was not audited and may contain later work.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_extensions/MPEG_animation_timing/mpeg_animation_timing.dart
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78
+    source: MpegAnimationTimingController.cs; MpegSceneExtensionsRuntime.cs
+    verified: '2026-12-11'
+    notes: Checks BYTE SCALAR accessor.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime full; device-test scene not in rt-xr-content. Runtime code lives in rt-xr-gITFast; device
+      behaviour not verified by this audit.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: ANIM-001, SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 2
+  identifier: MPEG_audio_spatial
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_audio_spatial/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_audio_spatial*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/gltf/spatialaudio.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: conformance-assets
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 assets
+    version: assets-1.0
+    edition: ISO/IEC 23090-14
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: archive entry MPEG_audio_spatial/testAssetsAudioSourceObject.zip
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145
+    source: Extensions.cs; Schema/MpegAudioSpatial.cs; Mpeg/Media/SpatialAudioSource.cs
+    verified: '2026-12-11'
+    notes: Constant SpatialAudio + import case.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing partial, runtime partial (HOA silent, clusters not read). Runtime code lives in rt-xr-gITFast; device behaviour
+      not verified by this audit.
+  - category: authoring-tool
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-blender-exporter
+    version: 8c55d75 (main; latest release v1.1.0)
+    edition: undated ISO/IEC 23090-14
+    url: https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_audio_source.py
+    source: exp/mpeg_audio_source.py
+    verified: '2026-12-11'
+    notes: Writes MPEG_audio_spatial sources.
+  - category: external-content
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-content
+    version: 6c04a78 (main)
+    edition: 'ISO/IEC 23090-14:2024(E) (PRs #41, #47)'
+    url: https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf
+    source: TV/scene.gltf, gravity/gravity.gltf
+    verified: '2026-12-11'
+    notes: 18 scene(s) on main list it in extensionsUsed.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: AUD-001..005, SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  gaps: []
+- id: 3
+  identifier: MPEG_buffer_circular
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_buffer_circular/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_buffer_circular*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/gltf/circularbuffer.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_extensions/MPEG_buffer_circular/mpeg_buffer_circular.dart
+    verified: '2026-12-11'
+  - category: conformance-validator
+    provider: mpeg-github
+    status: in-review
+    name: MPEGGroup/glTF-Validator pull request 1
+    version: e779804
+    edition: ISO/IEC 23090-14 (not stated)
+    url: https://github.com/MPEGGroup/glTF-Validator/pull/1
+    source: 'PR files: implementation and unit test for the identifier'
+    verified: '2026-12-11'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145
+    source: Extensions.cs; Schema/BufferExtensions.cs
+    verified: '2026-12-11'
+    notes: Constant BufferCircular + import case.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime full; tracks mapping and frame count since v1.2.0-rc1. Runtime code lives in rt-xr-gITFast;
+      device behaviour not verified by this audit.
+  - category: authoring-tool
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-blender-exporter
+    version: 8c55d75 (main; latest release v1.1.0)
+    edition: undated ISO/IEC 23090-14
+    url: https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_media.py
+    source: exp/mpeg_media.py
+    verified: '2026-12-11'
+    notes: Writes MPEG_buffer_circular.
+  - category: external-content
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-content
+    version: 6c04a78 (main)
+    edition: 'ISO/IEC 23090-14:2024(E) (PRs #41, #47)'
+    url: https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf
+    source: TV/scene.gltf, video/scene.gltf
+    verified: '2026-12-11'
+    notes: 22 scene(s) on main list it in extensionsUsed.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: BUF-001..004, ACC-005, SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  - category: external-validator
+    provider: 5g-mag
+    status: in-review
+    name: '5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)'
+    version: c7a14ca
+    edition: undated ISO/IEC 23090-14 (clause numbers per commit)
+    url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart
+    source: lib/src/ext/MPEG_buffer_circular/
+    verified: '2026-12-11'
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. uri/tracks/size
+      checks.'
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 4
+  identifier: MPEG_media
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_media/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_media*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/__init__.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_data_access/mpeg_resource_loader.dart
+    verified: '2026-12-11'
+  - category: conformance-validator
+    provider: mpeg-github
+    status: in-review
+    name: MPEGGroup/glTF-Validator pull request 1
+    version: e779804
+    edition: ISO/IEC 23090-14 (not stated)
+    url: https://github.com/MPEGGroup/glTF-Validator/pull/1
+    source: 'PR files: implementation and unit test for the identifier'
+    verified: '2026-12-11'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145
+    source: Extensions.cs; Mpeg/MPEGGltfImport.cs; Mpeg/Media/*
+    verified: '2026-12-11'
+    notes: Constant Media + import case; media handled in Mpeg/Media (MediaImport, MediaPlayer).
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime partial (endTimeOffset ignored). Runtime code lives in rt-xr-gITFast; device behaviour not
+      verified by this audit.
+  - category: authoring-tool
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-blender-exporter
+    version: 8c55d75 (main; latest release v1.1.0)
+    edition: undated ISO/IEC 23090-14
+    url: https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_media.py
+    source: exp/mpeg_media.py
+    verified: '2026-12-11'
+    notes: Writes MPEG_media with buffer/accessor chain; required=True.
+  - category: external-content
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-content
+    version: 6c04a78 (main)
+    edition: 'ISO/IEC 23090-14:2024(E) (PRs #41, #47)'
+    url: https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf
+    source: TV/scene.gltf, studio_apartment/studio_apartment.gltf, video/*
+    verified: '2026-12-11'
+    notes: 22 scene(s) on main list it in extensionsUsed.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: EXT-003, MEDIA-001..004, SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested. PDF governs per tool table.
+  - category: external-validator
+    provider: 5g-mag
+    status: in-review
+    name: '5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)'
+    version: c7a14ca
+    edition: undated ISO/IEC 23090-14 (clause numbers per commit)
+    url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_media/mpeg_media.dart
+    source: lib/src/ext/MPEG_media/
+    verified: '2026-12-11'
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Root-only
+      placement and autoplayGroup integer fixes.'
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-maf-native
+    version: e21d046
+    edition: ISO/IEC 23090-14:2024 (code comments); README links edition 1
+    url: https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/README.md
+    source: README.md
+    verified: '2026-12-11'
+    notes: README states the MAF serves MPEG_media/MPEG_buffer_circular/MPEG_accessor_timed; no identifier string in C++ sources
+      for MPEG_media.
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 5
+  identifier: MPEG_mesh_linking
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_mesh_linking/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_mesh_linking*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: claimed
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: listed as supported in the README; identifier not found in the code
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab reference software was not audited and may contain later work.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_extensions/MPEG_mesh_linking/mpeg_mesh_linking.dart
+    verified: '2026-12-11'
+  - category: conformance-assets
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 assets
+    version: assets-1.0
+    edition: ISO/IEC 23090-14
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: archive entry mesh_linking_dataset/
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78
+    source: MpegMeshLinkingController.cs; MpegSceneExtensionsRuntime.cs
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime partial; morph weights untested. Runtime code lives in rt-xr-gITFast; device behaviour not
+      verified by this audit.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: MESH-001..004, SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  gaps: []
+- id: 6
+  identifier: MPEG_scene_dynamic
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_scene_dynamic/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_scene_dynamic*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier not found in reference-v3.0
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab reference software was not audited and may contain later work.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78
+    source: MpegSceneDynamicController.cs; MpegSceneExtensionsRuntime.cs
+    verified: '2026-12-11'
+    notes: JSON patches from a 'mett' track; partial rebuild.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime partial; no reference content. Runtime code lives in rt-xr-gITFast; device behaviour not verified
+      by this audit.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: EXT-003 (scenes), SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested. No specific semantic rule.
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 7
+  identifier: MPEG_texture_video
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_texture_video/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_texture_video*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/gltf/texture.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_extensions/MPEG_texture_video/mpeg_texture_video.dart
+    verified: '2026-12-11'
+  - category: conformance-validator
+    provider: mpeg-github
+    status: in-review
+    name: MPEGGroup/glTF-Validator pull request 1
+    version: e779804
+    edition: ISO/IEC 23090-14 (not stated)
+    url: https://github.com/MPEGGroup/glTF-Validator/pull/1
+    source: 'PR files: implementation and unit test for the identifier'
+    verified: '2026-12-11'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145
+    source: Extensions.cs; Schema/MpegTextureVideo.cs; Mpeg/Media/VideoTexture.cs
+    verified: '2026-12-11'
+    notes: Constant TextureVideo + import case.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime partial (UNSIGNED_BYTE only). Runtime code lives in rt-xr-gITFast; device behaviour not verified
+      by this audit.
+  - category: authoring-tool
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-blender-exporter
+    version: 8c55d75 (main; latest release v1.1.0)
+    edition: undated ISO/IEC 23090-14
+    url: https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_video_texture.py
+    source: exp/mpeg_video_texture.py
+    verified: '2026-12-11'
+    notes: README notes format assumed sRGB.
+  - category: external-content
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-content
+    version: 6c04a78 (main)
+    edition: 'ISO/IEC 23090-14:2024(E) (PRs #41, #47)'
+    url: https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf
+    source: TV/scene.gltf, ar-video-plane/ar-video-plane-floor.gltf
+    verified: '2026-12-11'
+    notes: 17 scene(s) on main list it in extensionsUsed.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: TEX-001..003, SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  - category: external-validator
+    provider: 5g-mag
+    status: in-review
+    name: '5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)'
+    version: c7a14ca
+    edition: undated ISO/IEC 23090-14 (clause numbers per commit)
+    url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_texture_video/mpeg_texture_video.dart
+    source: lib/src/ext/MPEG_texture_video/
+    verified: '2026-12-11'
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Accessor
+      must be timed; format/type match.'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-maf-native
+    version: e21d046 (main; release tag '7' = 28c0125)
+    edition: ISO/IEC 23090-14:2024 (code comments); README links edition 1
+    url: https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/subprojects/maf/include/maf.hpp
+    source: subprojects/maf/include/maf.hpp
+    verified: '2026-12-11'
+    notes: Texture formats incl. YCbCr VkFormat values beyond the clause 6.2 IDL.
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 8
+  identifier: MPEG_viewport_recommended
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_viewport_recommended/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_viewport_recommended*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/__init__.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_extensions/MPEG_viewport_recommended/mpeg_viewport_recommended.dart
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78
+    source: MpegViewportRecommendedController.cs; MpegSceneExtensionsRuntime.cs
+    verified: '2026-12-11'
+    notes: SetUpViewports.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime full, not device-tested; no timed test file. Runtime code lives in rt-xr-gITFast; device behaviour
+      not verified by this audit.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: VIEW-001..003, SCHEMA-TEXT'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested. Tool reports schema (viewports array) vs Table 19 (single viewport) as SCHEMA-TEXT
+      info.
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 9
+  identifier: MPEG_anchor
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_anchor/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025/Amd 1 electronic insert
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/
+    source: ISO Standards Maintenance Portal directory listing (MPEG_anchor.anchor.schema.json)
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/__init__.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_extensions/MPEG_anchor/mpeg_anchor.dart
+    verified: '2026-12-11'
+  - category: conformance-assets
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 assets
+    version: assets-1.0
+    edition: ISO/IEC 23090-14
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: archive entry anchor/testAssetsAnchor.zip
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145
+    source: Extensions.cs; Mpeg/Anchoring/*
+    verified: '2026-12-11'
+    notes: All 8 trackable types have classes; MARKER_3D and APPLICATION runtime missing per status doc.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: 'Parsing yes, runtime partial; AR demo of PR #126 (slides) uses a floor-anchored video scene. Runtime code lives
+      in rt-xr-gITFast; device behaviour not verified by this audit.'
+  - category: authoring-tool
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-blender-exporter
+    version: 8c55d75 (main; latest release v1.1.0)
+    edition: undated ISO/IEC 23090-14
+    url: https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_anchor.py
+    source: exp/mpeg_anchor.py
+    verified: '2026-12-11'
+    notes: Anchors defined in Blender (v1.1.0 release notes).
+  - category: external-content
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-content
+    version: 6c04a78 (main)
+    edition: 'ISO/IEC 23090-14:2024(E) (PRs #41, #47)'
+    url: https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/anchoring/anchorTest_floor_n.gltf
+    source: anchoring/anchorTest_floor_n.gltf, anchoring/*, awards/*_anchoring.gltf, ar-video-plane/*
+    verified: '2026-12-11'
+    notes: 29 scene(s) on main list it in extensionsUsed.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: ANC-001..008, REPO-CONFLICT, SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested. Repository governs per tool table.
+  - category: example
+    provider: iso
+    status: not-found
+    name: Examples in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: no example file for the identifier (folder listing and example_full_01.json extensionsUsed)
+    verified: '2026-12-11'
+  gaps: []
+- id: 10
+  identifier: MPEG_haptic
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_haptic/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/gltf/haptics.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145
+    source: Extensions.cs; HapticRuntime.cs; Mpeg/Interactivity/Action/ActionSetHaptic.cs
+    verified: '2026-12-11'
+    notes: Default vibration only; ISO/IEC 23090-31 payload not decoded.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime partial (experimental), not device-tested. Runtime code lives in rt-xr-gITFast; device behaviour
+      not verified by this audit.
+  - category: external-content
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-content
+    version: 6c04a78 (main)
+    edition: 'ISO/IEC 23090-14:2024(E) (PRs #41, #47)'
+    url: https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/hello_xr/hello_xr.gltf
+    source: hello_xr/hello_xr.gltf
+    verified: '2026-12-11'
+    notes: 1 scene(s) on main list it in extensionsUsed.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: SCHEMA (placement not checked)'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  - category: example
+    provider: iso
+    status: not-found
+    name: Examples in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: no example file for the identifier (folder listing and example_full_01.json extensionsUsed)
+    verified: '2026-12-11'
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 11
+  identifier: MPEG_haptic_material
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_haptic_material/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+    notes: 'Official ISO/IEC electronic insert, public (4 files, Last-Modified 2025-04-29). Byte-identical to the MPEGGroup/glTF package at a9f676c.'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/gltf/haptics.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Mpeg/MPEGGltfImport.cs#L193-L213
+    source: Extensions.cs; Mpeg/MPEGGltfImport.cs
+    verified: '2026-12-11'
+    notes: Parser only per release notes; material table read by haptic action.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime partial; no reference content. Runtime code lives in rt-xr-gITFast; device behaviour not verified
+      by this audit.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: SCHEMA (placement not checked)'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  - category: example
+    provider: iso
+    status: not-found
+    name: Examples in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: no example file for the identifier (folder listing and example_full_01.json extensionsUsed)
+    verified: '2026-12-11'
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 12
+  identifier: MPEG_scene_interactivity
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_interactivity/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025/Amd 1 electronic insert
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/
+    source: ISO Standards Maintenance Portal directory listing (MPEG_interactivity.schema.json)
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/__init__.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1 (only referenced from the MPEG_anchor module)
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: conformance-assets
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 assets
+    version: assets-1.0
+    edition: ISO/IEC 23090-14
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: archive entry interactivity/testAssetsInteractivity.zip
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145
+    source: Extensions.cs; Mpeg/Interactivity/*
+    verified: '2026-12-11'
+    notes: Triggers/actions/behaviors incl. ACTION_MEDIA.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime full. Runtime code lives in rt-xr-gITFast; device behaviour not verified by this audit.
+  - category: external-content
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-content
+    version: 6c04a78 (main)
+    edition: 'ISO/IEC 23090-14:2024(E) (PRs #41, #47)'
+    url: https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/gravity/gravity.gltf
+    source: gravity/gravity.gltf, geometry/*, furnitures/*
+    verified: '2026-12-11'
+    notes: 8 scene(s) on main list it in extensionsUsed.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: INT-001..003, EXT-003, SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested. Resolves MPEG_interactivity.* vs MPEG_scene_interactivity.* schema naming.
+  - category: example
+    provider: iso
+    status: not-found
+    name: Examples in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: no example file for the identifier (folder listing and example_full_01.json extensionsUsed)
+    verified: '2026-12-11'
+  gaps: []
+- id: 13
+  identifier: MPEG_lights_texture_based
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_lighting/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier not found in reference-v3.0
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab reference software was not audited and may contain later work.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_extensions/MPEG_lights_texture_based/mpeg_lights_texture_based.dart
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78
+    source: Lighting/MpegTextureBasedLightController.cs; MpegSceneExtensionsRuntime.cs
+    verified: '2026-12-11'
+    notes: Equirectangular only; cube maps/irradiance missing.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime partial (experimental). Runtime code lives in rt-xr-gITFast; device behaviour not verified
+      by this audit.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: SCHEMA-000'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested. Schema file in MPEGGroup/Scene-Description@5e39101 is 0 bytes (verified), so no schema
+      check.
+  - category: example
+    provider: iso
+    status: not-found
+    name: Examples in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: no example file for the identifier (folder listing and example_full_01.json extensionsUsed)
+    verified: '2026-12-11'
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 14
+  identifier: MPEG_node_avatar
+  evidence:
+  - category: example
+    provider: iso
+    status: claimed
+    name: Reference avatar published with ISO/IEC 23090-14:2025
+    version: ed-2 referenceAvatar/Morgan
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/referenceAvatar/
+    source: archive Morgan_MPEG.zip listed (glTF levels of detail, FBX, specification document)
+    verified: '2026-12-11'
+    notes: Reference avatar model; whether its glTF files use MPEG_node_avatar was not verified (archive not extracted).
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_node_avatar/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/gltf/avatarnode.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78
+    source: Lighting/MpegNodeAvatarComponent.cs; MpegSceneExtensionsRuntime.cs
+    verified: '2026-12-11'
+    notes: 'Fallback only: meshes rendered as plain glTF.'
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime fallback. Runtime code lives in rt-xr-gITFast; device behaviour not verified by this audit.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: EXT-003 (nodes), SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested. Repository governs (schema changed 2025-05). EXT-002 hint maps MPEG_avatar -> MPEG_node_avatar.
+  - category: external-implementation
+    provider: 5g-mag
+    status: not-found
+    name: Getting-Started docs (scope.html)
+    version: 57b0fa0 (main)
+    edition: '-'
+    url: https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/scope.html
+    source: pages/xr-media-integration-in-5g/scope.md
+    verified: '2026-12-11'
+    notes: Listed as non-canonical 'MPEG_avatar', unchecked.
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: the avatar folder of assets-1.0 is empty (.gitkeep only); no avatar asset in ed-1 assets-main
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps:
+  - The avatar folder of ISO/IEC 23090-24 Amd 1 assets-1.0 is empty; no public avatar test asset.
+- id: 15
+  identifier: MPEG_primitive_V3C
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_primitive_V3C/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+    notes: 'Official ISO/IEC electronic insert, public (4 files, Last-Modified 2025-04-29). Differs from the MPEGGroup/glTF package at d3dd383; see the register open issue (normative discrepancy for WG 3).'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_primitive_V3C*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/v3c.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_extensions/MPEG_primitive_v3c/mpeg_primitive_v3c.dart
+    verified: '2026-12-11'
+  - category: conformance-validator
+    provider: mpeg-github
+    status: in-review
+    name: MPEGGroup/glTF-Validator pull request 1
+    version: e779804
+    edition: ISO/IEC 23090-14 (not stated)
+    url: https://github.com/MPEGGroup/glTF-Validator/pull/1
+    source: 'PR files: implementation and unit test for the identifier'
+    verified: '2026-12-11'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/MpegSceneExtensionsRuntime.cs#L70-L78
+    source: MpegSceneExtensionsRuntime.cs (CheckV3C)
+    verified: '2026-12-11'
+    notes: Fallback only; checks extensionsUsed.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime fallback. Runtime code lives in rt-xr-gITFast; device behaviour not verified by this audit.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: known name only (no schema in MPEG repo, placement not checked)'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  - category: external-validator
+    provider: 5g-mag
+    status: in-review
+    name: '5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)'
+    version: c7a14ca
+    edition: undated ISO/IEC 23090-14 (clause numbers per commit)
+    url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart
+    source: lib/src/ext/MPEG_primitive_v3c/
+    verified: '2026-12-11'
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Directory/file
+      lower-case ''v3c''; identifier string ''MPEG_primitive_V3C''.'
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []
+- id: 16
+  identifier: MPEG_sampler_YCbCr
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_sampler_YCbCr/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+    notes: 'Official ISO/IEC electronic insert, public (1 file, Last-Modified 2025-04-29). Differs from the MPEGGroup/glTF package at 2b195e6 only by the glTFProperty base.'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: file example_MPEG_sampler_YCbCr*.json in the directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/gltf/ycbcr_sampler.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: rules present but registered under a misspelt identifier; mpeg_extensions/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart
+    verified: '2026-12-11'
+    notes: Extension registered under the misspelt name 'MPEG_sampler_YCbrCr'; documents using MPEG_sampler_YCbCr are not
+      matched (see docs/known-discrepancies.md).
+  - category: conformance-validator
+    provider: mpeg-github
+    status: in-review
+    name: MPEGGroup/glTF-Validator pull request 1
+    version: e779804
+    edition: ISO/IEC 23090-14 (not stated)
+    url: https://github.com/MPEGGroup/glTF-Validator/pull/1
+    source: 'PR files: implementation and unit test for the identifier'
+    verified: '2026-12-11'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Mpeg/MPEGGltfImport.cs#L193-L213
+    source: Extensions.cs; Mpeg/MPEGGltfImport.cs; Mpeg/Media/VideoTexture.cs
+    verified: '2026-12-11'
+    notes: ycbcrModel/ycbcrRange applied; swizzle/chroma offsets ignored.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime partial (planar 4:2:0). Runtime code lives in rt-xr-gITFast; device behaviour not verified
+      by this audit.
+  - category: external-content
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-content
+    version: 6c04a78 (main)
+    edition: 'ISO/IEC 23090-14:2024(E) (PRs #41, #47)'
+    url: https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene_ycbcr.gltf
+    source: TV/scene_ycbcr.gltf, TV/scene_ycbcr_44k.gltf
+    verified: '2026-12-11'
+    notes: '2 scene(s) on main list it in extensionsUsed. Added by PR #47.'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-maf-native
+    version: e21d046 (main; release tag '7' = 28c0125)
+    edition: ISO/IEC 23090-14:2024 (code comments); README links edition 1
+    url: https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/subprojects/avpipeline/src/Decoder.cpp
+    source: subprojects/avpipeline/src/Decoder.cpp
+    verified: '2026-12-11'
+    notes: Decoder keeps YCbCr planes; conversion left to renderer per MPEG_sampler_YCbCr.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: known name only (no schema in MPEG repo)'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  - category: external-validator
+    provider: 5g-mag
+    status: in-review
+    name: '5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)'
+    version: c7a14ca
+    edition: undated ISO/IEC 23090-14 (clause numbers per commit)
+    url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart
+    source: lib/src/ext/MPEG_sampler_ycbcr/
+    verified: '2026-12-11'
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Directory
+      lower-case; identifier ''MPEG_sampler_YCbCr''.'
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps:
+  - ISO/IEC 23090-24 Amd 1 validator 1.1.1 registers 'MPEG_sampler_YCbrCr' instead of MPEG_sampler_YCbCr.
+- id: 17
+  identifier: MPEG_gaussian_splatting_transport
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025/Amd 1 electronic insert
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/
+    source: ISO Standards Maintenance Portal directory listing (MPEG_gaussian_splatting_transport.schema.json)
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier not found in reference-v3.0
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab reference software was not audited and may contain later work.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: example
+    provider: iso
+    status: not-found
+    name: Examples in the ISO/IEC 23090-14:2025/Amd 1 electronic insert
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/examples/
+    source: the Amd 1 examples folder has examples for MPEG_media and MPEG_scene_dynamic only
+    verified: '2026-12-11'
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps:
+  - No reference software, validator or asset coverage in the public ISO/IEC 23090-24 Amd 1 snapshots.
+  - No 5G-MAG Reference Tools implementation found (audit 2026-12-11).
+- id: 18
+  identifier: MPEG_material_stereo
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025/Amd 1 electronic insert
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/
+    source: ISO Standards Maintenance Portal directory listing (MPEG_material_stereo.schema.json)
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier not found in reference-v3.0
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab reference software was not audited and may contain later work.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: example
+    provider: iso
+    status: not-found
+    name: Examples in the ISO/IEC 23090-14:2025/Amd 1 electronic insert
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/examples/
+    source: the Amd 1 examples folder has examples for MPEG_media and MPEG_scene_dynamic only
+    verified: '2026-12-11'
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps:
+  - No reference software, validator or asset coverage in the public ISO/IEC 23090-24 Amd 1 snapshots.
+  - No 5G-MAG Reference Tools implementation found (audit 2026-12-11).
+- id: 21
+  identifier: MPEG_node_mapping
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025/Amd 1 electronic insert
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/
+    source: ISO Standards Maintenance Portal directory listing (MPEG_node_mapping.schema.json, .mapping.schema.json, .mapping.update.schema.json)
+    verified: '2026-12-11'
+    notes: Last-Modified 2026-05-08. Official ISO/IEC electronic insert of Amd 1, public.
+  - category: example
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-14:2025/Amd 1 electronic insert (examples)
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/examples/
+    source: the examples folder has examples for MPEG_media and MPEG_scene_dynamic only
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier not found in reference-v3.0
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab reference software was not audited and may contain later work.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 assets
+    version: assets-1.0
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier not found in the assets-1.0 file list
+    verified: '2026-12-11'
+  gaps:
+  - No MPEG extension package yet; the published ISO/IEC Amd 1 schema is the only machine-readable form.
+  - No reference software, validator, example or asset coverage in the public ISO/IEC snapshots.
+  - No 5G-MAG Reference Tools implementation found (GitHub code search of the default branches, 2026-12-11).
+- id: 23
+  identifier: MPEG_audio_spatial
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_audio_spatial/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/gltf/spatialaudio.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/example_MPEG_audio_spatial.json
+    source: example_MPEG_audio_spatial.json in the 2nd-edition electronic insert
+    verified: '2026-12-11'
+    notes: Whether the example exercises the 2nd-edition changes of this update was not assessed.
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps:
+  - 'Update entry: evidence specific to the 2nd-edition changes is not separated from the base extension.'
+- id: 24
+  identifier: MPEG_media
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_media/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/__init__.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_data_access/mpeg_resource_loader.dart
+    verified: '2026-12-11'
+  - category: example
+    provider: iso
+    status: verified
+    name: Example in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/example_MPEG_media.json
+    source: example_MPEG_media.json in the 2nd-edition electronic insert
+    verified: '2026-12-11'
+    notes: Whether the example exercises the 2nd-edition changes of this update was not assessed.
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps:
+  - 'Update entry: evidence specific to the 2nd-edition changes is not separated from the base extension.'
+- id: 25
+  identifier: MPEG_node_interactivity
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_interactivity/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025/Amd 1 electronic insert
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/
+    source: ISO Standards Maintenance Portal directory listing (MPEG_node_interactivity.trigger.schema.json)
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: ISO/IEC 23090-14 as implemented in reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in pympegsd/exchange/gltf/interactivity.py
+    verified: '2026-12-11'
+    notes: Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited.
+  - category: conformance-validator
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: no validation rules for the identifier in validator 1.1.1
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab validator was not audited and may contain later work.
+  - category: conformance-assets
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 assets
+    version: assets-1.0
+    edition: ISO/IEC 23090-14
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: archive entry interactivity/testAssetsInteractivity.zip
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145
+    source: Extensions.cs; Schema/Node.cs; Mpeg/Interactivity/Trigger/*Node*
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime full; allowOcclusion not applied. Runtime code lives in rt-xr-gITFast; device behaviour not
+      verified by this audit.
+  - category: external-content
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-content
+    version: 6c04a78 (main)
+    edition: 'ISO/IEC 23090-14:2024(E) (PRs #41, #47)'
+    url: https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/gravity/gravity.gltf
+    source: gravity/gravity.gltf, geometry/UseCase_02-variant3-geometry.gltf
+    verified: '2026-12-11'
+    notes: 2 scene(s) on main list it in extensionsUsed.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: INT-002, EXT-003, SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested.
+  - category: example
+    provider: iso
+    status: not-found
+    name: Examples in the ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/
+    source: no example file for the identifier (folder listing and example_full_01.json extensionsUsed)
+    verified: '2026-12-11'
+  gaps: []
+- id: 26
+  identifier: MPEG_lights_punctual
+  evidence:
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025 electronic insert
+    version: ed-2
+    edition: ISO/IEC 23090-14:2025
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/MPEG_lighting/
+    source: ISO Standards Maintenance Portal directory listing
+    verified: '2026-12-11'
+  - category: schema
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-14:2025/Amd 1 electronic insert
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/
+    source: ISO Standards Maintenance Portal directory listing (MPEG_lights_punctual.schema.json)
+    verified: '2026-12-11'
+  - category: reference-software
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 Amd 1 reference software (pympegsd)
+    version: reference-v3.0
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier not found in reference-v3.0
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab reference software was not audited and may contain later work.
+  - category: conformance-validator
+    provider: iso
+    status: verified
+    name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    edition: ISO/IEC 23090-14 as implemented in validator 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+    source: identifier handled in mpeg_extensions/MPEG_lights_punctual/mpeg_lights_punctual.dart
+    verified: '2026-12-11'
+  - category: external-implementation
+    provider: 5g-mag
+    status: verified
+    name: rt-xr-gITFast (glTFast fork)
+    version: e96e675 (rt-xr/development)
+    edition: ISO/IEC 23090-14:2024(E) (29 code comments), one comment cites :2025
+    url: https://github.com/5G-MAG/rt-xr-gITFast/blob/e96e67505122ee2ad77d16d47280f0c73ee5052a/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Extensions.cs#L125-L145
+    source: Extensions.cs; Lighting/MpegPunctualLightController.cs
+    verified: '2026-12-11'
+    notes: Applies timed colour/intensity/range to KHR_lights_punctual lights. 'MPEG_light_scale' in this file is a GameObject
+      name, not an extension.
+  - category: external-implementation
+    provider: 5g-mag
+    status: claimed
+    name: rt-xr-unity-player
+    version: v1.2.0-rc1
+    edition: ISO/IEC 23090-14:2025 (second edition)
+    url: https://github.com/5G-MAG/rt-xr-unity-player/blob/v1.2.0-rc1/docs/mpeg-extensions-status.md
+    source: docs/mpeg-extensions-status.md
+    verified: '2026-12-11'
+    notes: Parsing yes, runtime full, not device-tested. Runtime code lives in rt-xr-gITFast; device behaviour not verified
+      by this audit.
+  - category: external-validator
+    provider: 5g-mag
+    status: not-found
+    name: mpegi-sd-validator (closed PR rt-xr-content#45)
+    version: 'ad15edb (PR #45 head; closed unmerged)'
+    edition: undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2);
+      schemas MPEGGroup/Scene-Description@5e39101
+    url: https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py
+    source: 'tools/mpegi-sd-validator: SCHEMA'
+    verified: '2026-12-11'
+    notes: Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged
+      on 2026-10-24 with changes requested. EXT-002 hint maps MPEG_light_punctual -> MPEG_lights_punctual.
+  - category: external-implementation
+    provider: 5g-mag
+    status: not-found
+    name: Getting-Started docs (scope.html)
+    version: 57b0fa0 (main)
+    edition: ISO/IEC 23090-14:2023 (MAF section)
+    url: https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/scope.html
+    source: pages/xr-media-integration-in-5g/scope.md
+    verified: '2026-12-11'
+    notes: Listed as non-canonical 'MPEG_light_punctual', unchecked (not supported) - stale vs v1.2.0-rc1.
+  - category: example
+    provider: iso
+    status: not-found
+    name: Examples in the ISO/IEC 23090-14:2025/Amd 1 electronic insert
+    version: amd/1
+    edition: ISO/IEC 23090-14:2025/Amd 1
+    url: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/examples/
+    source: the Amd 1 examples folder has examples for MPEG_media and MPEG_scene_dynamic only
+    verified: '2026-12-11'
+  - category: conformance-assets
+    provider: iso
+    status: not-found
+    name: ISO/IEC 23090-24 test assets (public snapshots)
+    version: assets-main (ed-1); assets-1.0 (Amd 1)
+    edition: n/a
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+    source: 'no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0'
+    verified: '2026-12-11'
+    notes: The live MPEG GitLab asset repositories were not audited and may contain later work.
+  gaps: []

@@ -1,0 +1,100 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+#
+# Every intentional modification made while migrating the nine ISO/IEC 23090-14
+# first-edition MPEG extensions from KhronosGroup/glTF@5fee798 to
+# KhronosGroup/glTF-Community extensions/MPEG/. tools/mpeg_ext_validate.py
+# replays these transforms on the pinned source and requires an exact match
+# with the destination (after EOL/trailing-whitespace normalization, T0).
+# JSON schemas are not transformed: they must stay semantically identical.
+#
+# Category: M = mechanical (formatting/links), L = licensing/legal metadata
+# required by glTF-Community. No transform changes normative text, schema
+# content or extension identifiers.
+# REUSE-IgnoreStart
+source: KhronosGroup/glTF@5fee79829eb718a9a62c5913de82ef0b02f81f05 extensions/2.0/Vendor/
+destination: KhronosGroup/glTF-Community extensions/MPEG/
+transforms:
+  - id: T1
+    category: M
+    description: >-
+      Remove dead link target `#reference-any` (no such anchor ever existed in the
+      generated reference docs); the type name `any` is kept as code text.
+    files: ["*/README.md"]
+    type: regex
+    pattern: '\[`any`\]\(#reference-any\)'
+    replacement: '`any`'
+    expected_total: 38
+  - id: T2
+    category: M
+    description: >-
+      MPEG_buffer_circular: add the missing anchor `reference-mpeg_buffer_circular`
+      targeted by an existing link, using the anchor convention of the other READMEs.
+    files: ["*/MPEG_buffer_circular/README.md"]
+    type: regex
+    pattern: '^(\*\*`MPEG_buffer_circular` Properties\*\*)$'
+    replacement: '<a name="reference-mpeg_buffer_circular"></a>\n\1'
+    expected_total: 1
+  - id: T3
+    category: M
+    description: >-
+      MPEG_animation_timing: fix link case ../MPEG_Media/README.md ->
+      ../MPEG_media/README.md (only resolved on case-insensitive file systems).
+    files: ["*/MPEG_animation_timing/README.md"]
+    type: regex
+    pattern: '\(\.\./MPEG_Media/README\.md\)'
+    replacement: '(../MPEG_media/README.md)'
+    expected_total: 1
+  - id: T4
+    category: L
+    description: >-
+      In-file SPDX header required by glTF-Community (REUSE). Copyright holder and
+      year taken from the existing "Copyright ISO/IEC 2022" statement; license
+      identifier refers to LICENSES/LicenseRef-ISO-IEC-23090-14.txt, which restates
+      the existing ISO/IEC terms only.
+    files: ["*/README.md"]
+    type: prepend
+    text: "<!--\nSPDX-FileCopyrightText: 2022 ISO/IEC\nSPDX-License-Identifier: LicenseRef-ISO-IEC-23090-14\n-->\n\n"
+    expected_total: 9
+  - id: T5
+    category: L
+    description: >-
+      Append the IP Status and Trademarks sections required by the glTF-Community
+      checklist after the existing License section, which is kept verbatim. No
+      rights are granted. (The per-package notice proposed in m78838 is not added:
+      it was not adopted in N1891; independent review finding F1.)
+    files: ["*/README.md"]
+    type: append
+    text: |
+
+      ## IP Status
+
+      This extension is specified in ISO/IEC 23090-14. Its use is subject to the
+      ISO/IEC license and IPR policy referenced in the [License](#license) section.
+      Information on patent declarations for ISO/IEC standards is available
+      through the [ISO/IEC patent policy and database](https://www.iso.org/iso-standards-and-patents.html).
+      Publication of this extension in this repository does not grant any
+      additional rights.
+
+      ## Trademarks
+
+      glTF is a trademark of The Khronos Group Inc. Other names may be trademarks
+      of their respective owners.
+    expected_total: 9
+  - id: T6
+    category: L
+    description: >-
+      glTF-Community requires a link to externally hosted samples and a viewer.
+      No MPEG-hosted web viewer exists and the MPEG GitLab test repositories are
+      not public (checked 2026-12-10). Add an informative paragraph pointing to the
+      public ISO/IEC 23090-24 conformance assets and reference software on
+      standards.iso.org. Separate commit; can be dropped or replaced if WG 3
+      chooses another hosting location. Output (one paragraph after the bullet):
+      "Sample content (conformance assets) and the reference software for
+      ISO/IEC 23090-24 are published at <https://standards.iso.org/iso-iec/23090/-24/>."
+    files: ["*/README.md"]
+    type: regex
+    pattern: '^(## Known Implementations\n\n\* \[ISO/IEC WD 23090-24\]\(https://www\.iso\.org/standard/83696\.html\))$'
+    replacement: "\\1\n\nSample content (conformance assets) and the reference software for ISO/IEC 23090-24 are published at <https://standards.iso.org/iso-iec/23090/-24/>."
+    expected_total: 9
+# REUSE-IgnoreEnd

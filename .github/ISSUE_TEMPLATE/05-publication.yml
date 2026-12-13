@@ -1,0 +1,100 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+name: Publication
+description: Prepare publication of an extension package or of register information (publication gate).
+title: '[Publication] '
+labels:
+- form:publication
+- type:publication
+- gate:publication
+body:
+- type: markdown
+  attributes:
+    value: 'Status: PROPOSED procedure ([PROCEDURES.md](../blob/main/PROCEDURES.md)). An issue does not replace an MPEG input contribution or a WG 3 decision.
+
+
+      **This repository is public.** Post only information that is eligible for publication ([docs/publication.md](../blob/main/docs/publication.md)): no identifiers, clause pointers or text of unpublished
+      working drafts or amendments, no members-only documents, no personal e-mail addresses, no private correspondence. Cite MPEG documents by number.'
+- type: checkboxes
+  id: publication
+  attributes:
+    label: Publication eligibility
+    options:
+    - label: This issue contains only information that is eligible for publication.
+      required: true
+- type: input
+  id: extension
+  attributes:
+    label: Extension identifier(s)
+    description: Exactly as in the ISO/IEC text, including case (e.g. MPEG_media). Never rename.
+    placeholder: MPEG_
+  validations:
+    required: true
+- type: input
+  id: register_entry
+  attributes:
+    label: Register entry id
+    description: Entry id in registry/extensions.yaml, if any.
+    placeholder: e.g. 14
+  validations:
+    required: false
+- type: dropdown
+  id: basis
+  attributes:
+    label: Publication basis
+    description: docs/publication.md §2.
+    options:
+    - iso-published
+    - iso-electronic-insert
+    - public-repository
+    - wg3-authorised
+  validations:
+    required: true
+- type: input
+  id: basis_reference
+  attributes:
+    label: Basis reference
+    description: ISO/IEC edition and year, URL of the public ISO/IEC electronic insert folder, public repository and PR number, or WG 3 decision.
+  validations:
+    required: true
+- type: checkboxes
+  id: package
+  attributes:
+    label: Public package content (N1835 3.6 Stage 4)
+    options:
+    - label: Normative-reference metadata
+      required: true
+    - label: Implementation status
+      required: true
+    - label: Test assets or their status
+      required: true
+    - label: Known limitations
+      required: true
+    - label: Approved content distinguished from exploratory material
+      required: true
+- type: dropdown
+  id: licence_status
+  attributes:
+    label: Licence status
+    description: docs/licensing.md. Never state a licence that is not verified.
+    options:
+    - ISO/IEC copyright notice present; no separate licence stated
+    - Separate licence verified (source in the next field)
+    - Not verified
+  validations:
+    required: true
+- type: input
+  id: licence_source
+  attributes:
+    label: Licence verification source
+  validations:
+    required: false
+- type: checkboxes
+  id: gate
+  attributes:
+    label: Publication gate (docs/submission-approval-gate.md)
+    options:
+    - label: publication_check.py with the restricted record reported 0 findings (run by the WG 3 leadership; result only, no details)
+      required: false
+    - label: Approval record by the gate approver exists
+      required: false

@@ -1,0 +1,167 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+name: Extension development
+description: Track one extension (or feature) through its lifecycle stages.
+title: '[Extension] MPEG_'
+labels:
+- form:extension-development
+- type:extension
+body:
+- type: markdown
+  attributes:
+    value: 'Status: PROPOSED procedure ([PROCEDURES.md](../blob/main/PROCEDURES.md)). An issue does not replace an MPEG input contribution or a WG 3 decision.
+
+
+      **This repository is public.** Post only information that is eligible for publication ([docs/publication.md](../blob/main/docs/publication.md)): no identifiers, clause pointers or text of unpublished
+      working drafts or amendments, no members-only documents, no personal e-mail addresses, no private correspondence. Cite MPEG documents by number.'
+- type: checkboxes
+  id: publication
+  attributes:
+    label: Publication eligibility
+    options:
+    - label: This issue contains only information that is eligible for publication.
+      required: true
+- type: input
+  id: extension
+  attributes:
+    label: Extension identifier(s)
+    description: Exactly as in the ISO/IEC text, including case (e.g. MPEG_media). Never rename.
+    placeholder: MPEG_
+  validations:
+    required: true
+- type: input
+  id: register_entry
+  attributes:
+    label: Register entry id
+    description: Entry id in registry/extensions.yaml, if any.
+    placeholder: e.g. 14
+  validations:
+    required: false
+- type: dropdown
+  id: edition
+  attributes:
+    label: Edition / amendment
+    options:
+    - ISO/IEC 23090-14 1st edition
+    - ISO/IEC 23090-14 2nd edition
+    - ISO/IEC 23090-14 2nd edition Amd 1
+    - 'Later amendment (not yet public: do not name its content here)'
+    - Technologies under Consideration (not yet in a WD)
+    - Not specific to an edition
+  validations:
+    required: true
+- type: dropdown
+  id: lifecycle_stage
+  attributes:
+    label: Current lifecycle stage
+    description: As in the register (docs/lifecycle.md).
+    options:
+    - proposed
+    - tuc
+    - development
+    - mpeg-approved
+    - published
+    - khronos-submitted
+    - khronos-hosted
+    - maintained
+    - superseded
+    - withdrawn
+    - unknown
+  validations:
+    required: true
+- type: dropdown
+  id: target_stage
+  attributes:
+    label: Target stage
+    description: The next stage being prepared (stages cannot be skipped).
+    options:
+    - proposed
+    - tuc
+    - development
+    - mpeg-approved
+    - published
+    - khronos-submitted
+    - khronos-hosted
+    - maintained
+    - superseded
+    - withdrawn
+  validations:
+    required: true
+- type: input
+  id: clauses
+  attributes:
+    label: Normative clause and table references
+    description: Only for published ISO/IEC text.
+    placeholder: e.g. ISO/IEC 23090-14:2025 8.3, Tables 53-54
+  validations:
+    required: false
+- type: input
+  id: mpeg_basis
+  attributes:
+    label: MPEG basis
+    description: WG 3 output document, m-number or 'editorial'.
+    placeholder: WG 3 Nxxxx / m7xxxx
+  validations:
+    required: false
+- type: input
+  id: coordinator
+  attributes:
+    label: Extension coordinator
+    description: GitHub handle of the role holder, only if WG 3 has published the assignment.
+    placeholder: '@handle'
+  validations:
+    required: false
+- type: input
+  id: source_ref
+  attributes:
+    label: MPEG source branch, tag or commit
+    placeholder: e.g. tag 23090-14_ed2_IS
+  validations:
+    required: false
+- type: input
+  id: incorporated_meeting
+  attributes:
+    label: MPEG meeting at which the technology entered a WD or amendment text
+    description: Starts the delivery deadlines (N1835 5.3).
+    placeholder: e.g. 155
+  validations:
+    required: false
+- type: textarea
+  id: checklist_evidence
+  attributes:
+    label: Checklist evidence for the target stage
+    description: 'One line per item: <checklist id>: <evidence link>. Items: registry/lifecycle.yaml.'
+    placeholder: 'schema_text_sync: https://...
+
+      naming_rules: tools/mpeg_ext_validate.py report ...'
+  validations:
+    required: true
+- type: textarea
+  id: approvals
+  attributes:
+    label: Approval records
+    description: WG 3 output document, meeting decision or gate approval record per required gate. Approvals are recorded by humans only.
+  validations:
+    required: false
+- type: textarea
+  id: missing
+  attributes:
+    label: Missing deliverables
+    description: Deliverables not yet available, with planned meeting.
+  validations:
+    required: false
+- type: dropdown
+  id: responsible_role
+  attributes:
+    label: Responsible role
+    description: 'Who acts next (roles: registry/lifecycle.yaml).'
+    options:
+    - extension-coordinator
+    - editor
+    - register-maintainer
+    - bog-chair
+    - gate-approver
+    - liaison-officer
+    - wg3
+  validations:
+    required: true

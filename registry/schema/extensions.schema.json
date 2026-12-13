@@ -1,0 +1,972 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MPEGGroup/Scene-Description/registry/schema/extensions.schema.json",
+  "title": "MPEG Scene Description extension registry",
+  "description": "Operational register of MPEG glTF extensions (ISO/IEC 23090-14). Proposed; becomes authoritative only after WG 3 approval. Values reported only by the historical spreadsheet are kept under `historical` and are not treated as verified.",
+  "type": "object",
+  "required": [
+    "registry_version",
+    "model",
+    "generated_from",
+    "extensions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "registry_version": {
+      "type": "string"
+    },
+    "generated_from": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "baselines": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "model": {
+      "type": "string",
+      "description": "Statement of the registry model (one extension entry per normative identifier)."
+    },
+    "retired_ids": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "reason",
+          "replaced_by"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "replaced_by": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "description": "Entry ids no longer in use; never reused."
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": [
+        "verified",
+        "historical",
+        "unresolved"
+      ]
+    },
+    "gitref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "repo"
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "identifier",
+        "entry_kind",
+        "edition",
+        "registration_status",
+        "community",
+        "submission_package",
+        "last_verified",
+        "verification",
+        "publication",
+        "lifecycle"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Row number of the historical spreadsheet (0-22); new rows continue the sequence."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display label. Equals identifier for entry_kind 'extension'."
+        },
+        "edition": {
+          "type": "string"
+        },
+        "amendment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "iso": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "document": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "stage": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "stage_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "clauses": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "coordinator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/gitref"
+        },
+        "khronos_legacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "repo": {
+              "type": "string"
+            },
+            "path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "pr": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "pr_state": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "disposition": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "community": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^extensions/MPEG/MPEG_[A-Za-z0-9_]+$",
+              "description": "Target glTF-Community folder: extensions/MPEG/<identifier>."
+            },
+            "pr": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "registration_status": {
+          "enum": [
+            "published-legacy",
+            "staged-migration",
+            "staged-new",
+            "submitted",
+            "merged",
+            "blocked",
+            "not-started",
+            "superseded",
+            "in-development"
+          ]
+        },
+        "naming": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "community_rule_ok": {
+              "type": "boolean"
+            },
+            "issue": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "exception_accepted": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Basis on which an identifier that does not follow the glTF-Community lowercase rule is retained (Khronos guidance or WG 3 decision)."
+            }
+          }
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "superseded_by": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "spdx": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "copyright": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "enum": [
+                "represented",
+                "pending-decision",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "cla_dependency": {
+          "type": "boolean"
+        },
+        "conformance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "evidence": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "test_assets": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reference_software": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "validator": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "open_issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "historical": {
+          "type": "object",
+          "description": "Values reported by the historical Google Sheet (not independently verified); merged entries key them by row (row_N)."
+        },
+        "verification": {
+          "type": "object",
+          "description": "Per field: verified (checked against a primary source, see provenance), historical (spreadsheet only) or unresolved.",
+          "additionalProperties": {
+            "$ref": "#/$defs/status"
+          },
+          "properties": {
+            "identifier": {
+              "enum": [
+                "verified",
+                "historical",
+                "unresolved"
+              ]
+            }
+          }
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Non-normative spellings used historically (spreadsheet, branch, PR titles). Never used as identifiers."
+        },
+        "identifier": {
+          "type": "string",
+          "pattern": "^MPEG_[A-Za-z0-9_]+$",
+          "description": "The one normative extension identifier, exactly as in ISO/IEC 23090-14 Table 2 or the amendment that adds it."
+        },
+        "entry_kind": {
+          "enum": [
+            "extension",
+            "update"
+          ],
+          "description": "'extension': the single entry for an identifier (first submission or migration). 'update': a later normative revision submitted as a single-extension update PR."
+        },
+        "feature_group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Non-normative grouping label (e.g. MPEG_interactivity, MPEG_lighting). Never an identifier."
+        },
+        "spreadsheet_rows": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Rows of the historical spreadsheet merged into this entry."
+        },
+        "submission_package": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "legacy_prs"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Package label; several entries may share one package."
+            },
+            "staging_branch": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "staging_commit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{7,40}$"
+            },
+            "staged_path": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Folder in the staging branch; differs from community.path while a split is pending."
+            },
+            "legacy_prs": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "description": "KhronosGroup/glTF pull requests; may be shared between entries."
+            },
+            "batch": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "baseline_branch": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Unmodified package as first staged from the legacy PR (normative-equivalence baseline)."
+            },
+            "baseline_commit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{7,40}$"
+            },
+            "proposal_branches": {
+              "type": "array",
+              "description": "Class C correction proposals stacked on staging_branch; not part of the package until the named decision is taken.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "branch",
+                  "commit",
+                  "decision"
+                ],
+                "properties": {
+                  "branch": {
+                    "type": "string"
+                  },
+                  "commit": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{7,40}$"
+                  },
+                  "decision": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "decisions_pending": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Open WG 3 decisions blocking submission, by topic (e.g. 'textureInfo $ref')."
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/lifecycle"
+        },
+        "summary": {
+          "description": "One-sentence public description for the dashboard, with its public source.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "source"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 10
+            },
+            "source": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        }
+      }
+    },
+    "publication": {
+      "description": "Publication eligibility (docs/publication.md). The public register holds only entries with eligibility 'public'; restricted entries and withheld field values are kept in the restricted record, which is never committed to a public repository.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eligibility",
+        "identifier_basis",
+        "reference",
+        "unpublished_source",
+        "withheld",
+        "release_condition"
+      ],
+      "properties": {
+        "eligibility": {
+          "enum": [
+            "public",
+            "restricted"
+          ]
+        },
+        "identifier_basis": {
+          "description": "Why the identifier itself may be published: published ISO/IEC text, an official public ISO/IEC electronic insert (standards.iso.org), a public repository record made by MPEG, or a recorded WG 3 authorisation. 'none' only for restricted entries.",
+          "enum": [
+            "iso-published",
+            "iso-electronic-insert",
+            "public-repository",
+            "wg3-authorised",
+            "none"
+          ]
+        },
+        "reference": {
+          "description": "The publication, public pull request or WG 3 output document that establishes identifier_basis.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unpublished_source": {
+          "description": "Unpublished normative source the entry also depends on (e.g. an amendment under publication), or null.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "withheld": {
+          "description": "Dotted field paths whose full value is held in the restricted record; the public value is a neutral summary.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z_]+(\\.[a-z_]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "release_condition": {
+          "description": "Event after which withheld values or the restricted entry may be published, or null.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "lifecycle": {
+      "description": "Lifecycle state (docs/lifecycle.md; model registry/lifecycle.yaml; checked by tools/lifecycle.py). Approvals record human decisions taken elsewhere; automation never adds them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "blocked",
+        "mpeg_approval",
+        "publication",
+        "khronos",
+        "implementation",
+        "conformance",
+        "validator",
+        "incorporated_meeting",
+        "checklist",
+        "approvals",
+        "milestones",
+        "provenance"
+      ],
+      "properties": {
+        "stage": {
+          "enum": [
+            "proposed",
+            "tuc",
+            "development",
+            "mpeg-approved",
+            "published",
+            "khronos-submitted",
+            "khronos-hosted",
+            "maintained",
+            "superseded",
+            "withdrawn"
+          ]
+        },
+        "blocked": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "reason_class",
+                "refs"
+              ],
+              "properties": {
+                "reason_class": {
+                  "enum": [
+                    "normative-discrepancy",
+                    "external-dependency",
+                    "decision-pending",
+                    "missing-deliverable"
+                  ]
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                },
+                "since": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "mpeg_approval": {
+          "enum": [
+            "none",
+            "tuc",
+            "wd",
+            "cd",
+            "dis",
+            "fdis",
+            "published"
+          ]
+        },
+        "publication": {
+          "enum": [
+            "restricted",
+            "eligible",
+            "public-package"
+          ]
+        },
+        "khronos": {
+          "enum": [
+            "none",
+            "legacy-open",
+            "legacy-merged",
+            "candidate",
+            "ready",
+            "submitted",
+            "changes-requested",
+            "merged"
+          ]
+        },
+        "implementation": {
+          "enum": [
+            "none",
+            "tracking",
+            "path-agreed",
+            "available",
+            "verified",
+            null
+          ],
+          "description": "null = not evidenced by any source (docs/lifecycle.md#stages)"
+        },
+        "conformance": {
+          "enum": [
+            "none",
+            "planned",
+            "in-progress",
+            "evidence",
+            "published",
+            null
+          ],
+          "description": "null = not evidenced by any source (docs/lifecycle.md#stages)"
+        },
+        "validator": {
+          "enum": [
+            "none",
+            "tracking",
+            "rules",
+            "upstream",
+            null
+          ],
+          "description": "null = not evidenced by any source (docs/lifecycle.md#stages)"
+        },
+        "incorporated_meeting": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 100
+        },
+        "checklist": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "done",
+              "evidence"
+            ],
+            "properties": {
+              "done": {
+                "type": "boolean"
+              },
+              "evidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "grandfathered": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reason"
+          ],
+          "properties": {
+            "before_stage": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 10
+            },
+            "decision": {
+              "type": "string",
+              "description": "WG 3 decision reference that authorises the grandfathering record (required for new or changed records)"
+            }
+          }
+        },
+        "approvals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "gate",
+              "record"
+            ],
+            "properties": {
+              "gate": {
+                "type": "string"
+              },
+              "record": {
+                "type": "string",
+                "minLength": 3
+              },
+              "date": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "for_transition": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "due_meeting": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "due_date": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "done",
+                  "overdue",
+                  "waived"
+                ]
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "description": "Field -> list of sources for the lifecycle values (Q6 reconciliation).",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "submission": {
+          "description": "Khronos submission record (N1835 3.7; m78838 register fields). Public information only: account names as shown on the public pull request.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pr_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "submitted": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "submitter": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "khronos_reviewer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "review_state": {
+              "enum": [
+                null,
+                "awaiting-review",
+                "changes-requested",
+                "approved",
+                "merged",
+                "closed"
+              ]
+            },
+            "requested_changes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "iso_effect": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "next_action": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cla": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "enum": [
+                    null,
+                    "not-required",
+                    "pending",
+                    "accepted"
+                  ]
+                },
+                "account": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "basis": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+Licence placeholder: LicenseRef-TBD-MPEG-SD-Tools
+
+Files identified with "LicenseRef-TBD-MPEG-SD-Tools" are tools, tests and
+their configuration proposed for the MPEG Scene Description repository by
+ISO/IEC JTC 1/SC 29/WG 3 contributors.
+
+The licence for these files has not been decided. The decision belongs to
+ISO/IEC JTC 1/SC 29/WG 3 (see docs/licensing.md).
+
+This file records that status for REUSE/SPDX purposes only. It is not a
+licence and grants no rights. A passing REUSE or SPDX check on files that
+reference it is not a licensing or legal clearance.

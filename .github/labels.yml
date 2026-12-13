@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+#
+# PROPOSED label set (docs/operations.md#labels-milestones-and-the-project-board). Applied only by
+# tools/bootstrap_github.py --apply after WG 3 adoption; never by a workflow.
+# Per-extension labels "ext:<identifier>" are derived from the public register
+# by the bootstrap tool and are not listed here.
+labels_version: 1
+groups:
+  form:
+    color: "ededed"
+    description: Issue form that created the issue
+    names: [technology-proposal, extension-development, technical-defect, normative-discrepancy, publication,
+            khronos-submission, implementation, conformance, procedure-change, maintenance, test-scenario,
+            implementation-evidence]
+  type:
+    color: "c5def5"
+    description: Kind of work
+    names: [proposal, extension, defect, discrepancy, publication, khronos, implementation, conformance, procedure, maintenance,
+            test-scenario]
+  stage:
+    color: "0e8a16"
+    description: Lifecycle stage of the extension (registry/lifecycle.yaml)
+    names: [proposed, tuc, development, mpeg-approved, published, khronos-submitted, khronos-hosted, maintained, superseded, withdrawn]
+  blocked:
+    color: "b60205"
+    description: Blocks a lifecycle transition
+    names: [normative-discrepancy, external-dependency, decision-pending, missing-deliverable]
+  gate:
+    color: "5319e7"
+    description: Needs a human approval at the publication or submission gate (docs/submission-approval-gate.md)
+    names: [publication, submission]
+  approval:
+    color: "fbca04"
+    description: Needs a decision by the named body or role
+    names: [wg3, convenor, bog-chair, gate-approver]
+  role:
+    color: "bfdadc"
+    description: Responsible role for the next action (registry/lifecycle.yaml roles)
+    names: [extension-coordinator, editor, register-maintainer, bog-chair, gate-approver, liaison-officer, wg3]
+  edition:
+    color: "d4c5f9"
+    description: ISO/IEC 23090-14 edition or amendment
+    names: ["1", "2", "2-amd1"]
+single:
+  - name: needs-info
+    color: "d93f0b"
+    description: The issue completeness check found missing information
+  - name: readiness:ready
+    color: "1d76db"
+    description: Only a human approval is missing for the next stage
+  - name: human-approval:confirmed
+    color: "0052cc"
+    description: Set by a maintainer after checking the approval records a consequential change needs
+  - name: report:weekly
+    color: "ededed"
+    description: Weekly operational report

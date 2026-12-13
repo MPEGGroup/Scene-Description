@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+name: Technology proposal
+description: Propose a new technology or extension for consideration (before the TuC).
+title: '[Proposal] '
+labels:
+- form:technology-proposal
+- type:proposal
+- stage:proposed
+body:
+- type: markdown
+  attributes:
+    value: 'Status: PROPOSED procedure ([PROCEDURES.md](../blob/main/PROCEDURES.md)). An issue does not replace an MPEG input contribution or a WG 3 decision.
+
+
+      **This repository is public.** Post only information that is eligible for publication ([docs/publication.md](../blob/main/docs/publication.md)): no identifiers, clause pointers or text of unpublished
+      working drafts or amendments, no members-only documents, no personal e-mail addresses, no private correspondence. Cite MPEG documents by number.'
+- type: checkboxes
+  id: publication
+  attributes:
+    label: Publication eligibility
+    options:
+    - label: This issue contains only information that is eligible for publication.
+      required: true
+- type: input
+  id: extension
+  attributes:
+    label: Proposed extension name(s)
+    description: MPEG_ prefix, lowercase snake case after the prefix (docs/extension-development.md §2.2).
+    placeholder: MPEG_<scope>_<feature>
+  validations:
+    required: true
+- type: textarea
+  id: use_case
+  attributes:
+    label: Use case and scenarios
+    description: Scenarios the technology addresses (N1835 5.1).
+  validations:
+    required: true
+- type: textarea
+  id: scope
+  attributes:
+    label: Scope and dependencies
+    description: Dependencies on glTF 2.0 and other extensions (KHR, EXT, MPEG).
+  validations:
+    required: true
+- type: dropdown
+  id: overlap
+  attributes:
+    label: Overlap analysis result
+    description: 'Reviewed: ratified Khronos extensions, Khronos work in progress, MPEG extensions, 3GPP or other profiles (N1835 3.8).'
+    options:
+    - No identified overlap
+    - Extends an existing Khronos extension
+    - Profiles or constrains an existing extension
+    - Temporarily duplicates functionality pending external alignment
+    - Intended as input toward a future Khronos extension
+  validations:
+    required: true
+- type: textarea
+  id: overlap_rationale
+  attributes:
+    label: Overlap rationale
+    description: 'Required if overlap exists: why a distinct MPEG extension is needed and the convergence or coexistence path.'
+  validations:
+    required: false
+- type: input
+  id: contribution
+  attributes:
+    label: MPEG input contribution
+    description: m-number, if already registered.
+    placeholder: m7xxxx
+  validations:
+    required: false
+- type: checkboxes
+  id: khr_interest
+  attributes:
+    label: Optional statement
+    options:
+    - label: Proponents are interested in consideration as a KHR extension (no binding commitment; does not affect MPEG processing).
+      required: false
+- type: checkboxes
+  id: content
+  attributes:
+    label: Information planned (N1835 5.1)
+    options:
+    - label: JSON schema
+      required: false
+    - label: Semantics
+      required: false
+    - label: Presentation-engine processing model
+      required: false
+    - label: Conformance requirements
+      required: false
+    - label: Example content within one meeting after incorporation
+      required: true
+    - label: Reference implementation or agreed path within two meetings after incorporation
+      required: true

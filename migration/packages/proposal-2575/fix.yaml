@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+# Class C proposal, option 2 (rename); requires a WG 3 decision.
+message: 'PROPOSAL (class C, option 2): MPEG_anchor sub-schema files named after the extension
+
+
+  The four MPEG_recommendedspatialcomputingconfig.* schema files carry the ISO/IEC 23090-14
+
+  object name, not the extension name. glTF-Community''s layout convention
+
+  (<extension>.<object>.schema.json) is an example, not a rule. Option 1 keeps
+
+  the ISO names with a documented exception; this branch shows option 2: files
+
+  renamed to MPEG_anchor.recommendedspatialcomputingconfig.* the five $ref strings and the
+
+  four schema titles (which repeat the file names) updated. No constraint changes. Requires coordinator decision
+  (A4).
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+moves:
+  extensions/MPEG/MPEG_anchor/schema/MPEG_recommendedspatialcomputingconfig.schema.json:
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.recommendedspatialcomputingconfig.schema.json
+  extensions/MPEG/MPEG_anchor/schema/MPEG_recommendedspatialcomputingconfig.scandetails.schema.json:
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.recommendedspatialcomputingconfig.scandetails.schema.json
+  extensions/MPEG/MPEG_anchor/schema/MPEG_recommendedspatialcomputingconfig.scanvolume.schema.json:
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.recommendedspatialcomputingconfig.scanvolume.schema.json
+  extensions/MPEG/MPEG_anchor/schema/MPEG_recommendedspatialcomputingconfig.update.schema.json:
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.recommendedspatialcomputingconfig.update.schema.json
+transforms:
+- id: C-ref-rscc-filenames
+  category: C
+  schema: true
+  type: replace
+  old: '"MPEG_recommendedspatialcomputingconfig.'
+  new: '"MPEG_anchor.recommendedspatialcomputingconfig.'
+  files:
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.anchor.schema.json
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.recommendedspatialcomputingconfig.schema.json
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.recommendedspatialcomputingconfig.scandetails.schema.json
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.recommendedspatialcomputingconfig.scanvolume.schema.json
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.recommendedspatialcomputingconfig.update.schema.json
+  expected_total: 9
+  description: 5 $ref strings and the 4 title annotations (which equal the file names) follow the renamed files
+    (option 2 of decision A4); constraints unchanged

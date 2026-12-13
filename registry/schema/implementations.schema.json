@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MPEGGroup/Scene-Description/registry/schema/implementations.schema.json",
+  "title": "Implementation evidence per register entry (proposed)",
+  "description": "MPEG reference software and conformance evidence is kept apart from external implementation experience. Rules beyond this schema are enforced by tools/environment.py.",
+  "type": "object",
+  "required": ["evidence_version", "verified", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "evidence_version": {"type": "string"},
+    "verified": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "entries": {"type": "array", "items": {"$ref": "#/$defs/entry"}}
+  },
+  "$defs": {
+    "entry": {
+      "type": "object", "required": ["id", "identifier", "evidence", "gaps"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "integer", "minimum": 0},
+        "identifier": {"type": "string", "pattern": "^MPEG_[A-Za-z0-9_]+$"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "gaps": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["category", "provider", "status", "name", "version", "edition", "url", "source", "verified"],
+      "additionalProperties": false,
+      "properties": {
+        "category": {"enum": ["schema", "example", "test-scenario", "reference-software", "conformance-validator", "conformance-assets",
+                              "external-implementation", "external-validator", "external-content", "authoring-tool", "demonstration"]},
+        "provider": {"enum": ["iso", "mpeg-gitlab", "mpeg-github", "khronos", "5g-mag", "other"]},
+        "status": {"enum": ["verified", "in-review", "claimed", "not-found", "unknown"]},
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "edition": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "pattern": "^https://[^\\s@?|()<>\\[\\]\"]+$"},
+        "source": {"type": "string", "minLength": 1},
+        "verified": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

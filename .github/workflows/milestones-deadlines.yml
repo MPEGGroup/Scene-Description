@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+#
+# PROPOSED. Meeting milestone, implementation and conformance deadline tracking
+# (read-only; docs/automation.md#workflows).
+name: Milestones and deadlines
+on:
+  schedule:
+    - cron: "41 5 * * 1"  # Mondays 05:41 UTC
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: deadlines-report
+  cancel-in-progress: true
+jobs:
+  deadlines:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-report.yml
+    with:
+      kind: deadlines

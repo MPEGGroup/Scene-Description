@@ -1,0 +1,107 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+# Class A/B corrections (mechanical/editorial; normative equivalence documented per transform). Built by tools/build_fix_branch.py.
+message: 'Split MPEG_lighting into MPEG_lights_texture_based and MPEG_lights_punctual (class A)
+
+
+  glTF-Community requires one folder per extension. MPEG_lighting is a feature
+
+  label; the normative identifiers (ISO/IEC 23090-14:2025 Table 2) are
+
+  MPEG_lights_texture_based and MPEG_lights_punctual. Schemas move
+
+  byte-identical (no cross-references). The README is split along its own
+
+  ''Semantics of ...'' subsections and schema list; shared sections (status,
+
+  overview, processing model, licence) are kept in both. Index row and REUSE
+
+  annotation follow the new folders.
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+moves:
+  extensions/MPEG/MPEG_lighting/README.md:
+  - extensions/MPEG/MPEG_lights_texture_based/README.md
+  - extensions/MPEG/MPEG_lights_punctual/README.md
+  extensions/MPEG/MPEG_lighting/schema/MPEG_lights_texture_based.schema.json:
+  - extensions/MPEG/MPEG_lights_texture_based/schema/MPEG_lights_texture_based.schema.json
+  extensions/MPEG/MPEG_lighting/schema/MPEG_lights_texture_based.light.schema.json:
+  - extensions/MPEG/MPEG_lights_texture_based/schema/MPEG_lights_texture_based.light.schema.json
+  extensions/MPEG/MPEG_lighting/schema/MPEG_lights_punctual.schema.json:
+  - extensions/MPEG/MPEG_lights_punctual/schema/MPEG_lights_punctual.schema.json
+  extensions/MPEG/MPEG_lighting/schema/MPEG_lights_punctual.light.schema.json:
+  - extensions/MPEG/MPEG_lights_punctual/schema/MPEG_lights_punctual.light.schema.json
+transforms:
+- id: A-title-texture_based
+  category: A
+  type: regex
+  pattern: ^#\s+Lighting$
+  replacement: '# MPEG_lights_texture_based'
+  files:
+  - extensions/MPEG/MPEG_lights_texture_based/README.md
+  expected_total: 1
+  description: 'folder split: title = identifier'
+- id: A-title-punctual
+  category: A
+  type: regex
+  pattern: ^#\s+Lighting$
+  replacement: '# MPEG_lights_punctual'
+  files:
+  - extensions/MPEG/MPEG_lights_punctual/README.md
+  expected_total: 1
+  description: 'folder split: title = identifier'
+- id: A-split-drop-punctual-semantics
+  category: A
+  type: regex
+  pattern: (?s)### Semantics of the MPEG_lights_punctual extension\n.*?(?=\n## Processing model)
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_lights_texture_based/README.md
+  expected_total: 1
+  description: section belongs to MPEG_lights_punctual/README.md
+- id: A-split-drop-texture-semantics
+  category: A
+  type: regex
+  pattern: (?s)### Semantics of the MPEG_lights_texture_based extension\n.*?(?=### Semantics of the MPEG_lights_punctual
+    extension)
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_lights_punctual/README.md
+  expected_total: 1
+  description: section belongs to MPEG_lights_texture_based/README.md
+- id: A-split-schema-link-texture
+  category: A
+  type: regex
+  pattern: '^\* \*\*JSON schema\*\*: \[MPEG_lights_punctual\.schema\.json\]\(\./schema/MPEG_lights_punctual\.schema\.json\)\n'
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_lights_texture_based/README.md
+  expected_total: 1
+  description: schema list per extension
+- id: A-split-schema-link-punctual
+  category: A
+  type: regex
+  pattern: '^\* \*\*JSON schema\*\*: \[MPEG_lights_texture_based\.schema\.json\]\(\./schema/MPEG_lights_texture_based\.schema\.json\)\n'
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_lights_punctual/README.md
+  expected_total: 1
+  description: schema list per extension
+repo_edits:
+- file: REUSE.toml
+  old: '    "extensions/MPEG/MPEG_lighting/**",
+
+    '
+  new: "    \"extensions/MPEG/MPEG_lights_punctual/**\",\n    \"extensions/MPEG/MPEG_lights_texture_based/**\",\n"
+- file: REUSE.toml
+  old: extension package(s) MPEG_lighting (ISO/IEC 23090-14)
+  new: extensions MPEG_lights_punctual, MPEG_lights_texture_based (ISO/IEC 23090-14)
+- file: extensions/README.md
+  old: '| [MPEG_lighting](./MPEG/MPEG_lighting/README.md) | MPEG (ISO/IEC JTC 1/SC 29/WG 3) | Punctual and texture-based
+    lights (MPEG_lights_punctual, MPEG_lights_texture_based; ISO/IEC 23090-14). |'
+  new: '| [MPEG_lights_punctual](./MPEG/MPEG_lights_punctual/README.md) | MPEG (ISO/IEC JTC 1/SC 29/WG 3) | Punctual
+    lights with timed color, intensity and range, physical or virtual (ISO/IEC 23090-14). |
+
+    | [MPEG_lights_texture_based](./MPEG/MPEG_lights_texture_based/README.md) | MPEG (ISO/IEC JTC 1/SC 29/WG 3)
+    | Image-based lighting that varies over time (ISO/IEC 23090-14). |'

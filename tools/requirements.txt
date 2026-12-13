@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+jsonschema==4.26.0
+referencing==0.37.0
+PyYAML==6.0.4
+reuse[charset-normalizer]==6.3.0
+pre-commit==4.7.0

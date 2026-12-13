@@ -1,0 +1,28 @@
+[
+ {
+  "source_repo": "MPEGGroup/glTF (rel/MPEG_sampler_ycbcr, KhronosGroup/glTF#2536)",
+  "commit": "2b195e65da933785854f149413439abde6de0ded",
+  "source_path": "extensions/2.0/Vendor/MPEG_sampler_YCbCr/README.md",
+  "source_git_blob": "c030108af4157a38e3817873359f0a1717d460e4",
+  "source_sha256": "1f14918d7ea103651264c7d134a8b20896a8100f77f565453223ce8d19677a14",
+  "source_bytes": 4300,
+  "destination": "extensions/MPEG/MPEG_sampler_YCbCr/README.md",
+  "destination_sha256": "e3d5b481aab84cbd76914b950eb9490f891b86925539f5f04d34a866ab4b38e6",
+  "destination_git_blob": "9b23b6d7497cf8df52bc5c01266c1a8796aeff28",
+  "byte_identical": false,
+  "kind": "md"
+ },
+ {
+  "source_repo": "MPEGGroup/glTF (rel/MPEG_sampler_ycbcr, KhronosGroup/glTF#2536)",
+  "commit": "2b195e65da933785854f149413439abde6de0ded",
+  "source_path": "extensions/2.0/Vendor/MPEG_sampler_YCbCr/schema/MPEG_sampler_YCbCr.schema.json",
+  "source_git_blob": "fd5c2fa79d9745bc3348ecdaf84294d2ee1f1c35",
+  "source_sha256": "6495bfb8814e285451314c70f69141764b64580b197337a9567fa2206da4b151",
+  "source_bytes": 1878,
+  "destination": "extensions/MPEG/MPEG_sampler_YCbCr/schema/MPEG_sampler_YCbCr.schema.json",
+  "destination_sha256": "457a2878bd2534b9f28bbfe9fcfea91e860c28db8c93712f79d6939b1ec1bb70",
+  "destination_git_blob": "03c81c0e7a8d1d04418eda37af130d60c7bc4f8a",
+  "byte_identical": false,
+  "kind": "json"
+ }
+]

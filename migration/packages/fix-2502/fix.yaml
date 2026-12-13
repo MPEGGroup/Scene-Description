@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+# Class A/B corrections (mechanical/editorial; normative equivalence documented per transform). Built by tools/build_fix_branch.py.
+message: 'MPEG_haptic, MPEG_haptic_material: README titles = identifiers (class B)
+
+
+  Titles ''MPEG_haptics'' and ''MPEG_haptics_material'' are non-normative variants;
+
+  ISO/IEC 23090-14:2025 Table 2 identifiers are MPEG_haptic and
+
+  MPEG_haptic_material. No specification text, schema or table changed.
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+transforms:
+- id: B-title-haptic
+  category: B
+  type: regex
+  pattern: ^#\s+MPEG_haptics$
+  replacement: '# MPEG_haptic'
+  files:
+  - extensions/MPEG/MPEG_haptic/README.md
+  expected_total: 1
+  description: README title = normative identifier (ISO/IEC 23090-14:2025 Table 2)
+- id: B-title-haptic_material
+  category: B
+  type: regex
+  pattern: ^#\s+MPEG_haptics_material$
+  replacement: '# MPEG_haptic_material'
+  files:
+  - extensions/MPEG/MPEG_haptic_material/README.md
+  expected_total: 1
+  description: README title = normative identifier (ISO/IEC 23090-14:2025 Table 2)

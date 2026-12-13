@@ -1,0 +1,1637 @@
+{
+ "current_meeting": 156,
+ "entries": [
+  {
+   "amendment": "",
+   "blocked": null,
+   "conformance": "published",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "1st edition",
+   "edition_key": 1,
+   "feature_group": "",
+   "folder": "MPEG_accessor_timed",
+   "github_issues": [],
+   "id": 0,
+   "identifier": "MPEG_accessor_timed",
+   "implementation": "available",
+   "iso_document": "ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025",
+   "khronos": "submitted",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "MPEG_accessor_timed (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_accessor_timed"
+    },
+    {
+     "label": "KhronosGroup/glTF#2203",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2203"
+    },
+    {
+     "label": "glTF-Community#14",
+     "url": "https://github.com/KhronosGroup/glTF-Community/pull/14"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/80900.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "MPEG_accessor_timed",
+   "next_gaps": [
+    "Hosted location recorded; replaced submissions marked superseded with a link to the successor",
+    "khronos is 'submitted'; needs one of merged"
+   ],
+   "next_stage": "khronos-hosted",
+   "open_issues": [
+    "Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)"
+   ],
+   "publication": "public-package",
+   "readiness": "in-progress",
+   "stage": "khronos-submitted",
+   "stage_index": 5,
+   "stage_title": "Khronos submission",
+   "summary": "Marks an accessor as timed: the data it reads from a circular buffer can change over time.",
+   "summary_source": "MPEG_accessor_timed README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": null,
+   "conformance": "published",
+   "coordinator": "",
+   "dependencies": [
+    "MPEG_accessor_timed",
+    "MPEG_buffer_circular",
+    "MPEG_media"
+   ],
+   "edition": "1st edition",
+   "edition_key": 1,
+   "feature_group": "",
+   "folder": "MPEG_animation_timing",
+   "github_issues": [],
+   "id": 1,
+   "identifier": "MPEG_animation_timing",
+   "implementation": "available",
+   "iso_document": "ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025",
+   "khronos": "submitted",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "MPEG_animation_timing (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_animation_timing"
+    },
+    {
+     "label": "KhronosGroup/glTF#2203",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2203"
+    },
+    {
+     "label": "glTF-Community#14",
+     "url": "https://github.com/KhronosGroup/glTF-Community/pull/14"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/80900.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "MPEG_animation_timing",
+   "next_gaps": [
+    "Hosted location recorded; replaced submissions marked superseded with a link to the successor",
+    "khronos is 'submitted'; needs one of merged"
+   ],
+   "next_stage": "khronos-hosted",
+   "open_issues": [
+    "Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)"
+   ],
+   "publication": "public-package",
+   "readiness": "in-progress",
+   "stage": "khronos-submitted",
+   "stage_index": 5,
+   "stage_title": "Khronos submission",
+   "summary": "Aligns glTF animations with media timelines so that animations and media can be controlled together.",
+   "summary_source": "MPEG_animation_timing README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": null,
+   "conformance": "published",
+   "coordinator": "",
+   "dependencies": [
+    "MPEG_accessor_timed"
+   ],
+   "edition": "1st edition",
+   "edition_key": 1,
+   "feature_group": "",
+   "folder": "MPEG_audio_spatial",
+   "github_issues": [],
+   "id": 2,
+   "identifier": "MPEG_audio_spatial",
+   "implementation": "available",
+   "iso_document": "ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025",
+   "khronos": "submitted",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "MPEG_audio_spatial (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_audio_spatial"
+    },
+    {
+     "label": "KhronosGroup/glTF#2203",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2203"
+    },
+    {
+     "label": "glTF-Community#14",
+     "url": "https://github.com/KhronosGroup/glTF-Community/pull/14"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/80900.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "MPEG_audio_spatial",
+   "next_gaps": [
+    "Hosted location recorded; replaced submissions marked superseded with a link to the successor",
+    "khronos is 'submitted'; needs one of merged"
+   ],
+   "next_stage": "khronos-hosted",
+   "open_issues": [
+    "Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)",
+    "2nd edition adds isCluster, clusterProperties, targetSampleRate: submit as a separate single-extension update after migration (entry 23)"
+   ],
+   "publication": "public-package",
+   "readiness": "in-progress",
+   "stage": "khronos-submitted",
+   "stage_index": 5,
+   "stage_title": "Khronos submission",
+   "summary": "Adds spatial audio (audio sources, reverb and listener) to the scene or to nodes.",
+   "summary_source": "MPEG_audio_spatial README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": null,
+   "conformance": "published",
+   "coordinator": "",
+   "dependencies": [
+    "MPEG_media"
+   ],
+   "edition": "1st edition",
+   "edition_key": 1,
+   "feature_group": "",
+   "folder": "MPEG_buffer_circular",
+   "github_issues": [],
+   "id": 3,
+   "identifier": "MPEG_buffer_circular",
+   "implementation": "available",
+   "iso_document": "ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025",
+   "khronos": "submitted",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "MPEG_buffer_circular (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_buffer_circular"
+    },
+    {
+     "label": "KhronosGroup/glTF#2203",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2203"
+    },
+    {
+     "label": "glTF-Community#14",
+     "url": "https://github.com/KhronosGroup/glTF-Community/pull/14"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/80900.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "MPEG_buffer_circular",
+   "next_gaps": [
+    "Hosted location recorded; replaced submissions marked superseded with a link to the successor",
+    "khronos is 'submitted'; needs one of merged"
+   ],
+   "next_stage": "khronos-hosted",
+   "open_issues": [
+    "Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)"
+   ],
+   "publication": "public-package",
+   "readiness": "in-progress",
+   "stage": "khronos-submitted",
+   "stage_index": 5,
+   "stage_title": "Khronos submission",
+   "summary": "Describes a buffer as a circular buffer that is filled with timed data at run time.",
+   "summary_source": "MPEG_buffer_circular README and schema (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": null,
+   "conformance": "published",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "1st edition",
+   "edition_key": 1,
+   "feature_group": "",
+   "folder": "MPEG_media",
+   "github_issues": [],
+   "id": 4,
+   "identifier": "MPEG_media",
+   "implementation": "available",
+   "iso_document": "ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025",
+   "khronos": "submitted",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "MPEG_media (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_media"
+    },
+    {
+     "label": "KhronosGroup/glTF#2203",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2203"
+    },
+    {
+     "label": "glTF-Community#14",
+     "url": "https://github.com/KhronosGroup/glTF-Community/pull/14"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/80900.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "MPEG_media",
+   "next_gaps": [
+    "Hosted location recorded; replaced submissions marked superseded with a link to the successor",
+    "khronos is 'submitted'; needs one of merged"
+   ],
+   "next_stage": "khronos-hosted",
+   "open_issues": [
+    "Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)",
+    "ed.1 schema requires oneOf startTime/autoplay; ed.2 makes both optional: separate single-extension update (entry 24)"
+   ],
+   "publication": "public-package",
+   "readiness": "in-progress",
+   "stage": "khronos-submitted",
+   "stage_index": 5,
+   "stage_title": "Khronos submission",
+   "summary": "Lists the media items, alternatives and tracks that other MPEG extensions reference.",
+   "summary_source": "MPEG_media README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": null,
+   "conformance": "published",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "1st edition",
+   "edition_key": 1,
+   "feature_group": "",
+   "folder": "MPEG_mesh_linking",
+   "github_issues": [],
+   "id": 5,
+   "identifier": "MPEG_mesh_linking",
+   "implementation": "available",
+   "iso_document": "ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025",
+   "khronos": "submitted",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "MPEG_mesh_linking (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_mesh_linking"
+    },
+    {
+     "label": "KhronosGroup/glTF#2203",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2203"
+    },
+    {
+     "label": "glTF-Community#14",
+     "url": "https://github.com/KhronosGroup/glTF-Community/pull/14"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/80900.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "MPEG_mesh_linking",
+   "next_gaps": [
+    "Hosted location recorded; replaced submissions marked superseded with a link to the successor",
+    "khronos is 'submitted'; needs one of merged"
+   ],
+   "next_stage": "khronos-hosted",
+   "open_issues": [
+    "Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)"
+   ],
+   "publication": "public-package",
+   "readiness": "in-progress",
+   "stage": "khronos-submitted",
+   "stage_index": 5,
+   "stage_title": "Khronos submission",
+   "summary": "Links a dependent mesh to a shadow mesh so that it can be transformed and animated through it.",
+   "summary_source": "MPEG_mesh_linking README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": null,
+   "conformance": "published",
+   "coordinator": "",
+   "dependencies": [
+    "MPEG_media"
+   ],
+   "edition": "1st edition",
+   "edition_key": 1,
+   "feature_group": "",
+   "folder": "MPEG_scene_dynamic",
+   "github_issues": [],
+   "id": 6,
+   "identifier": "MPEG_scene_dynamic",
+   "implementation": "available",
+   "iso_document": "ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025",
+   "khronos": "submitted",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "MPEG_scene_dynamic (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_scene_dynamic"
+    },
+    {
+     "label": "KhronosGroup/glTF#2203",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2203"
+    },
+    {
+     "label": "glTF-Community#14",
+     "url": "https://github.com/KhronosGroup/glTF-Community/pull/14"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/80900.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "MPEG_scene_dynamic",
+   "next_gaps": [
+    "Hosted location recorded; replaced submissions marked superseded with a link to the successor",
+    "khronos is 'submitted'; needs one of merged"
+   ],
+   "next_stage": "khronos-hosted",
+   "open_issues": [
+    "Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)"
+   ],
+   "publication": "public-package",
+   "readiness": "in-progress",
+   "stage": "khronos-submitted",
+   "stage_index": 5,
+   "stage_title": "Khronos submission",
+   "summary": "Signals that the scene description is dynamic and can be updated during presentation.",
+   "summary_source": "MPEG_scene_dynamic README and schema (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": null,
+   "conformance": "published",
+   "coordinator": "",
+   "dependencies": [
+    "MPEG_accessor_timed",
+    "MPEG_media"
+   ],
+   "edition": "1st edition",
+   "edition_key": 1,
+   "feature_group": "",
+   "folder": "MPEG_texture_video",
+   "github_issues": [],
+   "id": 7,
+   "identifier": "MPEG_texture_video",
+   "implementation": "available",
+   "iso_document": "ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025",
+   "khronos": "submitted",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "MPEG_texture_video (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_texture_video"
+    },
+    {
+     "label": "KhronosGroup/glTF#2203",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2203"
+    },
+    {
+     "label": "glTF-Community#14",
+     "url": "https://github.com/KhronosGroup/glTF-Community/pull/14"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/80900.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "MPEG_texture_video",
+   "next_gaps": [
+    "Hosted location recorded; replaced submissions marked superseded with a link to the successor",
+    "khronos is 'submitted'; needs one of merged"
+   ],
+   "next_stage": "khronos-hosted",
+   "open_issues": [
+    "Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)"
+   ],
+   "publication": "public-package",
+   "readiness": "in-progress",
+   "stage": "khronos-submitted",
+   "stage_index": 5,
+   "stage_title": "Khronos submission",
+   "summary": "Links a texture to a media track listed in MPEG_media through a timed accessor (video texture).",
+   "summary_source": "MPEG_texture_video README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": null,
+   "conformance": "published",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "1st edition",
+   "edition_key": 1,
+   "feature_group": "",
+   "folder": "MPEG_viewport_recommended",
+   "github_issues": [],
+   "id": 8,
+   "identifier": "MPEG_viewport_recommended",
+   "implementation": "available",
+   "iso_document": "ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025",
+   "khronos": "submitted",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "MPEG_viewport_recommended (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_viewport_recommended"
+    },
+    {
+     "label": "KhronosGroup/glTF#2203",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2203"
+    },
+    {
+     "label": "glTF-Community#14",
+     "url": "https://github.com/KhronosGroup/glTF-Community/pull/14"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/80900.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "MPEG_viewport_recommended",
+   "next_gaps": [
+    "Hosted location recorded; replaced submissions marked superseded with a link to the successor",
+    "khronos is 'submitted'; needs one of merged"
+   ],
+   "next_stage": "khronos-hosted",
+   "open_issues": [
+    "Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)"
+   ],
+   "publication": "public-package",
+   "readiness": "in-progress",
+   "stage": "khronos-submitted",
+   "stage_index": 5,
+   "stage_title": "Khronos submission",
+   "summary": "Links a camera to timed recommended-viewport information.",
+   "summary_source": "MPEG_viewport_recommended README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "ed.2 + Amd 1 (consolidated)",
+   "blocked": {
+    "reason": "decision-pending",
+    "refs": [
+     "coordinate/coordinates/geoCoordinate",
+     "schema file names",
+     "dependency declaration",
+     "alignment with Amd 1 (details withheld until publication)"
+    ]
+   },
+   "conformance": "not evidenced",
+   "coordinator": "",
+   "dependencies": [
+    "MPEG_lights_texture_based"
+   ],
+   "edition": "2nd edition + Amd 1",
+   "edition_key": 3,
+   "feature_group": "",
+   "folder": "MPEG_anchor",
+   "github_issues": [],
+   "id": 9,
+   "identifier": "MPEG_anchor",
+   "implementation": "not evidenced",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "MPEG_anchor (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_anchor"
+    },
+    {
+     "label": "KhronosGroup/glTF#2575",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2575"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90213.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "fdis",
+   "name": "MPEG_anchor",
+   "next_gaps": [
+    "Community Hosting CLA accepted for the submitting identity (external dependency, not a technical gap)",
+    "Package validated (tools/mpeg_ext_validate.py, 0 failures) against the pinned baseline",
+    "glTF-Community pull request recorded in the register (registry field community.pr)",
+    "Review state, requested changes, effect on the ISO/IEC text and next MPEG action recorded",
+    "External submission approved (docs/submission-approval-gate.md)",
+    "khronos is 'legacy-open'; needs one of submitted, changes-requested, merged",
+    "submission.pr_url must be recorded",
+    "submission.submitted must be recorded",
+    "submission.submitter must be recorded",
+    "submission.cla.status must be recorded"
+   ],
+   "next_stage": "khronos-submitted",
+   "open_issues": [
+    "ed.2 state is not submitted separately; the package carries the consolidated ed.2 + Amd 1 text",
+    "$ref case mismatch MPEG_recommendedSpatialComputingConfig vs lowercase file names (#2575): corrected on fix branch (class A, 5 refs)",
+    "schema MPEG_anchor.anchor.schema.json (#2575) describes property light as referring to non-existent MPEG_lights_video_based; ed.2 Table 28 says MPEG_lights_texture_based",
+    "schema files MPEG_recommendedspatialcomputingconfig.* do not carry the extension name (property schemas)",
+    "#2501 closed duplicate; #2276 (2023 draft) open and superseded",
+    "trackable schema: type 6 requires geoCoordinate but the property is coordinate; ed.2 Table 29 names it coordinates (WG 3 decision needed)"
+   ],
+   "publication": "public-package",
+   "readiness": "blocked",
+   "stage": "published",
+   "stage_index": 4,
+   "stage_title": "Public MPEG publication",
+   "summary": "Anchors nodes or the scene to trackables in the real world for augmented reality.",
+   "summary_source": "MPEG_anchor README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": {
+    "reason": "decision-pending",
+    "refs": [
+     "dependency declaration"
+    ]
+   },
+   "conformance": "in-progress",
+   "coordinator": "",
+   "dependencies": [
+    "MPEG_media"
+   ],
+   "edition": "2nd edition",
+   "edition_key": 2,
+   "feature_group": "",
+   "folder": "MPEG_haptic",
+   "github_issues": [],
+   "id": 10,
+   "identifier": "MPEG_haptic",
+   "implementation": "tracking",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "MPEG_haptic (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_haptic"
+    },
+    {
+     "label": "KhronosGroup/glTF#2502",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2502"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90191.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "published",
+   "name": "MPEG_haptic",
+   "next_gaps": [
+    "Community Hosting CLA accepted for the submitting identity (external dependency, not a technical gap)",
+    "Package validated (tools/mpeg_ext_validate.py, 0 failures) against the pinned baseline",
+    "glTF-Community pull request recorded in the register (registry field community.pr)",
+    "Review state, requested changes, effect on the ISO/IEC text and next MPEG action recorded",
+    "External submission approved (docs/submission-approval-gate.md)",
+    "khronos is 'legacy-open'; needs one of submitted, changes-requested, merged",
+    "submission.pr_url must be recorded",
+    "submission.submitted must be recorded",
+    "submission.submitter must be recorded",
+    "submission.cla.status must be recorded"
+   ],
+   "next_stage": "khronos-submitted",
+   "open_issues": [
+    "README title 'MPEG_haptics' differs from identifier",
+    "#2278 (2023 draft, MPEG_material_haptic) open and superseded"
+   ],
+   "publication": "public-package",
+   "readiness": "blocked",
+   "stage": "published",
+   "stage_index": 4,
+   "stage_title": "Public MPEG publication",
+   "summary": "Adds haptic media and haptic objects to the scene.",
+   "summary_source": "MPEG_haptic README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": {
+    "reason": "normative-discrepancy",
+    "refs": [
+     "unresolved $ref in MPEG_haptic_material.material.texture.schema.json (textureInfo, glTF core #2711); also in the published ISO/IEC schema"
+    ]
+   },
+   "conformance": "in-progress",
+   "coordinator": "",
+   "dependencies": [
+    "MPEG_haptic"
+   ],
+   "edition": "2nd edition",
+   "edition_key": 2,
+   "feature_group": "",
+   "folder": "MPEG_haptic_material",
+   "github_issues": [],
+   "id": 11,
+   "identifier": "MPEG_haptic_material",
+   "implementation": "tracking",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "MPEG_haptic_material (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_haptic_material"
+    },
+    {
+     "label": "KhronosGroup/glTF#2502",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2502"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90191.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "published",
+   "name": "MPEG_haptic_material",
+   "next_gaps": [
+    "Community Hosting CLA accepted for the submitting identity (external dependency, not a technical gap)",
+    "Package validated (tools/mpeg_ext_validate.py, 0 failures) against the pinned baseline",
+    "glTF-Community pull request recorded in the register (registry field community.pr)",
+    "Review state, requested changes, effect on the ISO/IEC text and next MPEG action recorded",
+    "External submission approved (docs/submission-approval-gate.md)",
+    "khronos is 'legacy-open'; needs one of submitted, changes-requested, merged",
+    "submission.pr_url must be recorded",
+    "submission.submitted must be recorded",
+    "submission.submitter must be recorded",
+    "submission.cla.status must be recorded"
+   ],
+   "next_stage": "khronos-submitted",
+   "open_issues": [
+    "README title 'MPEG_haptics_material' differs from identifier",
+    "unresolved $ref in MPEG_haptic_material.material.texture.schema.json"
+   ],
+   "publication": "public-package",
+   "readiness": "blocked",
+   "stage": "published",
+   "stage_index": 4,
+   "stage_title": "Public MPEG publication",
+   "summary": "Adds haptic properties to materials.",
+   "summary_source": "MPEG_haptic_material README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "ed.2 + Amd 1 (consolidated)",
+   "blocked": {
+    "reason": "decision-pending",
+    "refs": [
+     "folder split, file names",
+     "non-normative action properties",
+     "alignment with Amd 1 (details withheld until publication)",
+     "dependency declaration"
+    ]
+   },
+   "conformance": "in-progress",
+   "coordinator": "",
+   "dependencies": [
+    "MPEG_haptic"
+   ],
+   "edition": "2nd edition + Amd 1",
+   "edition_key": 3,
+   "feature_group": "MPEG_interactivity",
+   "folder": "MPEG_interactivity",
+   "github_issues": [],
+   "id": 12,
+   "identifier": "MPEG_scene_interactivity",
+   "implementation": "tracking",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "MPEG_interactivity (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_interactivity"
+    },
+    {
+     "label": "KhronosGroup/glTF#2503",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2503"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90213.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "fdis",
+   "name": "MPEG_scene_interactivity",
+   "next_gaps": [
+    "Community Hosting CLA accepted for the submitting identity (external dependency, not a technical gap)",
+    "Package validated (tools/mpeg_ext_validate.py, 0 failures) against the pinned baseline",
+    "glTF-Community pull request recorded in the register (registry field community.pr)",
+    "Review state, requested changes, effect on the ISO/IEC text and next MPEG action recorded",
+    "External submission approved (docs/submission-approval-gate.md)",
+    "khronos is 'legacy-open'; needs one of submitted, changes-requested, merged",
+    "submission.pr_url must be recorded",
+    "submission.submitted must be recorded",
+    "submission.submitter must be recorded",
+    "submission.cla.status must be recorded"
+   ],
+   "next_stage": "khronos-submitted",
+   "open_issues": [
+    "6 $ref to MPEG_scene_interactivity.*.schema.json unresolved; files are named MPEG_interactivity.*",
+    "Package to be aligned with Amd 1 (under publication) before submission",
+    "non-normative avatar/permission properties in action schema",
+    "#2279 (2023 draft) open and superseded",
+    "README text to be aligned with Amd 1 (under publication) before submission"
+   ],
+   "publication": "public-package",
+   "readiness": "blocked",
+   "stage": "published",
+   "stage_index": 4,
+   "stage_title": "Public MPEG publication",
+   "summary": "Defines scene-level interactivity: behaviours composed of triggers and actions.",
+   "summary_source": "MPEG_interactivity README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": {
+    "reason": "decision-pending",
+    "refs": [
+     "shared package with entry 26 (KhronosGroup/glTF#2576): alignment decision recorded on entry 26",
+     "KHR_animation_pointer question",
+     "dependency declarations"
+    ]
+   },
+   "conformance": "in-progress",
+   "coordinator": "",
+   "dependencies": [
+    "EXT_lights_image_based"
+   ],
+   "edition": "2nd edition",
+   "edition_key": 2,
+   "feature_group": "MPEG_lighting",
+   "folder": "MPEG_lighting",
+   "github_issues": [],
+   "id": 13,
+   "identifier": "MPEG_lights_texture_based",
+   "implementation": "tracking",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "MPEG_lighting (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_lighting"
+    },
+    {
+     "label": "KhronosGroup/glTF#2576",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2576"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90191.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "published",
+   "name": "MPEG_lights_texture_based",
+   "next_gaps": [
+    "Community Hosting CLA accepted for the submitting identity (external dependency, not a technical gap)",
+    "Package validated (tools/mpeg_ext_validate.py, 0 failures) against the pinned baseline",
+    "glTF-Community pull request recorded in the register (registry field community.pr)",
+    "Review state, requested changes, effect on the ISO/IEC text and next MPEG action recorded",
+    "External submission approved (docs/submission-approval-gate.md)",
+    "khronos is 'legacy-open'; needs one of submitted, changes-requested, merged",
+    "submission.pr_url must be recorded",
+    "submission.submitted must be recorded",
+    "submission.submitter must be recorded",
+    "submission.cla.status must be recorded"
+   ],
+   "next_stage": "khronos-submitted",
+   "open_issues": [
+    "unanswered review question on overlap with KHR_animation_pointer (#2576)",
+    "MPEG_lighting/schema/MPEG_lights_texture_based.schema.json in this repository is empty (0 bytes); the schema is in",
+    "Scene-Description lights_updates branch (PR #21) identical to #2576",
+    "#2280 (2023 draft) open and superseded"
+   ],
+   "publication": "public-package",
+   "readiness": "blocked",
+   "stage": "published",
+   "stage_index": 4,
+   "stage_title": "Public MPEG publication",
+   "summary": "Adds texture-based lights.",
+   "summary_source": "MPEG_lighting README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": {
+    "reason": "external-dependency",
+    "refs": [
+     "Edition 1 migration (KhronosGroup/glTF-Community#14) open, not merged; new-extension pull requests follow it (docs/khronos-submission.md section 3)"
+    ]
+   },
+   "conformance": "in-progress",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "2nd edition",
+   "edition_key": 2,
+   "feature_group": "",
+   "folder": "MPEG_node_avatar",
+   "github_issues": [],
+   "id": 14,
+   "identifier": "MPEG_node_avatar",
+   "implementation": "tracking",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "MPEG_node_avatar (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_node_avatar"
+    },
+    {
+     "label": "KhronosGroup/glTF#2574",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2574"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90191.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "published",
+   "name": "MPEG_node_avatar",
+   "next_gaps": [
+    "Community Hosting CLA accepted for the submitting identity (external dependency, not a technical gap)",
+    "glTF-Community pull request recorded in the register (registry field community.pr)",
+    "Review state, requested changes, effect on the ISO/IEC text and next MPEG action recorded",
+    "External submission approved (docs/submission-approval-gate.md)",
+    "khronos is 'legacy-open'; needs one of submitted, changes-requested, merged",
+    "submission.pr_url must be recorded",
+    "submission.submitted must be recorded",
+    "submission.submitter must be recorded",
+    "submission.cla.status must be recorded"
+   ],
+   "next_stage": "khronos-submitted",
+   "open_issues": [
+    "Coordinator role to be confirmed by WG 3",
+    "unanswered review question: comparison with VRM (#2574)",
+    "#2277 (2023 draft) open and superseded"
+   ],
+   "publication": "public-package",
+   "readiness": "blocked",
+   "stage": "published",
+   "stage_index": 4,
+   "stage_title": "Public MPEG publication",
+   "summary": "Identifies a node hierarchy as an avatar and maps it to a reference avatar model.",
+   "summary_source": "MPEG_node_avatar README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": {
+    "reason": "decision-pending",
+    "refs": [
+     "package schema differs from the published ISO/IEC schema (occupancy map property name, CAD object, atlas object version vs buffer_format, glTFid and glTFProperty references)"
+    ]
+   },
+   "conformance": "not evidenced",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "2nd edition",
+   "edition_key": 2,
+   "feature_group": "",
+   "folder": "",
+   "github_issues": [],
+   "id": 15,
+   "identifier": "MPEG_primitive_V3C",
+   "implementation": "not evidenced",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "KhronosGroup/glTF#2535",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2535"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90191.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "published",
+   "name": "MPEG_primitive_V3C",
+   "next_gaps": [
+    "Public package with normative-reference metadata, implementation status, test assets, known limitations, and approved content distinguished from exploratory material",
+    "Publication approved after the publication check (docs/submission-approval-gate.md)",
+    "publication is 'eligible'; needs one of public-package"
+   ],
+   "next_stage": "published",
+   "open_issues": [
+    "License section missing in source; added with the standard MPEG notice (confirm)",
+    "#2281 (2023 draft) open and superseded",
+    "package schema differs from the published ISO/IEC 23090-14:2025 schema (electronic insert ed-2/en/MPEG_primitive_V3C/): occupancy map property _MPEG_V3C_OVD_MAP (ISO) vs _MPEG_V3C_OVD_MAPS (package); ISO adds _MPEG_V3C_CAD with MPEG_primitive_V3C.CAD.schema.json; in the atlas object ISO replaces the integer property version by buffer_format (baseline, extended, miv or another string); ISO defines _MPEG_V3C_AD as the atlas object and uses glTFid references where the package uses integers; ISO adds the glTFProperty base to the atlas, attribute and CAD objects. Normative discrepancy: WG 3 to decide the alignment"
+   ],
+   "publication": "eligible",
+   "readiness": "blocked",
+   "stage": "mpeg-approved",
+   "stage_index": 3,
+   "stage_title": "MPEG approval and ISO snapshot",
+   "summary": "Carries V3C (visual volumetric video-based coding) content as mesh primitives.",
+   "summary_source": "KhronosGroup/glTF#2535 README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": {
+    "reason": "decision-pending",
+    "refs": [
+     "package schema lacks the glTFProperty base of the published ISO/IEC schema"
+    ]
+   },
+   "conformance": "not evidenced",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "2nd edition",
+   "edition_key": 2,
+   "feature_group": "",
+   "folder": "",
+   "github_issues": [],
+   "id": 16,
+   "identifier": "MPEG_sampler_YCbCr",
+   "implementation": "not evidenced",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-13",
+   "links": [
+    {
+     "label": "KhronosGroup/glTF#2536",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2536"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90191.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "published",
+   "name": "MPEG_sampler_YCbCr",
+   "next_gaps": [
+    "Public package with normative-reference metadata, implementation status, test assets, known limitations, and approved content distinguished from exploratory material",
+    "Publication approved after the publication check (docs/submission-approval-gate.md)",
+    "publication is 'eligible'; needs one of public-package"
+   ],
+   "next_stage": "published",
+   "open_issues": [
+    "README says MPEG_MPEG_sampler_YCbCr 9 times (corrected on the fix branch, class B); schema title empty",
+    "License section missing in source; added with the standard MPEG notice (confirm)",
+    "no conformance/reference-software reference in README",
+    "#2282 (2023 draft) open and superseded",
+    "package schema lacks the glTFProperty base (allOf) of the published ISO/IEC 23090-14:2025 schema (electronic insert ed-2/en/MPEG_sampler_YCbCr/); otherwise identical. Align the package with the ISO schema (WG 3 to confirm)"
+   ],
+   "publication": "eligible",
+   "readiness": "blocked",
+   "stage": "mpeg-approved",
+   "stage_index": 3,
+   "stage_title": "MPEG approval and ISO snapshot",
+   "summary": "Adds YCbCr sampler conversion information for textures.",
+   "summary_source": "KhronosGroup/glTF#2536 README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "Amd 1",
+   "blocked": {
+    "reason": "decision-pending",
+    "refs": [
+     "reference schema form",
+     "confirmations",
+     "dependency declaration"
+    ]
+   },
+   "conformance": "not evidenced",
+   "coordinator": "",
+   "dependencies": [
+    "KHR_gaussian_splatting",
+    "MPEG_accessor_timed"
+   ],
+   "edition": "2nd edition + Amd 1",
+   "edition_key": 3,
+   "feature_group": "",
+   "folder": "",
+   "github_issues": [],
+   "id": 17,
+   "identifier": "MPEG_gaussian_splatting_transport",
+   "implementation": "not evidenced",
+   "iso_document": "ISO/IEC 23090-14:2025/Amd 1 (FDAM)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "KhronosGroup/glTF#2573",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2573"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90213.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "fdis",
+   "name": "MPEG_gaussian_splatting_transport",
+   "next_gaps": [
+    "Public package with normative-reference metadata, implementation status, test assets, known limitations, and approved content distinguished from exploratory material",
+    "Publication approved after the publication check (docs/submission-approval-gate.md)",
+    "publication is 'eligible'; needs one of public-package"
+   ],
+   "next_stage": "published",
+   "open_issues": [
+    "Package to be aligned with Amd 1 (under publication) before submission",
+    "depends on KHR_gaussian_splatting (KhronosGroup/glTF#2490, merged)",
+    "#2573 also edits the legacy extension index (not carried over)"
+   ],
+   "publication": "eligible",
+   "readiness": "blocked",
+   "stage": "mpeg-approved",
+   "stage_index": 3,
+   "stage_title": "MPEG approval and ISO snapshot",
+   "summary": "Adds transport and streaming capabilities to KHR_gaussian_splatting.",
+   "summary_source": "KhronosGroup/glTF#2573 README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "Amd 1",
+   "blocked": {
+    "reason": "decision-pending",
+    "refs": [
+     "schema constraint (details withheld until publication)"
+    ]
+   },
+   "conformance": "not evidenced",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "2nd edition + Amd 1",
+   "edition_key": 3,
+   "feature_group": "",
+   "folder": "",
+   "github_issues": [],
+   "id": 18,
+   "identifier": "MPEG_material_stereo",
+   "implementation": "not evidenced",
+   "iso_document": "ISO/IEC 23090-14:2025/Amd 1 (FDAM)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "KhronosGroup/glTF#2554",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2554"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90213.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "fdis",
+   "name": "MPEG_material_stereo",
+   "next_gaps": [
+    "Public package with normative-reference metadata, implementation status, test assets, known limitations, and approved content distinguished from exploratory material",
+    "Publication approved after the publication check (docs/submission-approval-gate.md)",
+    "publication is 'eligible'; needs one of public-package"
+   ],
+   "next_stage": "published",
+   "open_issues": [
+    "MPEG_material_stereo.schema.json is invalid JSON (unterminated $schema string) in #2554: needs editorial correction by coordinator",
+    "broken schema link repaired mechanically"
+   ],
+   "publication": "eligible",
+   "readiness": "blocked",
+   "stage": "mpeg-approved",
+   "stage_index": 3,
+   "stage_title": "MPEG approval and ISO snapshot",
+   "summary": "Adds stereoscopic material support.",
+   "summary_source": "KhronosGroup/glTF#2554 README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "Amd 1",
+   "blocked": {
+    "reason": "missing-deliverable",
+    "refs": [
+     "no MPEGGroup/glTF branch, extension package or pull request",
+     "no sample asset, validator cases or implementation evidence"
+    ]
+   },
+   "conformance": "not evidenced",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "2nd edition + Amd 1",
+   "edition_key": 3,
+   "feature_group": "",
+   "folder": "",
+   "github_issues": [],
+   "id": 21,
+   "identifier": "MPEG_node_mapping",
+   "implementation": "not evidenced",
+   "iso_document": "ISO/IEC 23090-14:2025/Amd 1 (FDAM)",
+   "khronos": "none",
+   "kind": "extension",
+   "last_verified": "2026-12-11",
+   "links": [
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90213.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "fdis",
+   "name": "MPEG_node_mapping",
+   "next_gaps": [
+    "Public package with normative-reference metadata, implementation status, test assets, known limitations, and approved content distinguished from exploratory material",
+    "ISO/IEC copyright notice and licence information represented; no licence stated unless verified",
+    "Publication approved after the publication check (docs/submission-approval-gate.md)",
+    "publication is 'eligible'; needs one of public-package"
+   ],
+   "next_stage": "published",
+   "open_issues": [
+    "package to be prepared from the published ISO/IEC Amd 1 schema (no MPEGGroup/glTF branch or pull request yet; details of the amendment text withheld until publication)"
+   ],
+   "publication": "eligible",
+   "readiness": "blocked",
+   "stage": "mpeg-approved",
+   "stage_index": 3,
+   "stage_title": "MPEG approval and ISO snapshot",
+   "summary": "Maps glTF nodes for the integration of MPEG-I audio.",
+   "summary_source": "ISO/IEC 23090-14:2025/Amd 1 electronic insert, MPEG_node_mapping.schema.json description (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": {
+    "reason": "missing-deliverable",
+    "refs": [
+     "2nd-edition schema and README not on GitHub (register decisions_pending)"
+    ]
+   },
+   "conformance": "not evidenced",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "2nd edition",
+   "edition_key": 2,
+   "feature_group": "",
+   "folder": "MPEG_audio_spatial",
+   "github_issues": [],
+   "id": 23,
+   "identifier": "MPEG_audio_spatial",
+   "implementation": "not evidenced",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition)",
+   "khronos": "none",
+   "kind": "update",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "MPEG_audio_spatial (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_audio_spatial"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90191.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "Update to MPEG_audio_spatial (2nd edition)",
+   "next_gaps": [
+    "Public package with normative-reference metadata, implementation status, test assets, known limitations, and approved content distinguished from exploratory material",
+    "ISO/IEC copyright notice and licence information represented; no licence stated unless verified",
+    "Publication approved after the publication check (docs/submission-approval-gate.md)",
+    "publication is 'eligible'; needs one of public-package"
+   ],
+   "next_stage": "published",
+   "open_issues": [
+    "isCluster, clusterProperties, targetSampleRate added in ed.2",
+    "glTF-Community: an update PR must contain only this one extension"
+   ],
+   "publication": "eligible",
+   "readiness": "blocked",
+   "stage": "mpeg-approved",
+   "stage_index": 3,
+   "stage_title": "MPEG approval and ISO snapshot",
+   "summary": "Second-edition revision of MPEG_audio_spatial, to be submitted as a single-extension update.",
+   "summary_source": "register open_issues; ISO/IEC 23090-14:2025",
+   "validator": "none"
+  },
+  {
+   "amendment": "",
+   "blocked": {
+    "reason": "missing-deliverable",
+    "refs": [
+     "no staged 2nd-edition package (register submission_package.staging_branch null; verification.source unresolved)"
+    ]
+   },
+   "conformance": "not evidenced",
+   "coordinator": "",
+   "dependencies": [],
+   "edition": "2nd edition",
+   "edition_key": 2,
+   "feature_group": "",
+   "folder": "MPEG_media",
+   "github_issues": [],
+   "id": 24,
+   "identifier": "MPEG_media",
+   "implementation": "not evidenced",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition)",
+   "khronos": "none",
+   "kind": "update",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "MPEG_media (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_media"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90191.html"
+    }
+   ],
+   "milestones": [],
+   "mpeg_approval": "published",
+   "name": "Update to MPEG_media (2nd edition)",
+   "next_gaps": [
+    "Public package with normative-reference metadata, implementation status, test assets, known limitations, and approved content distinguished from exploratory material",
+    "ISO/IEC copyright notice and licence information represented; no licence stated unless verified",
+    "Publication approved after the publication check (docs/submission-approval-gate.md)",
+    "publication is 'eligible'; needs one of public-package"
+   ],
+   "next_stage": "published",
+   "open_issues": [
+    "startTime/autoplay oneOf relaxed in ed.2",
+    "glTF-Community: an update PR must contain only this one extension"
+   ],
+   "publication": "eligible",
+   "readiness": "blocked",
+   "stage": "mpeg-approved",
+   "stage_index": 3,
+   "stage_title": "MPEG approval and ISO snapshot",
+   "summary": "Second-edition revision of MPEG_media, to be submitted as a single-extension update.",
+   "summary_source": "register open_issues; ISO/IEC 23090-14:2025",
+   "validator": "none"
+  },
+  {
+   "amendment": "ed.2 + Amd 1 (consolidated)",
+   "blocked": {
+    "reason": "decision-pending",
+    "refs": [
+     "folder split, file names",
+     "alignment with Amd 1 (details withheld until publication)"
+    ]
+   },
+   "conformance": "in-progress",
+   "coordinator": "",
+   "dependencies": [
+    "MPEG_scene_interactivity"
+   ],
+   "edition": "2nd edition + Amd 1",
+   "edition_key": 3,
+   "feature_group": "MPEG_interactivity",
+   "folder": "MPEG_interactivity",
+   "github_issues": [],
+   "id": 25,
+   "identifier": "MPEG_node_interactivity",
+   "implementation": "tracking",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "MPEG_interactivity (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_interactivity"
+    },
+    {
+     "label": "KhronosGroup/glTF#2503",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2503"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90213.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "fdis",
+   "name": "MPEG_node_interactivity",
+   "next_gaps": [
+    "Community Hosting CLA accepted for the submitting identity (external dependency, not a technical gap)",
+    "Package validated (tools/mpeg_ext_validate.py, 0 failures) against the pinned baseline",
+    "glTF-Community pull request recorded in the register (registry field community.pr)",
+    "Review state, requested changes, effect on the ISO/IEC text and next MPEG action recorded",
+    "External submission approved (docs/submission-approval-gate.md)",
+    "khronos is 'legacy-open'; needs one of submitted, changes-requested, merged",
+    "submission.pr_url must be recorded",
+    "submission.submitted must be recorded",
+    "submission.submitter must be recorded",
+    "submission.cla.status must be recorded"
+   ],
+   "next_stage": "khronos-submitted",
+   "open_issues": [
+    "6 $ref to MPEG_scene_interactivity.*.schema.json unresolved; files are named MPEG_interactivity.*",
+    "Package to be aligned with Amd 1 (under publication) before submission",
+    "non-normative avatar/permission properties in action schema",
+    "#2279 (2023 draft) open and superseded",
+    "README text to be aligned with Amd 1 (under publication) before submission"
+   ],
+   "publication": "public-package",
+   "readiness": "blocked",
+   "stage": "published",
+   "stage_index": 4,
+   "stage_title": "Public MPEG publication",
+   "summary": "Defines node-level interactivity that complements MPEG_scene_interactivity.",
+   "summary_source": "MPEG_interactivity README (public)",
+   "validator": "none"
+  },
+  {
+   "amendment": "ed.2 + Amd 1 (consolidated)",
+   "blocked": {
+    "reason": "decision-pending",
+    "refs": [
+     "KHR_animation_pointer question",
+     "dependency declarations",
+     "alignment with Amd 1 (details withheld until publication)"
+    ]
+   },
+   "conformance": "in-progress",
+   "coordinator": "",
+   "dependencies": [
+    "KHR_lights_punctual"
+   ],
+   "edition": "2nd edition",
+   "edition_key": 2,
+   "feature_group": "MPEG_lighting",
+   "folder": "MPEG_lighting",
+   "github_issues": [],
+   "id": 26,
+   "identifier": "MPEG_lights_punctual",
+   "implementation": "tracking",
+   "iso_document": "ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)",
+   "khronos": "legacy-open",
+   "kind": "extension",
+   "last_verified": "2026-12-10",
+   "links": [
+    {
+     "label": "MPEG_lighting (MPEG public repository)",
+     "url": "https://github.com/MPEGGroup/Scene-Description/tree/main/MPEG_lighting"
+    },
+    {
+     "label": "KhronosGroup/glTF#2576",
+     "url": "https://github.com/KhronosGroup/glTF/pull/2576"
+    },
+    {
+     "label": "ISO project",
+     "url": "https://www.iso.org/standard/90191.html"
+    }
+   ],
+   "milestones": [
+    {
+     "due_date": null,
+     "due_meeting": null,
+     "id": "khronos-vendor-migration",
+     "source": "KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026",
+     "status": "open",
+     "title": "Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community"
+    }
+   ],
+   "mpeg_approval": "fdis",
+   "name": "MPEG_lights_punctual",
+   "next_gaps": [
+    "Community Hosting CLA accepted for the submitting identity (external dependency, not a technical gap)",
+    "Package validated (tools/mpeg_ext_validate.py, 0 failures) against the pinned baseline",
+    "glTF-Community pull request recorded in the register (registry field community.pr)",
+    "Review state, requested changes, effect on the ISO/IEC text and next MPEG action recorded",
+    "External submission approved (docs/submission-approval-gate.md)",
+    "khronos is 'legacy-open'; needs one of submitted, changes-requested, merged",
+    "submission.pr_url must be recorded",
+    "submission.submitted must be recorded",
+    "submission.submitter must be recorded",
+    "submission.cla.status must be recorded"
+   ],
+   "next_stage": "khronos-submitted",
+   "open_issues": [
+    "unanswered review question on overlap with KHR_animation_pointer (#2576)",
+    "Scene-Description lights_updates branch (PR #21) identical to #2576",
+    "#2280 (2023 draft) open and superseded"
+   ],
+   "publication": "public-package",
+   "readiness": "blocked",
+   "stage": "published",
+   "stage_index": 4,
+   "stage_title": "Public MPEG publication",
+   "summary": "Extends KHR_lights_punctual for MPEG scene lighting.",
+   "summary_source": "MPEG_lighting README (public)",
+   "validator": "none"
+  }
+ ],
+ "generated": "2026-12-13",
+ "register_version": "0.3-proposed",
+ "stages": [
+  {
+   "id": "proposed",
+   "title": "Proposed"
+  },
+  {
+   "id": "tuc",
+   "title": "Technology under Consideration"
+  },
+  {
+   "id": "development",
+   "title": "MPEG development"
+  },
+  {
+   "id": "mpeg-approved",
+   "title": "MPEG approval and ISO snapshot"
+  },
+  {
+   "id": "published",
+   "title": "Public MPEG publication"
+  },
+  {
+   "id": "khronos-submitted",
+   "title": "Khronos submission"
+  },
+  {
+   "id": "khronos-hosted",
+   "title": "Hosted by Khronos"
+  },
+  {
+   "id": "maintained",
+   "title": "Maintenance"
+  },
+  {
+   "id": "superseded",
+   "title": "Superseded"
+  },
+  {
+   "id": "withdrawn",
+   "title": "Withdrawn"
+  }
+ ],
+ "status": "proposed"
+}

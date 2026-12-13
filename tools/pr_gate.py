@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+"""Pull request quality gate.
+
+  python -I tools/pr_gate.py --event "$GITHUB_EVENT_PATH" [--base SHA --head SHA] [--out result.json]
+  python -I tools/pr_gate.py --base BASE --head HEAD --body-file body.md --labels a,b
+
+Checks:
+1. The pull request description has a summary, an MPEG basis and the ticked publication confirmation.
+2. Every lifecycle stage change in registry/extensions.yaml is an allowed transition
+   (tools/lifecycle.py rules evaluated on the head version of the entry).
+3. Consequential changes are listed with the role that must approve them: stage changes,
+   new approval records, publication eligibility changes, procedure and lifecycle-model
+   changes, automation changes. If there are any, the label 'human-approval:confirmed'
+   must have been set by a maintainer (a human act; labels need triage permission).
+   Branch protection and CODEOWNERS review complete the gate (docs/automation.md#repository-settings-proposed-for-after-adoption).
+4. No restricted record file is part of the change.
+The gate never approves, merges or labels anything itself.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lifecycle  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIRM_LABEL = "human-approval:confirmed"
+PUBLICATION_BOX = re.compile(r"^- \[[xX]\] .*eligible for publication", re.M | re.I)
+PROCEDURE_PATHS = ("PROCEDURES.md", "CONTRIBUTING.md", "docs/", "registry/lifecycle.yaml", "registry/requirements.yaml",
+                   "registry/milestones.yaml", "registry/schema/", ".github/ISSUE_TEMPLATE/", ".github/labels.yml",
+                   ".github/project.yml", ".github/PULL_REQUEST_TEMPLATE")
+AUTOMATION_PATHS = (".github/workflows/", "tools/", ".github/CODEOWNERS", ".github/dependabot", ".pre-commit-config.yaml")
+KNOWN_TOP = {"registry", "docs", "tools", ".github", "site", "templates", "migration", "LICENSES", "Related work",
+             "README.md", "PROCEDURES.md", "CONTRIBUTING.md", "REUSE.toml", ".gitignore", ".gitattributes"}
+TRUSTED_MODEL = ROOT / "registry/lifecycle.yaml"  # the model next to this tool: the base tip in CI (trusted checkout)
+MAX_BODY = 20000  # characters of the PR description that are checked
+GENERATED = ("docs/status/", "site/", "docs/traceability.md")
+
+
+def git(root, *args):
+    return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True).stdout.decode("utf-8")
+
+
+def changed_files(root, base, head):
+    return [p for p in git(root, "diff", "--name-only", f"{base}...{head}").splitlines() if p]
+
+
+def registry_at(root, rev):
+    try:
+        return yaml.safe_load(git(root, "show", f"{rev}:registry/extensions.yaml"))
+    except subprocess.CalledProcessError:
+        return {"extensions": []}
+
+
+def md_safe(s):
+    """Plain single-line text for the job summary: register content must not inject markup."""
+    s = re.sub(r"\s+", " ", str(s))
+    return re.sub(r"([\\`*_\[\]()!<>|#~])", r"\\\1", s)
+
+
+def section(body, title):
+    m = re.search(rf"^##\s+{re.escape(title)}\s*$(.*?)(?=^##\s|\Z)", body or "", re.M | re.S)
+    if not m:
+        return None
+    return strip_comments(m.group(1)).strip()
+
+
+def strip_comments(s):
+    """Remove HTML comments in linear time (an unterminated comment runs to the end)."""
+    out, i = [], 0
+    while True:
+        j = s.find("<!--", i)
+        if j < 0:
+            out.append(s[i:])
+            break
+        out.append(s[i:j])
+        k = s.find("-->", j + 4)
+        if k < 0:
+            break
+        i = k + 3
+    return "".join(out)
+
+
+def registry_changes(base_doc, head_doc, model):
+    """(problems, consequential) from comparing the register at base and head."""
+    problems, cons = [], []
+    base = {e["id"]: e for e in base_doc.get("extensions", [])}
+    for e in head_doc.get("extensions", []):
+        b = base.get(e["id"])
+        tag = f"entry {e['id']}"
+        lc, blc = e.get("lifecycle") or {}, (b or {}).get("lifecycle") or {}
+        if b is not None and e == b:
+            continue
+        # every added or changed entry must be consistent under the trusted model (fails closed)
+        problems += [f"{x}" for x in lifecycle.check_entry(e, model)]
+        g, bg_ = lc.get("grandfathered"), blc.get("grandfathered")
+        if g and g != bg_ and not (isinstance(g, dict) and lifecycle.valid_record(g.get("decision"))):
+            problems.append(f"{tag}: grandfathering record added or changed without a WG 3 decision reference "
+                            "(grandfathered.decision); grandfathering waives requirements")
+        if b is None or not blc.get("stage"):
+            # new, renumbered or newly tracked entry: no base stage to move from, so it is judged as a whole
+            cons.append((f"{tag}: new or newly tracked register entry at stage {lc.get('stage')}", "register-maintainer"))
+            if lc.get("stage") not in (None, "proposed"):
+                cons.append((f"{tag}: enters the register beyond 'proposed': check the approval records", "wg3 (via the BoG chair)"))
+            continue
+        if lc.get("stage") != blc.get("stage"):
+            probe = json.loads(json.dumps(e))
+            probe["lifecycle"]["stage"] = blc["stage"]
+            ok, reasons = lifecycle.transition(probe, model, lc.get("stage"))
+            bi, hi = model.index(blc["stage"]), model.index(lc.get("stage"))
+            if ok and bi is not None and hi is not None and hi < bi:
+                old_keys = {(a.get("gate"), a.get("record"), a.get("for_transition")) for a in blc.get("approvals") or []}
+                fresh = [a for a in lc.get("approvals") or []
+                         if a.get("for_transition") == lc.get("stage") and (a.get("gate"), a.get("record"), a.get("for_transition")) not in old_keys]
+                if not fresh:
+                    ok, reasons = False, ["a backward move needs a WG 3 decision recorded in this pull request"]
+            if not ok:
+                problems.append(f"{tag}: transition {blc['stage']} -> {lc.get('stage')} not allowed: " + "; ".join(reasons))
+            cons.append((f"{tag}: stage {blc['stage']} -> {lc.get('stage')}", "role of the gate for that stage (docs/lifecycle.md)"))
+        old = {(a.get("gate"), a.get("record")) for a in blc.get("approvals") or []}
+        new = {(a.get("gate"), a.get("record")) for a in lc.get("approvals") or []}
+        for gate, _rec in sorted(new - old, key=str):
+            role = model.approvals.get(gate, {}).get("role", "unknown")
+            cons.append((f"{tag}: new approval record for gate {gate}", role))
+        for gate, _rec in sorted(old - new, key=str):
+            cons.append((f"{tag}: approval record for gate {gate} removed or changed", "wg3 (via the BoG chair)"))
+        if lc.get("grandfathered") != blc.get("grandfathered"):
+            cons.append((f"{tag}: grandfathering record changed (waives requirements)", "wg3 (via the BoG chair)"))
+        if lc.get("checklist") != blc.get("checklist"):
+            cons.append((f"{tag}: checklist evidence changed", "extension-coordinator"))
+        if e.get("publication") != b.get("publication"):
+            cons.append((f"{tag}: publication eligibility changed", "gate-approver"))
+        if lc.get("blocked") != blc.get("blocked"):
+            cons.append((f"{tag}: blocked state changed", "extension-coordinator"))
+    head_ids = {e["id"] for e in head_doc.get("extensions", [])}
+    for i in base:
+        if i not in head_ids:
+            cons.append((f"entry {i}: removed from the public register (or renumbered)", "register-maintainer"))
+    return problems, cons
+
+
+def check(root, base, head, body, labels):
+    problems, cons, notes = [], [], []
+    if section(body, "Summary") in (None, ""):
+        problems.append("description: the 'Summary' section is missing or empty")
+    if section(body, "MPEG basis") in (None, ""):
+        problems.append("description: the 'MPEG basis' section is missing or empty (WG 3 document, m-number or 'editorial')")
+    if not PUBLICATION_BOX.search(body or ""):
+        problems.append("description: the publication confirmation is not ticked")
+    if not (base and head):
+        problems.append("base and head commits are unknown: the change cannot be checked (fails closed)")
+        files = []
+    else:
+        try:
+            files = changed_files(root, base, head)
+        except subprocess.CalledProcessError:
+            problems.append("git could not compare base and head (fails closed)")
+            files = []
+    for f in files:
+        if f.endswith((".restricted.yaml", ".restricted.json")) or "/restricted/" in f"/{f}":
+            problems.append(f"{f}: restricted record files must never be committed")
+    if any(f.startswith(PROCEDURE_PATHS) and not f.startswith(GENERATED) for f in files):
+        cons.append(("procedure, lifecycle model, register schema or form change", "wg3 (via the BoG chair)"))
+    if any(f.startswith(AUTOMATION_PATHS) for f in files):
+        cons.append(("automation or tool change: security review (docs/automation.md#security)", "register-maintainer"))
+    other = sorted({f.split("/")[0] for f in files if f.split("/")[0] not in KNOWN_TOP and not f.startswith("MPEG_")})
+    if other:
+        cons.append((f"change outside the known repository paths ({len(other)} top-level item(s))", "register-maintainer"))
+    if "registry/extensions.yaml" in files:
+        # Compare from the merge base (changes made on main after branching are not this PR's). Transitions are
+        # judged with the model next to this tool, i.e. the trusted base checkout: never with the PR's own model.
+        if not TRUSTED_MODEL.exists():
+            problems.append("trusted lifecycle model missing (fails closed)")
+        else:
+            try:
+                mb = git(root, "merge-base", base, head).strip()
+                model = lifecycle.Model(lifecycle.load(TRUSTED_MODEL))
+                p, c = registry_changes(registry_at(root, mb), registry_at(root, head), model)
+                problems += p
+                cons += c
+            except subprocess.CalledProcessError:
+                problems.append("git could not read the register at the merge base (fails closed)")
+    only_generated = files and all(f.startswith(GENERATED) for f in files)
+    if only_generated:
+        notes.append("only generated files changed: regenerate them from the register instead of editing")
+    if cons and CONFIRM_LABEL not in labels:
+        problems.append(f"consequential changes need the label '{CONFIRM_LABEL}', set by a maintainer after checking "
+                        "the approval records listed below")
+    return {"problems": problems, "consequential": [{"change": c, "approver": r} for c, r in cons],
+            "files": len(files), "notes": notes, "pass": not problems}
+
+
+def summary_md(res):
+    out = [f"PR quality gate: {'PASS' if res['pass'] else 'FAIL'} ({res['files']} changed files)"]
+    out += [f"- problem: {md_safe(p)}" for p in res["problems"]]
+    if res["consequential"]:
+        out.append("Human approvals required before merge:")
+        out += [f"- {md_safe(c['change'])} -> {md_safe(c['approver'])}" for c in res["consequential"]]
+    out += [f"- note: {md_safe(n)}" for n in res["notes"]]
+    return "\n".join(out) + "\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--event", type=Path)
+    ap.add_argument("--base")
+    ap.add_argument("--head")
+    ap.add_argument("--body-file", type=Path)
+    ap.add_argument("--labels", default="")
+    ap.add_argument("--out", type=Path)
+    ap.add_argument("--root", type=Path, default=ROOT)
+    a = ap.parse_args(argv)
+    body, labels, base, head = "", [], a.base, a.head
+    if a.event:
+        pr = json.loads(a.event.read_text(encoding="utf-8")).get("pull_request") or {}
+        body = pr.get("body") or ""
+        labels = [x["name"] for x in pr.get("labels", [])]
+        base = base or (pr.get("base") or {}).get("sha")
+        head = head or (pr.get("head") or {}).get("sha")
+    if a.body_file:
+        body = a.body_file.read_text(encoding="utf-8")
+    if a.labels:
+        labels += [x.strip() for x in a.labels.split(",") if x.strip()]
+    res = check(a.root, base, head, body[:MAX_BODY], labels)
+    if a.out:
+        a.out.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    sys.stdout.write(summary_md(res))
+    return 0 if res["pass"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

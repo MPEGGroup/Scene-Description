@@ -1,0 +1,110 @@
+<!--
+SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+-->
+
+# Automation
+
+Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3. The workflows
+take effect only when this proposal is merged into the public repository; the
+repository settings below are made by administrators after WG 3 adoption.
+
+Back to [operations](operations.md).
+
+## Workflows
+
+| Workflow | Trigger | Permissions | What it does | Writes |
+| --- | --- | --- | --- | --- |
+| `ci.yml` → `reusable-checks.yml` | pull request, push to main, manual | `contents: read` | unit tests; registry validation; lifecycle consistency; dependency checks; schema and example validation; publication eligibility (public rules); licence metadata and format of the files of the change; freshness of status pages, dashboard and traceability | nothing |
+| `pr-quality-gate.yml` | pull request (opened, edited, synchronised, reopened, labelled, unlabelled) | `contents: read` | description, lifecycle transitions, consequential changes, `human-approval:confirmed` label | nothing |
+| `issue-completeness.yml` | issue opened, edited, reopened | job 1 `contents: read`; job 2 `issues: write` | checks the issue against its form; adds or removes `needs-info` | one fixed label |
+| `dashboard.yml` | push to main (register or generator), manual | build `contents: read`; deploy `pages: write`, `id-token: write` | builds the dashboard artifact; deploys to GitHub Pages only on a manual run with `deploy: true` after environment approval | Pages (gated) |
+| `khronos-monitor.yml` → `reusable-report.yml` | weekdays, manual | `contents: read` | reads public pull-request states; reports drift from the register | artifact |
+| `milestones-deadlines.yml` → `reusable-report.yml` | weekly, manual | `contents: read` | meeting milestones, delivery and external deadlines | artifact |
+| `weekly-report.yml` → `reusable-report.yml` | weekly, manual | `contents: read` | weekly operational report | artifact |
+| `package-validation.yml` | manual | `contents: read` | validates a glTF-Community staging branch | artifact |
+
+No workflow publishes an extension, opens or comments on a Khronos pull
+request, changes the register, records an approval or merges anything.
+
+## Human gates
+
+| Consequential action | Human gate |
+| --- | --- |
+| Stage change in the register | Pull request; quality gate re-checks the transition; maintainer sets `human-approval:confirmed` after checking the approval records; CODEOWNERS review by register maintainers |
+| New approval record, changed grandfathering or checklist evidence | Same. By procedure, the label is set only after the role named for the gate (`registry/lifecycle.yaml`) has confirmed the record; GitHub cannot enforce who sets a label, so the CODEOWNERS review is the enforced control |
+| Change of publication eligibility | Same, plus the local publication check with the restricted record |
+| Procedure, lifecycle model, schema or form change | WG 3 decision first; BoG chair sets the label |
+| External submission (Khronos) | [Submission gate](submission-approval-gate.md); performed by the official WG 3 identity, never by a workflow |
+| GitHub Pages deployment | Manual run with `deploy: true` and approval of the `github-pages` environment |
+| Labels, milestones, seed issues, project board | `tools/bootstrap_github.py --apply --confirm <repo>` by an administrator; never a workflow |
+
+## Repository settings proposed for after adoption
+
+These are not applied by this proposal. They are **prerequisites for enabling
+the workflows**: the assurance of the PR quality gate depends on them.
+
+- before this proposal is merged: GitHub Pages source set to "GitHub Actions"
+  (a branch-based Pages build from `/docs` would publish `docs/` without
+  approval), and Actions disabled until the settings below are in place, or
+  the immediate start of the workflows accepted explicitly;
+- default workflow token permission "read"; GitHub Actions not allowed to
+  create or approve pull requests;
+
+- branch protection on `main`: pull request required, CI and PR quality gate
+  required, one approving review, CODEOWNERS review required; dismiss stale
+  approvals and require approval of the most recent push (the
+  `human-approval:confirmed` label stays on a pull request after new pushes, so
+  the review of the last push is what binds it);
+- `CODEOWNERS`: `registry/` and `docs/` → register maintainers team;
+  `.github/` and `tools/` → maintainers team (team names to be created by the
+  MPEGGroup owners);
+- `github-pages` environment: required reviewers = gate approvers, deployment
+  branch `main` only;
+- Actions: "Read repository contents" as default token permission; actions
+  restricted to GitHub-owned actions pinned by commit; fork pull request
+  workflows require approval for first-time contributors.
+
+## Security
+
+- Least privilege: every workflow starts from `permissions: {}`; each job asks
+  only for what it needs; only two jobs have any write permission (one fixed
+  label; Pages deployment behind an environment).
+- Safe triggers: `pull_request` only, never `pull_request_target` or
+  `workflow_run`; no secrets are used.
+- Untrusted input (issue and pull-request text) is read from the event file by
+  the Python tools and never interpolated into shell commands; outputs list
+  form labels and rule names, never the submitted text.
+- Pinned dependencies: actions are pinned by commit SHA (with the version in a
+  comment); Python packages are pinned by version in `tools/requirements.txt`.
+  Hash pinning of Python packages is a recommended follow-up.
+- The PR quality gate runs from a checkout of the base commit: the gate tool,
+  its Python dependencies and the lifecycle model come from there, and the pull
+  request is checked out into a subdirectory and read only as data. The
+  register is compared from the merge base. The gate fails closed when base or
+  head are unknown or git cannot compare them. Limits: GitHub runs the pull
+  request's own copy of the workflow file, and a branch from an old base is
+  compared from that base, so CODEOWNERS review of `.github/` and `tools/` and
+  "require branches to be up to date" are required for the gate's guarantee.
+- Register text written into job summaries is reduced to one line with
+  Markdown characters escaped.
+- Issue and pull-request text is length-capped and scanned with bounded
+  patterns; an internal error of the issue check exits with its own code and
+  never labels an issue.
+- `package-validation.yml` (manual) can run the pre-commit hooks of the
+  repository it validates; run it only against KhronosGroup/glTF-Community or
+  the official fork. It has a read-only token and no secrets.
+- `persist-credentials: false` on every checkout; timeouts and concurrency
+  limits on every job.
+- The restricted record is never available to CI; the publication scan with the
+  restricted record runs locally.
+
+## Testing
+
+- Unit tests (`tools/tests/`) cover the lifecycle engine, dashboard publication
+  safety, issue and pull-request checks, the bootstrap tool (with a fake GitHub
+  client), deadlines, dependencies, the Khronos monitor (with a snapshot) and the
+  workflow policy (pins, permissions, triggers, no expression injection).
+- Static analysis: `actionlint` and `zizmor` (auditor persona).
+- The workflow steps were executed locally in an isolated clone against the
+  committed tree, including the event-driven tools with sample event payloads.

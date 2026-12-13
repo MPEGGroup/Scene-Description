@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+name: Conformance
+description: Conformance material, test scenarios and test assets for an extension.
+title: '[Conformance] MPEG_'
+labels:
+- form:conformance
+- type:conformance
+body:
+- type: markdown
+  attributes:
+    value: 'Status: PROPOSED procedure ([PROCEDURES.md](../blob/main/PROCEDURES.md)). An issue does not replace an MPEG input contribution or a WG 3 decision.
+
+
+      **This repository is public.** Post only information that is eligible for publication ([docs/publication.md](../blob/main/docs/publication.md)): no identifiers, clause pointers or text of unpublished
+      working drafts or amendments, no members-only documents, no personal e-mail addresses, no private correspondence. Cite MPEG documents by number.'
+- type: checkboxes
+  id: publication
+  attributes:
+    label: Publication eligibility
+    options:
+    - label: This issue contains only information that is eligible for publication.
+      required: true
+- type: input
+  id: extension
+  attributes:
+    label: Extension identifier(s)
+    description: Exactly as in the ISO/IEC text, including case (e.g. MPEG_media). Never rename.
+    placeholder: MPEG_
+  validations:
+    required: true
+- type: input
+  id: register_entry
+  attributes:
+    label: Register entry id
+    description: Entry id in registry/extensions.yaml, if any.
+    placeholder: e.g. 14
+  validations:
+    required: false
+- type: dropdown
+  id: conformance
+  attributes:
+    label: Conformance status
+    options:
+    - none
+    - planned
+    - in-progress
+    - evidence
+    - published
+  validations:
+    required: true
+- type: textarea
+  id: scenario
+  attributes:
+    label: Scenario and expected behaviour
+    description: Test scenario with a glTF file using the extension and one of the available assets (N1835 5.1).
+  validations:
+    required: true
+- type: input
+  id: location
+  attributes:
+    label: Location of material
+    description: Public location, or 'MPEG content server (members only)'.
+  validations:
+    required: true
+- type: input
+  id: contribution
+  attributes:
+    label: MPEG input contribution
+    description: Uploads to the test assets need an input contribution (N1835 7).
+    placeholder: m7xxxx
+  validations:
+    required: false
+- type: textarea
+  id: provenance
+  attributes:
+    label: Asset provenance and licence
+  validations:
+    required: true

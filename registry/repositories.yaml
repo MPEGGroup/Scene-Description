@@ -1,0 +1,327 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+#
+# PROPOSED inventory of the repositories and sites used by the MPEG-I Scene Description
+# activities (ISO/IEC 23090-14 and ISO/IEC 23090-24). Schema: registry/schema/repositories.schema.json.
+# Generated views: README.md "Repository locations and responsibilities", docs/repositories.md
+# (tools/environment.py). Each location keeps its own authoritative content; this file only
+# says where things are, who is responsible and what was verified.
+#
+# audit.status:
+#   verified      read on the date given (public API, public page or public ISO electronic insert)
+#   not-audited   not accessible to the maintainers of this file (for example MPEG GitLab without an account)
+#   partial       some facts verified from a public snapshot, the live repository not accessible
+# Contacts are given by role only. Personal e-mail addresses are not recorded here.
+inventory_version: 0.1-proposed
+verified: '2026-12-11'
+repositories:
+# ---------------------------------------------------------------- MPEG GitLab (MPEG account required)
+- id: gitlab-sd-group
+  name: MPEG Systems Scene Description group
+  host: mpeg-gitlab
+  url: https://git.mpeg.expert/MPEG/Systems/SceneDescription/
+  parts: ['14', '24']
+  role: Internal development group for ISO/IEC 23090-14 and ISO/IEC 23090-24 (MPEG members).
+  authoritative_for: [internal development, merge requests, MPEG contribution issues]
+  access: mpeg-account
+  responsible: GitLab managers named in WG 3 N1771 clause 5.6
+  source: WG 3 N1771 clause 5.5 (summary logistics); WG 3 N1896 editor's draft clause 7
+  audit:
+    status: not-audited
+    date: '2026-12-11'
+    method: anonymous API request refused (HTTP 401); no MPEG GitLab credential available to the audit
+- id: gitlab-contributions
+  name: MPEG-Contributions issue tracker
+  host: mpeg-gitlab
+  url: https://git.mpeg.expert/MPEG/Systems/SceneDescription/MPEG-Contributions
+  parts: ['14', '24']
+  role: One issue per input contribution; dispositions recorded per meeting.
+  authoritative_for: [contribution dispositions]
+  access: mpeg-account
+  responsible: Scene Description BoG and AHG chairs
+  source: WG 3 N1896 editor's draft clause 4.11 (issues 962 and 966 cited)
+  audit:
+    status: not-audited
+    date: '2026-12-11'
+    method: no MPEG GitLab credential available to the audit
+- id: gitlab-test-assets
+  name: Test scenarios
+  host: mpeg-gitlab
+  url: https://git.mpeg.expert/MPEG/Systems/SceneDescription/test-assets
+  parts: ['24']
+  role: Agreed test scenarios (template of WG 3 N1771 clause 2.3).
+  authoritative_for: [agreed test scenarios]
+  access: mpeg-account
+  responsible: Test asset coordinators (WG 3 N1771 clause 2.2 note)
+  source: WG 3 N1771 clauses 2.2, 2.6 and 5.5
+  audit:
+    status: not-audited
+    date: '2026-12-11'
+    method: no MPEG GitLab credential available to the audit
+- id: gitlab-assets
+  name: Test assets (Git LFS)
+  host: mpeg-gitlab
+  url: https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/assets
+  parts: ['24']
+  role: Test assets and test vectors; new assets on a new branch with a README and Git LFS.
+  authoritative_for: [test assets, test vectors]
+  access: mpeg-account
+  responsible: Test asset coordinators
+  source: WG 3 N1771 clauses 2.2 and 5.5
+  public_snapshots:
+  - name: ISO/IEC 23090-24 assets (1st edition electronic insert)
+    version: assets-main
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+  - name: ISO/IEC 23090-24 Amd 1 assets
+    version: assets-1.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+  audit:
+    status: partial
+    date: '2026-12-11'
+    method: live repository not accessible; ISO electronic insert assets-1.0 listed from its archive directory (folders
+      MPEG_audio_spatial, anchor, interactivity, mesh_linking_dataset; avatar folder empty)
+- id: gitlab-reference
+  name: Reference software (pympegsd)
+  host: mpeg-gitlab
+  url: https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/reference
+  parts: ['24']
+  role: Python reference software (Presentation Engine, MAF pipelines, renderer) of ISO/IEC 23090-24.
+  authoritative_for: [reference software]
+  access: mpeg-account
+  responsible: Part 24 editors; GitLab managers
+  source: WG 3 N1771 clauses 4.1 and 5.5
+  public_snapshots:
+  - name: ISO/IEC 23090-24 Amd 1 reference software
+    version: reference-v3.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+  audit:
+    status: partial
+    date: '2026-12-11'
+    method: live repository not accessible; ISO electronic insert reference-v3.0 read (not executed)
+- id: gitlab-validator
+  name: MPEG glTF-validator (conformance software)
+  host: mpeg-gitlab
+  url: https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/23090-24-gltf-validator
+  parts: ['24']
+  role: Khronos glTF-Validator extended with MPEG extensions (Dart); unit tests per extension.
+  authoritative_for: [conformance software, validator unit tests]
+  access: mpeg-account
+  responsible: Part 24 editors; GitLab managers
+  source: WG 3 N1771 clauses 2.8, 4.2, 5.5 and 6.1
+  public_snapshots:
+  - name: ISO/IEC 23090-24 Amd 1 glTF validator
+    version: 1.1.1
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/
+  audit:
+    status: partial
+    date: '2026-12-11'
+    method: live repository not accessible; ISO electronic insert 23090-24-gltf-validator-1.1.1 read (not executed)
+- id: gitlab-carriage
+  name: Carriage library (SDCarriageLibrary)
+  host: mpeg-gitlab
+  url: https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/23090-24-carriage
+  parts: ['24']
+  role: C++ library for packaging MP4 files with the carriage formats of ISO/IEC 23090-14.
+  authoritative_for: [carriage software]
+  access: mpeg-account
+  responsible: Part 24 editors; GitLab managers
+  source: WG 3 N1771 clauses 3.3 and 5.5
+  public_snapshots:
+  - name: ISO/IEC 23090-24 carriage library
+    version: carriage-1.0
+    url: https://standards.iso.org/iso-iec/23090/-24/ed-1/en/
+  audit:
+    status: partial
+    date: '2026-12-11'
+    method: live repository not accessible; ISO electronic insert carriage-1.0 listed
+- id: gitlab-pipelines
+  name: Pipelines
+  host: mpeg-gitlab
+  url: https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/pipelines
+  parts: ['24']
+  role: Media pipelines used with the reference software.
+  authoritative_for: [media pipelines]
+  access: mpeg-account
+  responsible: GitLab managers
+  source: WG 3 N1771 clause 5.5
+  audit:
+    status: not-audited
+    date: '2026-12-11'
+    method: no MPEG GitLab credential available to the audit
+- id: gitlab-conversion
+  name: 3RScan and 3DSSG to glTF conversion tool
+  host: mpeg-gitlab
+  url: https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/gltfconversiontool
+  parts: ['24']
+  role: Converts large 3D scan datasets (3RScan, 3DSSG) into glTF test content.
+  authoritative_for: [dataset conversion]
+  access: mpeg-account
+  responsible: GitLab managers
+  source: WG 3 N1771 clauses 2.9 and 5.5
+  audit:
+    status: not-audited
+    date: '2026-12-11'
+    method: no MPEG GitLab credential available to the audit
+# ---------------------------------------------------------------- MPEGGroup on GitHub (public)
+- id: github-scene-description
+  name: MPEGGroup/Scene-Description
+  host: github
+  url: https://github.com/MPEGGroup/Scene-Description
+  parts: ['14', '24']
+  role: Public entry point; extension packages, register, contributor workflow and navigation (this repository).
+  authoritative_for: [public extension packages, public extension register (proposed)]
+  access: public
+  responsible: Scene Description BoG chair; register maintainers (docs/governance.md)
+  source: WG 3 N1771 clause 5.5; WG 3 N1896 editor's draft clauses 3.6 and 7
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: GitHub API; default branch main; open PR 21 (light extensions), open issues 6, 12, 25; Pages legacy build
+      from main:/docs
+- id: github-gltf-fork
+  name: MPEGGroup/glTF
+  host: github
+  url: https://github.com/MPEGGroup/glTF
+  parts: ['14']
+  role: Fork of KhronosGroup/glTF holding draft extension packages on dev/* and rel/* branches.
+  authoritative_for: [draft extension packages submitted to KhronosGroup/glTF]
+  access: public
+  responsible: Extension coordinators
+  source: WG 3 N1896 editor's draft clause 3.2 ("Draft extensions are collected at MPEGGroup/glTF")
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: GitHub API; branches dev/ and rel/ for MPEG_GS, MPEG_anchor, MPEG_haptic, MPEG_interactivity, MPEG_lighting,
+      MPEG_material_stereo, MPEG_node_avatar, MPEG_primitive_V3C, MPEG_sampler_ycbcr
+- id: github-gltf-validator-fork
+  name: MPEGGroup/glTF-Validator
+  host: github
+  url: https://github.com/MPEGGroup/glTF-Validator
+  parts: ['24']
+  role: Public fork of KhronosGroup/glTF-Validator for an upstream validator contribution (WG 3 N1771 clause 6.1.2).
+  authoritative_for: [public validator contribution]
+  access: public
+  responsible: Validator contributors; Part 24 editors
+  source: WG 3 N1771 clause 6.1.2; WG 3 N1896 editor's draft clause 4.11.2
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: GitHub API; PR 1 "First set of MPEG extensions integrated in gltf-validator tool" open, head e779804, six
+      extensions (MPEG_media, MPEG_accessor_timed, MPEG_buffer_circular, MPEG_texture_video, MPEG_primitive_V3C,
+      MPEG_sampler_YCbCr), no review
+- id: github-ahg-legacy
+  name: MPEGGroup/AhG-Scene-Description
+  host: github
+  url: https://github.com/MPEGGroup/AhG-Scene-Description
+  parts: ['14']
+  role: Legacy AHG repository (last activity 2020); two open example requests.
+  authoritative_for: []
+  access: public
+  responsible: Scene Description BoG chair
+  source: GitHub
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: GitHub API; last push 2020-01-23; open issues 1 and 2
+# ---------------------------------------------------------------- ISO
+- id: iso-inserts-14
+  name: ISO/IEC 23090-14 electronic inserts
+  host: iso
+  url: https://standards.iso.org/iso-iec/23090/-14/
+  parts: ['14']
+  role: Public schemas and examples of the published edition and amendments.
+  authoritative_for: [published schemas, published examples]
+  access: public
+  responsible: ISO/IEC (published with the standard)
+  source: ISO Standards Maintenance Portal
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: directory listing of ed-2/en and ed-2/en/amd/1
+- id: iso-inserts-24
+  name: ISO/IEC 23090-24 electronic inserts
+  host: iso
+  url: https://standards.iso.org/iso-iec/23090/-24/
+  parts: ['24']
+  role: Public snapshots of the reference software, conformance software, carriage library and assets.
+  authoritative_for: [published reference and conformance software snapshots]
+  access: public
+  responsible: ISO/IEC (published with the standard)
+  source: ISO Standards Maintenance Portal
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: directory listing of ed-1/en and ed-1/en/amd/1; archives read, not executed
+# ---------------------------------------------------------------- Khronos
+- id: khronos-gltf
+  name: KhronosGroup/glTF
+  host: khronos
+  url: https://github.com/KhronosGroup/glTF
+  parts: ['14']
+  role: glTF 2.0 specification; legacy vendor extension folders and earlier MPEG pull requests.
+  authoritative_for: [glTF 2.0 specification, legacy MPEG vendor folders]
+  access: public
+  responsible: Khronos glTF working group
+  source: WG 3 N1896 editor's draft clauses 3.3 to 3.5
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: GitHub API; PRs 2203 and 2267 merged; PRs 2502, 2503, 2535, 2536, 2554, 2573, 2574, 2575, 2576 open
+- id: khronos-gltf-community
+  name: KhronosGroup/glTF-Community
+  host: khronos
+  url: https://github.com/KhronosGroup/glTF-Community
+  parts: ['14']
+  role: Target repository for vendor and community extension packages (Community Hosting CLA).
+  authoritative_for: [registered MPEG vendor extension packages, once accepted]
+  access: public
+  responsible: Khronos community maintainers; MPEG designated representative (WG 3 N1891)
+  source: WG 3 N1891; WG 3 N1896 editor's draft clause 3.6 stage 5
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: GitHub API; PR 11 (prefix registration) open; main at 98d8fc9
+- id: khronos-gltf-validator
+  name: KhronosGroup/glTF-Validator
+  host: khronos
+  url: https://github.com/KhronosGroup/glTF-Validator
+  parts: ['24']
+  role: Upstream glTF validator (Apache-2.0); possible destination of MPEG validator support.
+  authoritative_for: [upstream validator]
+  access: public
+  responsible: Khronos validator maintainers
+  source: WG 3 N1771 clause 6.1
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: GitHub API (fork relationship of MPEGGroup/glTF-Validator)
+# ---------------------------------------------------------------- External (informative)
+- id: site-mpeg-sd-org
+  name: mpeg-sd.org
+  host: external
+  url: https://mpeg-sd.org/
+  parts: ['14']
+  role: Informative introduction to MPEG-I Scene Description (architecture, dynamic scenes, extensions); not normative.
+  authoritative_for: []
+  access: public
+  responsible: Site maintainer (independent of this repository)
+  source: Site review 2026-12-11
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: three public pages read; no outgoing links
+- id: site-5gmag-xr
+  name: 5G-MAG XR Media Integration (Reference Tools)
+  host: external
+  url: https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/
+  parts: ['14']
+  role: Open-source authoring, content, media access, parsing and playback tools implementing MPEG-I Scene Description;
+    external implementation experience, not MPEG reference or conformance software.
+  authoritative_for: []
+  access: public
+  responsible: 5G-MAG Reference Tools project
+  source: 5G-MAG documentation and repositories
+  audit:
+    status: verified
+    date: '2026-12-11'
+    method: public documentation and GitHub API (see docs/implementations.md)

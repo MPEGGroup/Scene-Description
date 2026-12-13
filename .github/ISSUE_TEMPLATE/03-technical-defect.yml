@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+name: Technical defect
+description: Report a defect in a schema, example, README, tool or generated page of this repository.
+title: '[Defect] '
+labels:
+- form:technical-defect
+- type:defect
+body:
+- type: markdown
+  attributes:
+    value: 'Status: PROPOSED procedure ([PROCEDURES.md](../blob/main/PROCEDURES.md)). An issue does not replace an MPEG input contribution or a WG 3 decision.
+
+
+      **This repository is public.** Post only information that is eligible for publication ([docs/publication.md](../blob/main/docs/publication.md)): no identifiers, clause pointers or text of unpublished
+      working drafts or amendments, no members-only documents, no personal e-mail addresses, no private correspondence. Cite MPEG documents by number.'
+- type: checkboxes
+  id: publication
+  attributes:
+    label: Publication eligibility
+    options:
+    - label: This issue contains only information that is eligible for publication.
+      required: true
+- type: input
+  id: extension
+  attributes:
+    label: Extension identifier(s)
+    description: If the issue concerns specific extensions.
+    placeholder: MPEG_
+  validations:
+    required: false
+- type: dropdown
+  id: component
+  attributes:
+    label: Component
+    options:
+    - JSON schema
+    - Example or test asset
+    - Extension README
+    - Register entry
+    - Tool or workflow
+    - Dashboard or generated page
+    - Documentation
+  validations:
+    required: true
+- type: textarea
+  id: defect
+  attributes:
+    label: Defect
+    description: What is wrong, with file and line.
+  validations:
+    required: true
+- type: textarea
+  id: reproduce
+  attributes:
+    label: How to reproduce
+    description: Commands or steps; expected and actual result.
+  validations:
+    required: true
+- type: dropdown
+  id: normative_effect
+  attributes:
+    label: Does the fix change normative behaviour?
+    options:
+    - No (editorial or tooling)
+    - 'Yes: use the Normative discrepancy form'
+    - Unknown
+  validations:
+    required: true
+- type: textarea
+  id: proposed_fix
+  attributes:
+    label: Proposed fix
+  validations:
+    required: false
