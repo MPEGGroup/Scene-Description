@@ -81,9 +81,9 @@ body:
 - type: input
   id: coordinator
   attributes:
-    label: Extension coordinator (GitHub handle)
-    description: GitHub handle only; no names or e-mail addresses.
-    placeholder: '@handle'
+    label: Proposed responsible contributor
+    description: Name and GitHub handle as recorded by WG 3 or the AHG; never an e-mail address. The person confirms by commenting on this issue.
+    placeholder: 'Name (`handle`)'
   validations:
     required: false
 - type: textarea
@@ -105,7 +105,14 @@ body:
   id: findings
   attributes:
     label: Outstanding technical findings and questions
-    description: Numbered. Cite the source (register entry, discrepancy row, review comment).
+    description: Numbered. Cite the source (register entry, published clause or table, review comment).
+  validations:
+    required: true
+- type: textarea
+  id: decisions
+  attributes:
+    label: Required normative or editorial decisions
+    description: Each decision, who takes it (WG 3, editors, coordinator) and what changes once it is taken. Normative content is never changed silently in a package.
   validations:
     required: true
 - type: checkboxes
@@ -137,6 +144,13 @@ body:
       required: false
     - label: Legacy pull request disposition recorded (comment only after WG 3 leadership approval)
       required: false
+- type: textarea
+  id: acceptance
+  attributes:
+    label: Acceptance criteria
+    description: When this issue is done, for example "packaging validator 0 FAIL on the rebuilt candidate; decisions recorded; coordinator review recorded; submission gate approved".
+  validations:
+    required: true
 - type: checkboxes
   id: blockers
   attributes:
@@ -157,7 +171,7 @@ body:
 - type: textarea
   id: next_action
   attributes:
-    label: Next action
+    label: Next responsible person and action
   validations:
     required: true
 - type: dropdown
