@@ -115,17 +115,19 @@ current head has runs awaiting approval:
 The comment reaches maintainers only through their subscription. Each
 maintainer:
 
-1. **Watches the repository** (Watch → *All Activity*, or *Custom* →
-   *Pull requests*). Check with
-   `gh api repos/MPEGGroup/Scene-Description/subscription`: it shows
-   `"subscribed": true`.
+1. **Watches the repository** (Watch → *All Activity*). With *All
+   Activity*, `gh api repos/MPEGGroup/Scene-Description/subscription`
+   shows `"subscribed": true`. *Custom* → *Pull requests* also delivers
+   the comment, but the API does not report it as `subscribed`.
 2. **Receives the notifications.** In GitHub's notification settings,
    *Watching* is delivered on GitHub, by e-mail, or both.
 
 `python -I tools/external_pr.py held` lists the same pull requests on demand.
 GitHub disables scheduled workflows of a public repository after 60 days
 without activity. If the notice stops, re-enable it under Actions →
-*External PR notice*.
+*External PR notice*. If a notice cannot be posted (for example on a
+locked conversation), the run fails and is retried every hour until the
+pull request is handled.
 
 ### Steps
 

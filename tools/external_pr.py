@@ -12,7 +12,7 @@
 
 Uses the GitHub CLI (`gh`) with the caller's credentials. Every write names the head commit the maintainer
 checked and stops if the pull request has moved on. The tool never merges, never approves a run of a pull
-request that changes .github/ or tools/ unless told to, and never uses an administrator bypass. The `notify`
+request that changes .github/, tools/, REUSE.toml or LICENSES/ unless told to, and never uses an administrator bypass. The `notify`
 command only reads run metadata and writes a fixed comment; it never checks out or runs code of a pull request.
 """
 import argparse
@@ -21,7 +21,9 @@ import os
 import subprocess
 import sys
 
-REPO = os.environ.get("GITHUB_REPOSITORY") or "MPEGGroup/Scene-Description"
+# GITHUB_REPOSITORY counts only inside GitHub Actions: a stale variable in a maintainer's shell must not
+# point the write commands at another repository.
+REPO = (os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_REPOSITORY")) or "MPEGGroup/Scene-Description"
 GATE = "PR quality gate"
 CONFIRM = "human-approval:confirmed"
 SENSITIVE = (".github/", "tools/", "REUSE.toml", "LICENSES/")
@@ -34,7 +36,7 @@ NOTICE = (NOTICE_MARK + "\n"
           "Thank you for the contribution. The checks of this pull request are waiting for a maintainer to approve "
           "them: GitHub holds workflow runs from a first-time contributor's fork until then. This is expected and "
           "needs nothing from you; this comment lets the maintainers know. What happens next: "
-          "https://mpeggroup.github.io/Scene-Description/docs/external-contributions.html")
+          "https://github.com/MPEGGroup/Scene-Description/blob/main/docs/external-contributions.md")
 
 
 def gh(*args, data=None):
@@ -85,6 +87,10 @@ def confirmation_body(message):
     text = (message or "").strip()
     if not text or CONFIRM in text:
         raise SystemExit("--message: describe what you checked; the confirmation line is added by the tool")
+    # The gate ignores the confirmation line inside a code block or an HTML comment; an unclosed one in the message
+    # would hide the line, and the new review would replace the approver's earlier confirmation.
+    if any(m in text for m in ("```", "~~~", "<!--", "-->")):
+        raise SystemExit("--message: no code fences or HTML comments (they would hide the confirmation line)")
     return f"{text}\n\n{CONFIRM}\n"
 
 
@@ -179,7 +185,8 @@ def cmd_status(a):
         print(f"  gate [{ev}]: {r['status']}/{r.get('conclusion')} (run {r['id']}, attempt {r.get('run_attempt')})")
     reviews = pages(f"repos/{REPO}/pulls/{int(a.number)}/reviews?per_page=100")
     bound = [r for r in reviews if r.get("commit_id") == head and CONFIRM in (r.get("body") or "")]
-    print(f"  confirmation review on this head: {'yes, by ' + ', '.join(r['user']['login'] for r in bound) if bound else 'no'}")
+    print(f"  review on this head with the confirmation line: "
+          f"{'by ' + ', '.join(r['user']['login'] for r in bound) if bound else 'none'} (the gate decides whether it binds)")
     return 0
 
 
@@ -248,7 +255,7 @@ def cmd_notify(a):
                     data=json.dumps({"body": NOTICE.format(sha=head)}))
                 print(f"notified PR #{n} (head {head[:12]})")
             posted += 1
-        except SystemExit as e:
+        except (SystemExit, ValueError, KeyError, TypeError) as e:
             errors.append(f"PR #{n}: {e}")
     for e in errors:
         print(f"error: {e}")

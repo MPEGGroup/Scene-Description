@@ -109,5 +109,68 @@ class Decisions(unittest.TestCase):
         self.assertTrue(ep.needs_notice(copied, HEAD))  # anyone can copy the marker: it does not suppress
 
 
+class Writes(unittest.TestCase):
+    """The commands with a stubbed GitHub CLI: which writes they make, and when they make none."""
+
+    def setUp(self):
+        self.calls, self.fail = [], set()
+        self.pulls = [pull(n, head=f"{n:040d}", repo=f"f{n}/Scene-Description", branch="b") for n in range(1, 9)]
+        self.comments = {2: [{"body": ep.NOTICE_MARK.format(sha=f"{2:040d}"), "user": {"login": ep.BOT}}]}
+        self.saved = ep.gh, ep.api, ep.pages
+        ep.gh, ep.api, ep.pages = self.gh, self.api, self.pages
+
+    def tearDown(self):
+        ep.gh, ep.api, ep.pages = self.saved
+
+    def gh(self, *args, data=None):
+        self.calls.append(args)
+        return ""
+
+    def api(self, path, *args, data=None):
+        if "POST" in args:
+            n = int(path.split("/issues/")[1].split("/")[0]) if "/issues/" in path else None
+            if n in self.fail:
+                raise SystemExit("locked")
+            self.calls.append(("POST", path))
+            return {"id": 1, "commit_id": HEAD, "state": "COMMENTED"}
+        return dict(self.pulls[0], labels=[], changed_files=1, user={"login": "x"})
+
+    def pages(self, path):
+        if "status=action_required" in path:
+            return [run(p["number"], "pull_request", "action_required", "z", head=p["head"]["sha"],
+                        repo=p["head"]["repo"]["full_name"], branch="b") for p in self.pulls]
+        if "/pulls?state=open" in path:
+            return self.pulls
+        if "/comments" in path:
+            return self.comments.get(int(path.split("/issues/")[1].split("/")[0]), [])
+        if "/files" in path:
+            return [{"filename": ".github/workflows/x.yml"}]
+        return []
+
+    def posted(self):
+        return [c[1].split("/")[4] for c in self.calls if c[0] == "POST"]
+
+    def test_notify_dedup_cap_and_errors(self):
+        self.fail = {4}
+        self.assertEqual(ep.cmd_notify(ep.argparse.Namespace(dry_run=False)), 1)  # the failure is reported
+        self.assertEqual(self.posted(), ["1", "3", "5", "6", "7"])  # 2 has its notice; 4 failed; cap 5
+        self.calls = []
+        ep.cmd_notify(ep.argparse.Namespace(dry_run=True))
+        self.assertEqual(self.calls, [])  # a dry run writes nothing
+
+    def test_approve_runs_refuses_without_writing(self):
+        head = self.pulls[0]["head"]["sha"]
+        for args in ({"head": head[:12]}, {"head": "f" * 40}, {"head": head}):  # short, other head, sensitive
+            with self.assertRaises(SystemExit):
+                ep.cmd_approve_runs(ep.argparse.Namespace(number=1, allow_sensitive=False, **args))
+        self.assertEqual(self.calls, [])
+
+    def test_confirm_message_cannot_hide_the_line(self):
+        for message in ("Checked:\n```\nfoo", "Checked <!-- note", "~~~", "ok " + ep.CONFIRM, " "):
+            with self.assertRaises(SystemExit):
+                ep.confirmation_body(message)
+        self.assertTrue(ep.confirmation_body("Checked the diff").endswith(ep.CONFIRM + "\n"))
+
+
 if __name__ == "__main__":
     unittest.main()
