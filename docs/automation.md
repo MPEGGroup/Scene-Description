@@ -63,10 +63,18 @@ Rules of the confirming review:
 - **Adding an approver** is an automation change and is itself confirmed in
   this way.
 
-The gate does not protect against a pull request that rewrites the gate
-workflow itself: GitHub runs the workflow of the pull request. That needs
-CODEOWNERS review of `.github/` and `tools/` with at least one required
-approving review (see [repository settings](#repository-settings-for-the-deployment)).
+### Temporary limitations (single-maintainer configuration)
+
+Two limitations are accepted only while the repository has a single
+maintainer who reviews pull requests (decision of 2026-12-15):
+
+| Limitation | Why it remains | Closed when |
+| --- | --- | --- |
+| **C.** A pull request can rewrite the gate workflow itself, because GitHub runs the workflow of the pull request | Only a review by someone other than the author can catch it | (1) a second qualified reviewer has agreed and has write access; (2) `.github/CODEOWNERS` names the reviewers for `.github/` and `tools/`; (3) the `main` ruleset requires one approving review, code-owner review, dismissal of stale approvals and approval of the most recent push. All three are verified on the live settings |
+| **D.** The single approver can confirm their own pull request (`self_confirmation: true` in `.github/approvers.yml`) | With one approver, no consequential change could otherwise be merged | The second approver is listed in `.github/approvers.yml` by account id and `self_confirmation` is set to `false`, in the same pull request that adds `CODEOWNERS` (condition C) |
+
+Until then, the confirmation records which maintainer took responsibility for
+the reviewed revision; it is not an independent second review.
 
 | Consequential action | Human gate |
 | --- | --- |

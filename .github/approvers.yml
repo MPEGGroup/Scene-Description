@@ -8,7 +8,8 @@
 # approver. Additions follow the agreement of the person and the decision of the role that appoints them.
 # Approvers are matched by GitHub account id (users/<login> .id); the login is for readers only.
 # self_confirmation: true lets an approver confirm a pull request they authored. It is a temporary
-# setting while there is only one approver; set it to false once a second approver has agreed.
+# limitation of the single-maintainer configuration (docs/automation.md#temporary-limitations-single-maintainer-configuration):
+# set it to false in the pull request that lists the second approver and adds .github/CODEOWNERS.
 self_confirmation: true
 approvers:
   - id: 2828689
