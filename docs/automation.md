@@ -5,9 +5,13 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # Automation
 
-Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3. The workflows
-take effect only when this proposal is merged into the public repository; the
-repository settings below are made by administrators after WG 3 adoption.
+Status: the MPEG-I Scene Description ad hoc group agreed on 14 December 2026
+to deploy the contributor environment, including these workflows and the
+GitHub Pages site. The procedures the workflows support (lifecycle, review
+gates, approval labels) are proposals to ISO/IEC JTC 1/SC 29/WG 3 and are not
+yet adopted. The repository settings below are made by the MPEGGroup
+administrators as part of the deployment; [Deployment](#deployment) records
+how.
 
 Back to [operations](operations.md).
 
@@ -39,12 +43,13 @@ request, changes the register, records an approval or merges anything.
 | GitHub Pages deployment | Manual run with `deploy: true` and approval of the `github-pages` environment |
 | Labels, milestones, seed issues, project board | `tools/bootstrap_github.py --apply --confirm <repo>` by an administrator; never a workflow |
 
-## Repository settings proposed for after adoption
+## Repository settings for the deployment
 
-These are not applied by this proposal. They are **prerequisites for enabling
-the workflows**: the assurance of the PR quality gate depends on them.
+These are made by the MPEGGroup administrators, not by a workflow or a pull
+request. They are **prerequisites for enabling the workflows**: the assurance
+of the PR quality gate depends on them.
 
-- before this proposal is merged: GitHub Pages source set to "GitHub Actions"
+- before the environment is merged: GitHub Pages source set to "GitHub Actions"
   (a branch-based Pages build from `/docs` would publish `docs/` without
   approval), and Actions disabled until the settings below are in place, or
   the immediate start of the workflows accepted explicitly;
@@ -72,6 +77,32 @@ the workflows**: the assurance of the PR quality gate depends on them.
 - Actions: "Read repository contents" as default token permission; actions
   restricted to GitHub-owned actions pinned by commit; fork pull request
   workflows require approval for first-time contributors.
+
+## Deployment
+
+The public site is built from `main` by `dashboard.yml` and published only by
+a manual run with `deploy: true`, after a required reviewer approves the
+`github-pages` environment. The build renders every Markdown page of the
+repository with `tools/preview.py --publish` (the same renderer as the local
+preview), adds the interactive dashboard (`site/`) and runs the publication
+check on the result. Links to folders and to files under `.github/`, which a
+static host does not serve, point to the deployed commit on GitHub. The site
+header names the deployed commit.
+
+- Address: the default GitHub Pages address of this repository. Whether the
+  environment is also offered at mpeg-sd.org is open.
+- Rollback: re-run the deploy job of an earlier successful run (its artifact
+  is kept for 90 days), or revert the change on `main` and run the workflow
+  again. To take the site down, disable GitHub Pages in the repository
+  settings.
+- Quality-gate bootstrap: the pull request that introduces `tools/` cannot
+  pass the PR quality gate, because the gate runs its tools from the base
+  commit, which does not have them yet. That pull request is merged once by an
+  administrator as a recorded exception. The record states the decision
+  reference and the CI and local gate results attached to the pull request.
+  The gate itself is not changed. The next pull request must show the gate
+  running from the new base and passing before branch protection is
+  completed.
 
 ## Security
 

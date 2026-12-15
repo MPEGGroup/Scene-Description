@@ -314,3 +314,45 @@ class PortablePreview(unittest.TestCase):
             page = (out / "docs/gaps.html").read_text(encoding="utf-8")
             self.assertIn('class="here">Missing deliverables</a>', page)
             self.assertIn('src="../assets/preview.js"', page)
+
+
+@unittest.skipUnless(HAVE_MARKDOWN, "preview dependency (tools/requirements-preview.txt) not installed")
+class PublicSiteBuild(unittest.TestCase):
+    COMMIT = "0123456789abcdef0123456789abcdef01234567"
+
+    def test_publish_header_and_github_links(self):
+        import tempfile
+        import preview
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            self.assertEqual(preview.main(["--out", str(out), "--publish", "--commit", self.COMMIT, "--check"]), 0)
+            page = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Public entry point for ISO/IEC 23090-14 and 23090-24", page)
+            self.assertIn("proposals to WG 3 and are not yet adopted", page)
+            self.assertIn(f'href="https://github.com/MPEGGroup/Scene-Description/commit/{self.COMMIT}"', page)
+            self.assertNotIn("Local preview", page)
+            self.assertNotIn('name="robots"', page)
+            self.assertFalse((out / "VIEWING.txt").exists())
+            self.assertFalse((out / "site/dashboard-data.js").exists())
+            # Folders and dot-folders are not served by a static host: they link to the commit on GitHub.
+            self.assertIn(f"https://github.com/MPEGGroup/Scene-Description/tree/{self.COMMIT}/docs", page)
+            self.assertIn(f"https://github.com/MPEGGroup/Scene-Description/blob/{self.COMMIT}/.github/", page)
+            self.assertFalse(any(p.name.startswith(".") and p.name != preview.MARKER
+                                 for p in out.rglob("*")), "no dot-folder content in the site")
+
+    def test_publish_needs_full_commit_and_excludes_portable(self):
+        import tempfile
+        import preview
+        with tempfile.TemporaryDirectory() as tmp:
+            out = str(Path(tmp) / "site")
+            self.assertEqual(preview.main(["--out", out, "--publish"]), 2)
+            self.assertEqual(preview.main(["--out", out, "--publish", "--commit", "abc1234"]), 2)
+            self.assertEqual(preview.main(["--out", out, "--publish", "--portable", "--commit", self.COMMIT]), 2)
+
+    def test_local_preview_banner_unchanged_in_meaning(self):
+        import tempfile
+        import preview
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            self.assertEqual(preview.main(["--out", str(out), "--branch", "x"]), 0)
+            self.assertIn("Local preview", (out / "index.html").read_text(encoding="utf-8"))

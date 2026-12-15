@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
 #
-# PROPOSED. Khronos pull-request status monitoring (read-only; docs/automation.md#workflows).
+# Khronos pull-request status monitoring (read-only; docs/automation.md#workflows).
 name: Khronos PR monitor
 on:
   schedule:

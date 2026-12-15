@@ -1,18 +1,20 @@
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
 #
-# PROPOSED. Dashboard generation (docs/automation.md#workflows) and an optional,
-# human-approved GitHub Pages deployment.
-# - On push to main: build the site from the public register and upload it as
-#   an artifact. Nothing is published.
+# Public site build (docs/automation.md#deployment) and the human-approved
+# GitHub Pages deployment.
+# - On push to main: build the complete site (rendered pages and the
+#   interactive dashboard) from the public files and upload it as an artifact.
+#   Nothing is published.
 # - Deployment happens only on a manual run with deploy=true AND after a
 #   reviewer approves the 'github-pages' environment (required reviewers are
-#   a repository setting made by the administrators after WG 3 adoption).
+#   a repository setting made by the administrators).
 name: Dashboard
 on:
   push:
     branches: [main]
-    paths: [registry/**, tools/dashboard.py, tools/lifecycle.py, tools/deadlines.py]
+    paths: ["**.md", registry/**, site/**, tools/dashboard.py, tools/lifecycle.py, tools/deadlines.py,
+            tools/preview.py, tools/requirements-preview.txt]
   workflow_dispatch:
     inputs:
       deploy:
@@ -25,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    name: Build dashboard artifact (no publication)
+    name: Build site artifact (no publication)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -37,14 +39,22 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.13"
-      - run: python -I -m pip install --disable-pip-version-check --no-input -r tools/requirements.txt
-      - name: Generate the dashboard from the public register
+      - run: |
+          python -I -m pip install --disable-pip-version-check --no-input -r tools/requirements.txt
+          python -I -m pip install --disable-pip-version-check --no-input -r tools/requirements-preview.txt
+      - name: Check that the committed dashboard and pages are up to date
         run: |
-          python -I tools/dashboard.py --out "$RUNNER_TEMP/out"
+          python -I tools/dashboard.py --check
+          python -I tools/environment.py --check
           python -I tools/publication_check.py
+      - name: Render the site (pages and dashboard) and check it
+        run: |
+          python -I tools/preview.py --out "$RUNNER_TEMP/site" --publish --commit "$GITHUB_SHA" --check
+          python -I tools/publication_check.py --root "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          path: ${{ runner.temp }}/out/site
+          path: ${{ runner.temp }}/site
+          retention-days: 90  # an earlier deployment can be restored by re-running its deploy job
   deploy:
     name: Deploy to GitHub Pages (manual, human-approved environment)
     needs: build

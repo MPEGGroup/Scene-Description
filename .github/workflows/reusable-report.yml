@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
 #
-# PROPOSED. Reusable read-only reporting workflow (docs/automation.md#workflows).
+# Reusable read-only reporting workflow (docs/automation.md#workflows).
 # Writes the report to the job summary and uploads it as an artifact.
 # Never writes the register, never comments, labels or opens issues.
 name: Reusable report

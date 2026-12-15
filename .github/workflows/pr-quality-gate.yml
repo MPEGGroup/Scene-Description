@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
 #
-# PROPOSED. Pull request quality gate (docs/automation.md#human-gates).
+# Pull request quality gate (docs/automation.md#human-gates).
 # Uses 'pull_request' (never 'pull_request_target'): the job runs with a
 # read-only token and no secrets, also for pull requests from forks. The PR
 # description is read from the event file by the tool, never interpolated

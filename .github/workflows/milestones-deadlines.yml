@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
 #
-# PROPOSED. Meeting milestone, implementation and conformance deadline tracking
+# Meeting milestone, implementation and conformance deadline tracking
 # (read-only; docs/automation.md#workflows).
 name: Milestones and deadlines
 on:

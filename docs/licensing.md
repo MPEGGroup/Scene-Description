@@ -116,7 +116,7 @@ copy these placeholders into a Khronos submission.
 |---|---|
 | Placeholder texts | `LICENSES/LicenseRef-TBD-MPEG-SD-Docs.txt` and `LICENSES/LicenseRef-TBD-MPEG-SD-Tools.txt` state that the licence is undecided and that they grant no rights |
 | ISO/IEC terms | Not used here: no file of this repository is labelled with the ISO/IEC terms. The migration records quote package headers inside REUSE ignore markers, so those headers are not read as the records' own licence |
-| Files without in-file headers (JSON, CSV, `.gitignore`, `.gitattributes`) | `REUSE.toml` annotations, only for files of this proposal; issue forms and the workflow carry in-file headers |
+| Files without in-file headers (JSON, CSV, `.gitignore`, `.gitattributes`) | `REUSE.toml` annotations, only for files of the contributor environment; issue forms and the workflow carry in-file headers |
 | Pre-existing files (`MPEG_*` folders, `Related work/`, `README.md`) | not annotated: their copyright holder and licence are an open WG 3 decision. `reuse lint` therefore reports them as missing licence information |
 
 No licence is granted or implied by these files.

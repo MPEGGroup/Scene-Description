@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
 #
-# PROPOSED. Manual validation of an MPEG extension package on a glTF-Community
+# Manual validation of an MPEG extension package on a glTF-Community
 # staging branch (docs/automation.md#workflows). Read-only token, no secrets, no
 # write-back. Register and repository checks run in ci.yml.
 name: Extension package validation

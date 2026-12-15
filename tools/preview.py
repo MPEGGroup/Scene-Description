@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
-"""Local static preview of the repository as contributors would browse it (nothing is published).
+"""Static rendering of the repository as contributors browse it: local preview, or the public site build.
 
   python -I -m pip install -r tools/requirements-preview.txt
   python -I tools/preview.py --out DIR          # then open DIR/index.html in a browser
   python -I tools/preview.py --out DIR --check  # also report links that do not resolve
   python -I tools/preview.py --out DIR --portable  # self-contained copy that works from disk (file://)
+  python -I tools/preview.py --out DIR --publish --commit SHA --check  # public site build (dashboard.yml)
 
 Renders README.md (as index.html) and every Markdown page of the repository to HTML with GitHub-style heading
 anchors, rewrites links between pages, copies site/ (the interactive dashboard) and the source files that pages
 link to (YAML, JSON). External links are kept as they are. The output has no external resources.
+
+--publish builds the public GitHub Pages site. The header states the deployment status and the commit. Links to
+folders, and to files under dot-folders such as .github/ (which a static host does not serve), point to that commit
+on GitHub instead of being copied.
 """
 import argparse
 import html
@@ -78,12 +83,18 @@ PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><style>{css}</style></head>
-<body><nav class="top">{nav}</nav><div class="banner">Local preview of the <b>proposed</b> MPEGGroup/Scene-Description contributor environment
-(branch {branch}). Not published; not approved by WG 3.</div>
+<body><nav class="top">{nav}</nav><div class="banner">{banner}</div>
 <main><div class="crumbs"><a href="{home}">MPEGGroup/Scene-Description</a> / {path}</div>
 {body}
 </main><script src="{up}assets/preview.js"></script></body></html>
 """
+LOCAL_BANNER = ("Local preview of the MPEGGroup/Scene-Description contributor environment (branch {branch}). "
+                "Not published.")
+PUBLIC_BANNER = ("Public entry point for ISO/IEC 23090-14 and 23090-24, deployed following the agreement of the MPEG-I "
+                 "Scene Description ad hoc group of 14 December 2026. The procedures described here are proposals to "
+                 "WG 3 and are not yet adopted; the MPEG output documents and the ISO/IEC text remain authoritative. "
+                 'Built from <a href="{repo}/commit/{commit}">{short}</a>.')
+REPO_URL = "https://github.com/MPEGGroup/Scene-Description"
 
 
 def slugify(value, separator="-"):
@@ -103,7 +114,8 @@ def target_html(rel_md):
                (Path("index.html") if str(p) == "README.md" else p.with_suffix(".html"))).replace("\\", "/")
 
 
-def rewrite_links(body, src_rel, pages, copied, missing, anchors=None):
+def rewrite_links(body, src_rel, pages, copied, missing, anchors=None, github=None):
+    """github: 'https://github.com/<owner>/<repo>/{kind}/<commit>/' template for --publish, else None."""
     src_dir = Path(src_rel).parent
 
     def fix(m):
@@ -127,8 +139,12 @@ def rewrite_links(body, src_rel, pages, copied, missing, anchors=None):
         if path.endswith("/") or (ROOT / tgt).is_dir():
             if f"{tgt}/README.md".lstrip("/") in pages:
                 tgt = f"{tgt}/README.md".lstrip("/")
+            elif github and (ROOT / tgt).is_dir():
+                return f'{attr}="{html.escape(github.format(kind="tree") + tgt + ("#" + frag if frag else ""))}"'
             else:
                 return m.group(0)
+        if github and tgt not in pages and (ROOT / tgt).is_file() and any(x.startswith(".") for x in tgt.split("/")):
+            return f'{attr}="{html.escape(github.format(kind="blob") + tgt + ("#" + frag if frag else ""))}"'
         if tgt in pages:
             new = target_html(tgt)
             if frag and anchors is not None:
@@ -165,7 +181,17 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true", help="exit 1 if a relative link does not resolve")
     ap.add_argument("--portable", action="store_true",
                     help="embed the dashboard data and write VIEWING.txt, so the copy works when opened from disk")
+    ap.add_argument("--publish", action="store_true",
+                    help="public site build: deployment header, folder and dot-folder links to GitHub at --commit")
+    ap.add_argument("--commit", help="full commit id the site is built from (required with --publish)")
+    ap.add_argument("--repo-url", default=REPO_URL)
     a = ap.parse_args(argv)
+    if a.publish and (a.portable or not a.commit or not re.fullmatch(r"[0-9a-f]{40}", a.commit)):
+        print("ERROR --publish needs --commit with a full 40-character commit id and cannot be combined with --portable")
+        return 2
+    github = f"{a.repo_url}/{{kind}}/{a.commit}/" if a.publish else None
+    banner = (PUBLIC_BANNER.format(repo=html.escape(a.repo_url), commit=a.commit, short=a.commit[:7]) if a.publish
+              else LOCAL_BANNER.format(branch=html.escape(a.branch)))
     try:
         import markdown
     except ImportError:
@@ -177,7 +203,8 @@ def main(argv=None):
         print(f"ERROR {reason}")
         return 2
     pages = sorted(str(p.relative_to(ROOT)).replace("\\", "/") for p in ROOT.rglob("*.md")
-                   if ".git" not in p.parts and "restricted" not in p.parts)
+                   if ".git" not in p.parts and "restricted" not in p.parts
+                   and not (a.publish and any(x.startswith(".") for x in p.relative_to(ROOT).parts)))
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -191,7 +218,7 @@ def main(argv=None):
         body = md.convert(text)
         for m2 in re.finditer(r'href="#([^"]+)"', body):
             anchors.append((rel, '#' + m2.group(1), target_html(rel), html.unescape(m2.group(1))))
-        body = rewrite_links(body, rel, set(pages), copied, missing, anchors)
+        body = rewrite_links(body, rel, set(pages), copied, missing, anchors, github)
         ids[target_html(rel)] = set(re.findall(r'id="([^"]+)"', body))
         m = re.search(r"<h1[^>]*>(.*?)</h1>", body)
         title = re.sub(r"<[^>]+>", "", m.group(1)) if m else rel
@@ -202,7 +229,7 @@ def main(argv=None):
         here = target_html(rel)
         nav = "".join('<a href="{}{}"{}>{}</a>'.format(up, t, ' class="here"' if t == here else "", html.escape(lbl))
                       for t, lbl in NAV)
-        dest.write_text(PAGE.format(title=html.escape(title), css=CSS, branch=html.escape(a.branch), home=home,
+        dest.write_text(PAGE.format(title=html.escape(title), css=CSS, banner=banner, home=home,
                                     path=html.escape(rel), body=body, nav=nav, up=up), encoding="utf-8", newline="\n")
     shutil.copytree(ROOT / "site", out / "site")
     (out / "assets").mkdir(exist_ok=True)

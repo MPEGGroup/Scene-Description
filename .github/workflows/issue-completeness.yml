@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
 #
-# PROPOSED. Issue completeness check (docs/automation.md#human-gates).
+# Issue completeness check (docs/automation.md#human-gates).
 # Job 1 reads the issue (read-only token) and decides; job 2 has issues:write
 # and only adds or removes the fixed label 'needs-info'. No issue text is
 # interpolated into commands or echoed into comments.

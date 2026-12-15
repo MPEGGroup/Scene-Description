@@ -99,8 +99,8 @@ carried into this repository.
 
 | # | Finding | Handling |
 | --- | --- | --- |
-| R1 | The project table in [README.md](../README.md) predates N1835 (e.g. 2nd edition "DIS approved for registration as FDIS"; 23090-24 Amd 1 "Timeline extended"). | Not changed by this proposal; [projects.md](projects.md) is maintained instead. |
-| R2 | The README list of extensions omits `MPEG_haptic` and `MPEG_haptic_material`, whose folders exist in this repository. | Not changed by this proposal; register to list all. |
+| R1 | The project table in [README.md](../README.md) predates N1835 (e.g. 2nd edition "DIS approved for registration as FDIS"; 23090-24 Amd 1 "Timeline extended"). | Not changed by the contributor environment; [projects.md](projects.md) is maintained instead. |
+| R2 | The README list of extensions omits `MPEG_haptic` and `MPEG_haptic_material`, whose folders exist in this repository. | Not changed by the contributor environment; register to list all. |
 | R3 | The README carries a BSD-style licence text whose scope is not stated. | See [licensing.md](licensing.md#3-separate-implementation-or-schema-licence). |
 
 ## S Requirements from the normative cross-check (2026-12-10)

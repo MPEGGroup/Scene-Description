@@ -3,14 +3,17 @@
 This is the public entry point for **ISO/IEC 23090-14** (Scene Description) and **ISO/IEC 23090-24** (Conformance
 and reference software for Scene Description). Both are developed by ISO/IEC JTC 1/SC 29/WG 3 (MPEG Systems).
 
-> **Proposed contributor environment.** WG 3 has not yet adopted this page or the files it links to. Until it
-> does, the MPEG output documents remain authoritative:
+> **Public entry point.** The MPEG-I Scene Description ad hoc group agreed on 14 December 2026 to deploy this
+> page and the contributor environment it links to as the public entry point for Part 14 and Part 24. It is
+> updated iteratively. The procedures it describes (issue forms, lifecycle, review gates) are proposals to WG 3
+> and are not yet adopted. Until WG 3 adopts them, the MPEG output documents remain authoritative:
 >
 > - for Part 14 procedures, WG 3 N1835 (to be replaced by N1896);
 > - for test scenarios and reference software, WG 3 N1771.
 >
-> The ISO/IEC text is always authoritative for normative content. This repository links to MPEG GitLab, ISO/IEC,
-> Khronos and external locations; it does not copy their content.
+> The ISO/IEC text is always authoritative for normative content. Status entries marked *claimed*, *unknown* or
+> *in review* are not verified. This repository links to MPEG GitLab, ISO/IEC, Khronos and external locations; it
+> does not copy their content.
 
 ## Start here
 

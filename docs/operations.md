@@ -103,7 +103,7 @@ labels `ext:<identifier>` are derived from the register. Milestones come from
 [registry/milestones.yaml](../registry/milestones.yaml). The project board
 (fields and views) is described in [.github/project.yml](../.github/project.yml).
 
-Initial setup, after WG 3 adoption and by a repository administrator:
+Initial setup, by a repository administrator as part of the deployment ([automation](automation.md#deployment)):
 
 ```
 python -I tools/bootstrap_github.py --repo MPEGGroup/Scene-Description          # read-only plan against the live state
@@ -131,7 +131,7 @@ deletes or closes anything. Seed issues carry a marker and are created once.
 | Procedure change | changes to procedures, model, schema, automation |
 | Maintenance | changes to published extensions |
 
-The forms replace the earlier nine forms of this proposal (new extension,
+The forms replace the earlier nine forms of the contributor environment draft (new extension,
 extension update, Khronos migration, Khronos registration, validator,
 conformance and test assets, normative maintenance, licensing and provenance,
 external review); their fields are carried into the forms above.
