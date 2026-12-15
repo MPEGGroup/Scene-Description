@@ -52,7 +52,7 @@ packages:
     text: Copyright year and licence identifier for 2nd-edition material to be confirmed (metadata only)
   next_action: Coordinator reviews the prepared package, confirms the reference schemas and proposes the textureInfo route
     to WG 3.
-  issue: null
+  issue: 28
 - id: interactivity
   title: MPEG_scene_interactivity and MPEG_node_interactivity
   extensions:
@@ -101,7 +101,7 @@ packages:
     text: Alignment with Amd 1 depends on its publication (ISO stage 60.60) or WG 3 authorisation
   next_action: Confirm the coordinator; the coordinator proposes the folder split and the handling of the non-normative properties
     to WG 3.
-  issue: null
+  issue: 29
 - id: v3c
   title: MPEG_primitive_V3C
   extensions:
@@ -146,7 +146,7 @@ packages:
     text: Copyright year and licence identifier; License section added from the standard notice (confirm)
   next_action: Coordinator confirms the reference-schema case rules and proposes the alignment and defect reports to WG 3;
     WG 3 records the naming exception.
-  issue: null
+  issue: 30
 - id: ycbcr
   title: MPEG_sampler_YCbCr
   extensions:
@@ -189,7 +189,7 @@ packages:
     text: Copyright year and licence identifier; License section added from the standard notice (confirm)
   next_action: Coordinator aligns the package with the published schema and brings the defect-report candidates and the value-bound
     question to WG 3.
-  issue: null
+  issue: 31
 - id: material-stereo
   title: MPEG_material_stereo
   extensions:
@@ -230,7 +230,7 @@ packages:
   - kind: publication
     text: Amd 1 not yet published; details held in the MPEG document system pending publication
   next_action: Confirm the coordinator; the schema decision follows publication of Amendment 1.
-  issue: null
+  issue: 32
 - id: gaussian-splatting-transport
   title: MPEG_gaussian_splatting_transport
   extensions:
@@ -272,7 +272,7 @@ packages:
   - kind: publication
     text: 'Amd 1 not yet published (ISO stage 60.00); release condition: publication (60.60) or WG 3 authorisation'
   next_action: Coordinator confirms the reference schema form inside MPEG; dependency declaration follows.
-  issue: null
+  issue: 33
 - id: node-avatar
   title: MPEG_node_avatar
   extensions:
@@ -310,7 +310,7 @@ packages:
     text: Copyright year to be confirmed (metadata only)
   next_action: Coordinator answers the VRM question and confirms the copyright year; after the Edition 1 migration is merged
     the package is rebuilt and submitted.
-  issue: null
+  issue: 34
 - id: anchor
   title: MPEG_anchor
   extensions:
@@ -355,7 +355,7 @@ packages:
   - kind: publication
     text: Alignment with Amd 1 depends on its publication (ISO stage 60.60) or WG 3 authorisation
   next_action: Coordinator proposes the naming and file-name decisions to WG 3; Amendment 1 alignment follows publication.
-  issue: null
+  issue: 35
 - id: lighting
   title: MPEG_lights_texture_based and MPEG_lights_punctual
   extensions:
@@ -404,7 +404,7 @@ packages:
     text: MPEG_lights_punctual alignment with Amd 1 depends on its publication or WG 3 authorisation
   next_action: Coordinator answers the KHR_animation_pointer question, drafts the dependency declarations and raises the defect
     report.
-  issue: null
+  issue: 36
 - id: node-mapping
   title: MPEG_node_mapping
   extensions:
@@ -431,7 +431,7 @@ packages:
   - kind: publication
     text: Not submitted before Amd 1 is published; details held in the MPEG document system pending publication
   next_action: Assign a coordinator; prepare the package after publication of Amendment 1.
-  issue: null
+  issue: 37
 - id: audio-spatial-ed2
   title: MPEG_audio_spatial (2nd-edition update)
   extensions:
@@ -456,7 +456,7 @@ packages:
   - kind: licensing
     text: Copyright and licence status pending decision (register)
   next_action: Assign a coordinator; provide the 2nd-edition schema and README; stage the update after the Edition 1 migration.
-  issue: null
+  issue: 38
 - id: media-ed2
   title: MPEG_media (2nd-edition update)
   extensions:
@@ -481,7 +481,7 @@ packages:
   - kind: licensing
     text: Copyright and licence status pending decision (register)
   next_action: Assign a coordinator; stage the 2nd-edition package after the Edition 1 migration.
-  issue: null
+  issue: 39
 validator:
   repo: https://github.com/MPEGGroup/glTF-Validator
   upstream: https://github.com/KhronosGroup/glTF-Validator
