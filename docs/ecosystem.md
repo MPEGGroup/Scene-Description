@@ -20,7 +20,7 @@ does not copy them. Facts below were checked on 2026-12-11; implementation statu
 | **MPEGGroup/Scene-Description** (this repository) | Contributor entry point: register, workflow, navigation, public extension packages | Public register and procedures, once adopted by WG 3 | Normative content; software |
 | KhronosGroup/glTF-Community | Hosting of registered vendor extension packages | Registered package location | ISO/IEC text |
 | [mpeg-sd.org](https://mpeg-sd.org/) | Informative tutorial: architecture, dynamic scenes, extension examples | — (informative) | Status, edition, register |
-| [5G-MAG Reference Tools](https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/) | Open-source implementations, authoring tools, reference scenes and demonstrations | Their own software | MPEG reference software or conformance |
+| [5G-MAG Reference Tools](https://www.5g-mag.com/tech/xr/) | Open-source implementations, authoring tools, reference scenes and demonstrations | Their own software | MPEG reference software or conformance |
 
 ## mpeg-sd.org
 
@@ -53,7 +53,7 @@ Proposed cross-links:
 | Reference scenes | [rt-xr-content](https://github.com/5G-MAG/rt-xr-content) | Content | PRs 41 and 47 merged (scenes aligned with the 2nd edition draft; timed accessor scenes) |
 | glTFast-based parser | [rt-xr-gITFast](https://github.com/5G-MAG/rt-xr-gITFast) | Implementation | PR 16 merged (extension and interactivity fixes) |
 | Media Access Function | [rt-xr-maf-native](https://github.com/5G-MAG/rt-xr-maf-native) | Implementation | PR 33 merged (timed metadata tracks); tag 7 (2026-12-04) |
-| Unity player (Windows, Android) | [rt-xr-unity-player](https://github.com/5G-MAG/rt-xr-unity-player) | Implementation, demonstration | PR 126 merged (XR Scene Player); pre-release v1.2.0-rc1 (2026-12-07) |
+| Unity player (Android handheld devices, Meta Quest 3) | [rt-xr-unity-player](https://github.com/5G-MAG/rt-xr-unity-player) | Implementation, demonstration | PR 126 merged (XR Scene Player); pre-release v1.2.0-rc1 (2026-12-07) |
 | MAF Unity plugin | [rt-xr-maf-plugin](https://github.com/5G-MAG/rt-xr-maf-plugin) | Implementation | Archived (2024-12-06) |
 | Scene validator | rt-xr-content PR 45 | External validator | Closed without merge (2026-10-24); follow-up in [5G-MAG/glTF-Validator PR 9](https://github.com/5G-MAG/glTF-Validator/pull/9), open |
 

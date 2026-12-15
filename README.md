@@ -134,7 +134,7 @@ Generated 2026-12-15 from the public register and [registry/implementations.yaml
 | **Test scenarios and assets** | [MPEG GitLab: test-assets](https://git.mpeg.expert/MPEG/Systems/SceneDescription/test-assets) and [software/assets](https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/assets) (MPEG account); public snapshot [assets-1.0](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/) | Agreed scenarios, test assets and test vectors |
 | **Carriage library** | [MPEG GitLab: 23090-24-carriage](https://git.mpeg.expert/MPEG/Systems/SceneDescription/software/23090-24-carriage) (MPEG account); public snapshot [carriage-1.0](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/) | Packaging of the carriage formats in ISOBMFF |
 | **Schemas and examples** | [ISO/IEC 23090-14 electronic inserts](https://standards.iso.org/iso-iec/23090/-14/ed-2/en/); extension folders in this repository | Published JSON schemas and example glTF |
-| **5G-MAG Reference Tools** (external) | [XR Media Integration in 5G](https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/); [repositories](https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/repositories.html); [tutorials](https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/tutorials.html) | Open-source tools: Blender exporter, reference scenes, MAF, glTFast-based parser, Unity player (Windows, Android). Implementation experience, not MPEG reference software |
+| **5G-MAG Reference Tools** (external) | [XR Media & 3D Scenes](https://www.5g-mag.com/tech/xr/); [repositories](https://www.5g-mag.com/reference-tools/xr/); [tutorials](https://www.5g-mag.com/reference-tools/xr/tutorials/) | Open-source tools: Blender exporter, reference scenes, MAF, glTFast-based parser, Unity player (Android handheld devices, Meta Quest 3). Implementation experience, not MPEG reference software |
 | **Tutorial and overview** (external) | [mpeg-sd.org](https://mpeg-sd.org/) | Informative introduction to the architecture, dynamic scenes and extensions |
 | **Per-extension evidence** | [docs/implementations.md](docs/implementations.md) and the extension pages | Which software, validators, assets and external implementations cover each extension |
 
@@ -310,7 +310,7 @@ Generated 2026-12-15 from [registry/repositories.yaml](registry/repositories.yam
 | Location | Part | Role | Responsible | Audit |
 |---|---|---|---|---|
 | [mpeg-sd.org](https://mpeg-sd.org/) | 23090-14 | Informative introduction to MPEG-I Scene Description (architecture, dynamic scenes, extensions); not normative. | Site maintainer (independent of this repository) | verified (2026-12-11) |
-| [5G-MAG XR Media Integration (Reference Tools)](https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/) | 23090-14 | Open-source authoring, content, media access, parsing and playback tools implementing MPEG-I Scene Description; external implementation experience, not MPEG reference or conformance software. | 5G-MAG Reference Tools project | verified (2026-12-11) |
+| [5G-MAG XR Media & 3D Scenes (Reference Tools)](https://www.5g-mag.com/tech/xr/) | 23090-14 | Open-source authoring, content, media access, parsing and playback tools implementing MPEG-I Scene Description; external implementation experience, not MPEG reference or conformance software. | 5G-MAG Reference Tools project | verified (2026-12-15) |
 <!-- END GENERATED REPOSITORIES (tools/environment.py; do not edit) -->
 
 ## Sources of truth
