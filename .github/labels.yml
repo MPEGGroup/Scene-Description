@@ -12,12 +12,12 @@ groups:
     description: Issue form that created the issue
     names: [technology-proposal, extension-development, technical-defect, normative-discrepancy, publication,
             khronos-submission, implementation, conformance, procedure-change, maintenance, test-scenario,
-            implementation-evidence, extension-migration]
+            implementation-evidence, extension-migration, validator, feedback]
   type:
     color: "c5def5"
     description: Kind of work
     names: [proposal, extension, defect, discrepancy, publication, khronos, implementation, conformance, procedure, maintenance,
-            test-scenario]
+            test-scenario, validator, feedback]
   stage:
     color: "0e8a16"
     description: Lifecycle stage of the extension (registry/lifecycle.yaml)

@@ -81,9 +81,18 @@ How far the extension has progressed through the proposed procedure ([lifecycle]
 | Khronos state | submitted |
 | Blocked by | not blocked |
 
-## Help close the gaps
+## Issues and feedback
 
-- Report implementation or conformance evidence: [implementation evidence form](https://github.com/MPEGGroup/Scene-Description/issues/new?template=12-implementation-evidence.yml)
-- Propose a test scenario: [test scenario form](https://github.com/MPEGGroup/Scene-Description/issues/new?template=11-test-scenario.yml)
-- Report a discrepancy between the standard, a schema and this repository: [normative discrepancy form](https://github.com/MPEGGroup/Scene-Description/issues/new?template=04-normative-discrepancy.yml)
-- Contribution workflow: [docs/contributor-workflow.md](../contributor-workflow.md)
+Questions, defects and contributions for `MPEG_scene_dynamic` are tracked as GitHub issues in this repository (a GitHub account is needed to open one). The links open the right form with the extension already filled in. This repository is public: post only information that is eligible for publication ([publication rules](../publication.md)).
+
+- [Open issues for MPEG_scene_dynamic](https://github.com/MPEGGroup/Scene-Description/issues?q=is%3Aissue%20is%3Aopen%20%28%22MPEG_scene_dynamic%22%20OR%20label%3A%22ext%3AMPEG_scene_dynamic%22%29) ([all, including closed](https://github.com/MPEGGroup/Scene-Description/issues?q=is%3Aissue%20%28%22MPEG_scene_dynamic%22%20OR%20label%3A%22ext%3AMPEG_scene_dynamic%22%29))
+- [Ask a question or give feedback](https://github.com/MPEGGroup/Scene-Description/issues/new?template=15-feedback.yml&title=%5BFeedback%5D%20MPEG_scene_dynamic%3A%20&extension=MPEG_scene_dynamic): questions, suggestions, unclear documentation
+- [Report a defect](https://github.com/MPEGGroup/Scene-Description/issues/new?template=03-technical-defect.yml&title=%5BDefect%5D%20MPEG_scene_dynamic%3A%20&extension=MPEG_scene_dynamic): a schema, example, README, tool or page of this repository is wrong
+- [Report a normative discrepancy](https://github.com/MPEGGroup/Scene-Description/issues/new?template=04-normative-discrepancy.yml&title=%5BDiscrepancy%5D%20MPEG_scene_dynamic%3A%20&extension=MPEG_scene_dynamic): the standard, a schema and this repository disagree
+- [Report a validator issue](https://github.com/MPEGGroup/Scene-Description/issues/new?template=14-validator.yml&title=%5BValidator%5D%20MPEG_scene_dynamic%3A%20&extension=MPEG_scene_dynamic): glTF-Validator support for MPEG extensions: false errors, missing checks, test files
+- [Add implementation evidence](https://github.com/MPEGGroup/Scene-Description/issues/new?template=12-implementation-evidence.yml&title=%5BEvidence%5D%20MPEG_scene_dynamic%3A%20&extension=MPEG_scene_dynamic): an implementation, validator, content or demonstration exists
+- [Contribute conformance material](https://github.com/MPEGGroup/Scene-Description/issues/new?template=08-conformance.yml&title=%5BConformance%5D%20MPEG_scene_dynamic%3A%20&extension=MPEG_scene_dynamic): conformance streams, test assets or expected results
+- [Propose a test scenario](https://github.com/MPEGGroup/Scene-Description/issues/new?template=11-test-scenario.yml&title=%5BTest%20scenario%5D%20MPEG_scene_dynamic%3A%20&extension=MPEG_scene_dynamic): content an implementation should process
+- Other kinds of issue: [all forms](../feedback.md#which-form)
+
+Contribution workflow: [docs/contributor-workflow.md](../contributor-workflow.md)

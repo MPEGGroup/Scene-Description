@@ -118,6 +118,38 @@ python -I tools/bootstrap_github.py --project                                   
 The tool is idempotent: re-running it creates only what is missing and never
 deletes or closes anything. Seed issues carry a marker and are created once.
 
+## Issue classification and the project
+
+Contributors start from [Issues and feedback](feedback.md) or from the
+"Issues and feedback" section of an extension page, which opens the right form
+with the extension filled in. Classification is controlled:
+
+| What | Set by | Controlled by |
+| --- | --- | --- |
+| `form:` and `type:` labels | the issue form | the form definition |
+| `needs-info` | issue completeness workflow | the form's required fields |
+| `ext:<identifier>` labels | `tools/project_sync.py --apply`, run by a maintainer | only identifiers in the public register; unknown identifiers are reported, never labelled |
+| stage, blocked, gate, role and approval labels; milestone (meeting cycle) | a maintainer at triage | the label set and `registry/milestones.yaml` |
+| project fields Area, Extension, Stage, Readiness | `tools/project_sync.py --apply` | form label, register and `tools/lifecycle.py` |
+
+The organization project (fields and views in
+[.github/project.yml](../.github/project.yml)) has views per extension, for
+migration, validator, conformance and implementations, and for the meeting
+cycle. Views are created once by hand: GitHub has no API for them.
+
+```
+python -I tools/project_sync.py --repo MPEGGroup/Scene-Description --project <number>        # plan (read only)
+python -I tools/project_sync.py --repo MPEGGroup/Scene-Description --project <number> \
+    --apply --confirm MPEGGroup/Scene-Description                                       # labels, items, fields
+```
+
+The tool needs the `project` scope of the maintainer's own `gh` login. It adds
+labels and project items and sets fields; it never removes a label, edits issue
+text, changes the state of an issue or writes anything that is not an
+identifier or a register value. No workflow runs it: a workflow would need a
+token with organization project write access (a decision for the MPEGGroup
+owners).
+
 ## Issue forms
 
 | Form | Use |

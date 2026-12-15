@@ -38,15 +38,24 @@ pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#596
 nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
 nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
 nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
+nav.top a.feedback{background:#1f6feb;font-weight:600}nav.top a.feedback:hover,nav.top a.feedback.here{background:#388bfd}
 .filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
 """
 # Navigation for the contributor journeys (page path, label). Maintainer pages stay reachable from the landing page.
-NAV = [("index.html", "Home"), ("index.html#1-introduction", "Learn"),
+NAV = [("index.html", "Home"), ("docs/feedback.html", "Issues & feedback"), ("index.html#1-introduction", "Learn"),
        ("docs/extensions/index.html", "Extensions"), ("docs/implementations.html", "Implementations"),
        ("docs/gaps.html", "Missing deliverables"), ("docs/khronos-status.html", "Khronos"),
        ("docs/contributors.html", "Extension owners"),
        ("docs/contributor-workflow.html", "Contribute"), ("docs/part24.html", "Part 24"),
        ("docs/repositories.html", "Repositories"), ("site/index.html", "Dashboard")]
+FEEDBACK_PAGE = "docs/feedback.html"  # highlighted in the navigation of every page
+
+
+def nav_class(target, here):
+    classes = (["feedback"] if target == FEEDBACK_PAGE else []) + (["here"] if target == here else [])
+    return ' class="{}"'.format(" ".join(classes)) if classes else ""
+
+
 # Adds a row filter above long tables. Served from the output folder (CSP script-src 'self').
 PREVIEW_JS = """document.querySelectorAll("table").forEach(function (t) {
   var rows = Array.prototype.slice.call(t.querySelectorAll("tbody tr"));
@@ -228,8 +237,7 @@ def main(argv=None):
         up = "../" * len(Path(target_html(rel)).parent.parts)
         home = up + "index.html"
         here = target_html(rel)
-        nav = "".join('<a href="{}{}"{}>{}</a>'.format(up, t, ' class="here"' if t == here else "", html.escape(lbl))
-                      for t, lbl in NAV)
+        nav = "".join('<a href="{}{}"{}>{}</a>'.format(up, t, nav_class(t, here), html.escape(lbl)) for t, lbl in NAV)
         dest.write_text(PAGE.format(title=html.escape(title), css=CSS, banner=banner, home=home,
                                     path=html.escape(rel), body=body, nav=nav, up=up), encoding="utf-8", newline="\n")
     shutil.copytree(ROOT / "site", out / "site")
