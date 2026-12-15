@@ -88,9 +88,9 @@ FAIL for each:
 | Text format | `python -I tools/check_format.py --base upstream/main` | LF line endings, no trailing whitespace |
 | Generated views | `--check` of `dashboard.py`, `traceability.py`, `environment.py`, `contributors.py`; status pages from `registry_report.py` | regenerate instead of editing by hand, for example `python -I tools/environment.py` |
 
-With `--workflows`, actionlint and zizmor also run on `.github/workflows/`,
-if they are installed. With `--keep-going`, every check runs even after a
-failure.
+With `--workflows`, actionlint and zizmor also run on the workflow files
+your change touches, if they are installed. With `--keep-going`, every
+check runs even after a failure.
 
 Generated views (`docs/status/`, `docs/extensions/`,
 `docs/repositories.md` and others) are written from `registry/`. To change

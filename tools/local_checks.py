@@ -7,8 +7,8 @@
 
 --base      baseline of the change for the licence-metadata (REUSE) and format checks; default: the merge base
             of HEAD and origin/main. The two checks read committed files only: commit first.
---workflows also run actionlint and zizmor (offline) on .github/workflows/ if they are installed
-            (tools/requirements-workflows.txt); needed only when a workflow changes.
+--workflows also run actionlint and zizmor (offline) on the workflow files changed since the baseline, if
+            they are installed (tools/requirements-workflows.txt).
 
 The list below mirrors .github/workflows/reusable-checks.yml; a unit test keeps them in step. Nothing is
 written to the repository and nothing is sent anywhere.
@@ -90,9 +90,15 @@ def main(argv=None):
         ok, detail = status_pages_current()
         results.append(("Generated view: status pages", ok, detail))
         print(f"{'PASS' if ok else 'FAIL'}  Generated view: status pages")
+        changed_wf = [f for f in git("-c", "core.quotePath=false", "diff", "--name-only", "--diff-filter=d",
+                                     f"{base}...HEAD", "--", ".github/workflows/").splitlines()
+                      if f.endswith((".yml", ".yaml"))]
         if a.workflows:
-            for tool, args in (("actionlint", []), ("zizmor", ["--offline", ".github/workflows"])):
+            for tool, args in (("actionlint", changed_wf), ("zizmor", ["--offline", *changed_wf])):
                 exe = shutil.which(tool)
+                if not changed_wf:
+                    results.append((tool, None, "skipped: no workflow file changed since the baseline"))
+                    continue
                 if not exe:
                     results.append((tool, None, f"skipped: {tool} not installed (tools/requirements-workflows.txt)"))
                     continue
@@ -104,8 +110,9 @@ def main(argv=None):
         if ok is not True and detail:
             print(f"[{'skipped' if ok is None else 'FAIL'}] {name}\n{detail}\n")
     failed = [n for n, ok, _ in results if ok is False]
-    print(f"local checks against base {base[:12]}: {len(results) - len(failed)} of {len(results)} without failure"
-          + (f"; FAILED: {', '.join(failed)}" if failed else ""))
+    skipped = [n for n, ok, _ in results if ok is None]
+    print(f"local checks against base {base[:12]}: {len(results) - len(failed) - len(skipped)} passed, "
+          f"{len(skipped)} skipped, {len(failed)} failed" + (f" ({', '.join(failed)})" if failed else ""))
     return 1 if failed else 0
 
 
