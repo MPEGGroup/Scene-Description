@@ -27,7 +27,7 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "ISO/IEC JTC 1/SC 29/WG 3 contributors"
 SPDX-License-Identifier = "LicenseRef-TBD-MPEG-SD-Tools"
 
-# Official MPEG logo, copied unmodified from https://www.mpeg.org/mpeg-logo-guidelines/ (docs/site-design.md).
+# Official MPEG logo, copied unmodified from https://www.mpeg.org/mpeg-logo-guidelines/ (theme/README.md).
 # Not covered by the licences of this repository; the conditions of use are recorded in the referenced file.
 [[annotations]]
 path = [

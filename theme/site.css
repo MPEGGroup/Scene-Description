@@ -1,7 +1,7 @@
 /* SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors */
 /* SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools */
 /* Shared stylesheet of the public site (tools/preview.py copies it to assets/site.css).
-   Design tokens follow the MPEG website (www.mpeg.org) and the MPEG logo colours; see docs/site-design.md.
+   Design tokens follow the MPEG website (www.mpeg.org) and the MPEG logo colours; see theme/README.md.
    No web fonts, no external resources. */
 :root {
   color-scheme: light;
@@ -56,10 +56,20 @@ nav.top a.here { color: var(--mpeg-navy); font-weight: 700; box-shadow: inset 0 
 nav.top a.feedback { background: var(--mpeg-blue); color: #fff; font-weight: 700; }
 nav.top a.feedback:hover, nav.top a.feedback.here { background: var(--mpeg-navy); color: #fff; box-shadow: none; border-radius: var(--radius); }
 
-/* Deployment notice (text unchanged; the dashboard keeps the same colour) */
+/* Deployment notice: one-line summary, full text (unchanged) in an expandable detail; the dashboard keeps the
+   same colour. */
 .banner { background: #fff8c5; border-bottom: 1px solid #d4a72c; font-size: 13.5px; line-height: 1.5; }
-.banner .wrap { padding-top: 8px; padding-bottom: 8px; }
-.banner a { color: #0b4f8a; }
+.banner .wrap { padding-top: 6px; padding-bottom: 6px; }
+.banner a, .site-notice a { color: #0b4f8a; }
+.notice summary { cursor: pointer; list-style: none; padding: 2px 0; }
+.notice summary::-webkit-details-marker { display: none; }
+.notice .sep { color: #7a5c00; margin: 0 3px; }
+.notice-more { margin-left: 6px; color: #0b4f8a; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+.notice-more::after { content: " \25BE"; text-decoration: none; display: inline-block; margin-left: 2px; }
+.notice[open] .notice-more::after { content: " \25B4"; }
+.notice summary:hover .notice-more { color: var(--mpeg-navy); }
+.notice > p { margin: 6px 0 4px; max-width: 980px; }
+.menu-toggle { display: none; }
 
 /* Page body */
 main { display: block; max-width: var(--wrap); margin: 0 auto; padding: 20px 24px 64px; }
@@ -211,8 +221,20 @@ body.dashboard > footer:not(.site-footer) { max-width: var(--wrap); margin: 0 au
   .brand-site { padding-left: 12px; min-height: 50px; }
   .brand-kicker { display: none; }
   .brand-name { font-size: 16.5px; }
-  nav.top .wrap { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; padding-top: 4px; padding-bottom: 4px; }
-  nav.top a { font-size: 14.5px; padding: 8px 10px; }
+  /* Navigation: with the script, a menu button collapses it to the quick links; without it, all links wrap */
+  nav.top .wrap { align-items: center; gap: 4px; padding-top: 6px; padding-bottom: 6px; }
+  nav.top a { font-size: 15px; padding: 9px 10px; }
+  nav.has-menu:not(.open) a:not([data-quick]) { display: none; }
+  .menu-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-height: 42px; padding: 8px 14px;
+    font: 700 15px/1 var(--font); color: var(--mpeg-navy); background: #fff; border: 2px solid var(--mpeg-blue);
+    border-radius: var(--radius); cursor: pointer; }
+  .menu-toggle::after { content: "\25BE"; }
+  nav.open .menu-toggle::after { content: "\25B4"; }
+  nav.has-menu.open .menu-toggle { order: -1; }
+  nav.has-menu.open a { display: block; width: 100%; padding: 11px 10px; border-radius: 0; border-bottom: 1px solid var(--line); }
+  nav.has-menu.open a.here { box-shadow: inset 4px 0 0 var(--mpeg-blue); }
+  nav.has-menu.open a.feedback { border-radius: var(--radius); margin: 4px 0; }
+  .notice-long { display: none; }
   .banner .wrap { padding-top: 6px; padding-bottom: 6px; }
   .banner { font-size: 12.5px; }
   h1, body.dashboard > header:not(.site-header) h1 { font-size: 28px; }

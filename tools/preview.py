@@ -18,7 +18,7 @@ folders, and to files under dot-folders such as .github/ (which a static host do
 on GitHub instead of being copied.
 
 Presentation is kept apart from content: the page layout, the shared components (header, navigation, notice,
-footer), the landing portal, the stylesheet, the table script and the MPEG logo live in theme/ (docs/site-design.md).
+footer), the landing portal, the stylesheet, the table script and the MPEG logo live in theme/ (theme/README.md).
 This tool only assembles them; it never changes the text of a page.
 """
 import argparse
@@ -63,6 +63,7 @@ NAV = [("index.html", "Home"), ("docs/feedback.html", "Issues & feedback"), ("in
        ("docs/contributor-workflow.html", "Contribute"), ("docs/part24.html", "Part 24"),
        ("docs/repositories.html", "Repositories"), ("site/index.html", "Dashboard")]
 FEEDBACK_PAGE = "docs/feedback.html"  # highlighted in the navigation of every page
+QUICK_LINKS = (FEEDBACK_PAGE, "docs/extensions/index.html")  # stay visible beside the collapsed mobile menu
 
 
 def nav_class(target, here):
@@ -71,8 +72,9 @@ def nav_class(target, here):
 
 
 def nav_links(up, here):
-    return "".join('<a href="{}{}"{}{}>{}</a>'.format(up, t, ' aria-current="page"' if t == here else "",
-                                                     nav_class(t, here), html.escape(lbl)) for t, lbl in NAV)
+    return "".join('<a href="{}{}"{}{}{}>{}</a>'.format(up, t, " data-quick" if t in QUICK_LINKS else "",
+                                                       ' aria-current="page"' if t == here else "",
+                                                       nav_class(t, here), html.escape(lbl)) for t, lbl in NAV)
 
 
 VIEWING = """MPEG-I Scene Description contributor environment: local preview
@@ -96,7 +98,7 @@ Main pages:
 
 PAGE = strip_comments(theme_text("layout.html")).lstrip("\n")
 # Presentation of the controlled status vocabulary in table columns headed "Status" or "State": the text stays as it
-# is; a class adds colour (docs/site-design.md). Only exact values are decorated; anything else is left unchanged.
+# is; a class adds colour (theme/README.md). Only exact values are decorated; anything else is left unchanged.
 STATUS_CLASSES = {
     "verified": "ok", "migrated": "ok", "resolved": "ok", "published": "ok",
     "migrated-with-change": "info", "staged-new": "info", "submitted": "info", "historical-record": "info",
@@ -175,10 +177,10 @@ def glance(data):
             '<a href="docs/lifecycle.md">How the lifecycle works</a></p></section>')
 
 
-def chrome(up, here, banner, repo_url):
+def chrome(up, here, banner, summary, repo_url):
     """Header, main navigation and deployment notice of a page (theme/components.html)."""
     return (COMPONENTS["header"].format(up=up, nav=nav_links(up, here), repo=html.escape(repo_url)) + "\n" +
-            COMPONENTS["banner"].format(banner=banner))
+            COMPONENTS["banner"].format(banner=banner, summary=summary))
 
 
 def home_portal():
@@ -187,6 +189,13 @@ def home_portal():
     return fragment.replace('<div data-slot="glance"></div>', glance(data))
 
 
+# One-line summaries of the notice; the full text above stays available in the expandable detail.
+PUBLIC_SUMMARY = ('<strong>Public entry point</strong><span class="notice-long"> (agreed by the ad hoc group, '
+                  '14 December 2026)</span> <span class="sep">&#183;</span> WG 3 procedures: '
+                  '<strong>proposed</strong> <span class="sep">&#183;</span> Normative: <strong>the ISO/IEC text '
+                  'is authoritative</strong> <span class="notice-more">Details</span>')
+LOCAL_SUMMARY = ('<strong>Local preview</strong> <span class="sep">&#183;</span> not published '
+                 '<span class="notice-more">Details</span>')
 LOCAL_BANNER = ("Local preview of the MPEGGroup/Scene-Description contributor environment (branch {branch}). "
                 "Not published.")
 PUBLIC_BANNER = ("Public entry point for ISO/IEC 23090-14 and 23090-24, deployed following the agreement of the MPEG-I "
@@ -287,6 +296,7 @@ def main(argv=None):
     github = f"{a.repo_url}/{{kind}}/{a.commit}/" if a.publish else None
     banner = (PUBLIC_BANNER.format(repo=html.escape(a.repo_url), commit=a.commit, short=a.commit[:7]) if a.publish
               else LOCAL_BANNER.format(branch=html.escape(a.branch)))
+    summary = PUBLIC_SUMMARY if a.publish else LOCAL_SUMMARY
     try:
         import markdown
     except ImportError:
@@ -331,7 +341,7 @@ def main(argv=None):
         dest.write_text(PAGE.format(
             title=html.escape(title if title == SITE_NAME else f"{title} · {SITE_NAME}"),
             body_class="home" if here == "index.html" else "page", up=up, body=body, source=source,
-            header=chrome(up, here, banner, a.repo_url), crumbs=crumbs(rel, title, up),
+            header=chrome(up, here, banner, summary, a.repo_url), crumbs=crumbs(rel, title, up),
             footer=COMPONENTS["footer"].format(up=up, repo=html.escape(a.repo_url))),
             encoding="utf-8", newline="\n")
     shutil.copytree(ROOT / "site", out / "site")
@@ -348,11 +358,12 @@ def main(argv=None):
         return 2
     page = page.replace(link, link + '\n<link rel="stylesheet" href="../assets/site.css">', 1)
     # Public build: the deployment notice follows the navigation (styled from dashboard.css, see below).
-    notice = ('\n<div class="site-notice" role="note">' + banner +
-              ' <a href="../index.html">Back to the public entry point</a></div>') if a.publish else ""
+    notice = ('\n<div class="site-notice" role="note"><details class="notice"><summary>' + summary + '</summary>\n<p>' +
+              banner + ' <a href="../index.html">Back to the public entry point</a></p></details></div>') if a.publish else ""
     page = page.replace("<body>", '<body class="dashboard">\n' + COMPONENTS["header"].format(
         up="../", nav=nav_links("../", "site/index.html"), repo=html.escape(a.repo_url)) + notice, 1)
-    page = page.replace("</body>", COMPONENTS["footer"].format(up="../", repo=html.escape(a.repo_url)) + "\n</body>", 1)
+    page = page.replace("</body>", COMPONENTS["footer"].format(up="../", repo=html.escape(a.repo_url)) +
+                        '\n<script src="../assets/preview.js"></script>\n</body>', 1)  # mobile menu (same origin)
     idx.write_text(page, encoding="utf-8", newline="\n")
     if a.portable:
         data = (ROOT / "site/dashboard.json").read_text(encoding="utf-8")

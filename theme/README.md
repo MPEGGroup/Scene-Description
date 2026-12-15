@@ -18,7 +18,8 @@ the issue forms are not affected by it.
 | `theme/layout.html` | Page layout: head, header, main content, footer |
 | `theme/components.html` | Reusable components: header with logo and main navigation, deployment notice, footer |
 | `theme/home.html` | Landing portal shown above the complete README on the home page |
-| `theme/site.js` | Row filter above long tables (published as `assets/preview.js`) |
+| `theme/site.js` | Mobile menu button and row filter above long tables (published as `assets/preview.js`) |
+| `theme/README.md` | This record (published as `theme/index.html`, linked from the footer) |
 | `theme/mpeg-logo.png`, `theme/mpeg-logo-inverted.png` | Official MPEG logo, unmodified (see below) |
 | `tools/preview.py` | Assembles the site from the Markdown pages and these files; it does not change page text |
 
@@ -55,7 +56,8 @@ Footer text on `#121212`: white 18.7:1, `#c9cfd6` 11.9:1. The focus outline (pri
 | Files used | `RGB/MPEG_170px_June22.png` as `theme/mpeg-logo.png`; `inverted/MPEG_inverted_170px_June22.png` as `theme/mpeg-logo-inverted.png`; byte-identical, not edited |
 | SHA-256 | `mpeg-logo.png` a9d84e80631ecb43b26dbf3cd5ed540f375590bea6ab721bb5715074b946255a; `mpeg-logo-inverted.png` 9b9fe831feba7c742f7f45f0576311bf082806b0e86592fe5330bbbb0b57c7d9 |
 | Copyright | MPEG (ISO/IEC JTC 1/SC 29 WG 2 to WG 8), as stated in the guidelines |
-| Who may use it | Per the guidelines: current active participants in an MPEG working group, companies with such participants, holders of written permission from AG 3, and media for editorial use. This site is operated by WG 3 for an MPEG standard |
+| Who may use it | Per the guidelines: current active participants in an MPEG working group, companies with such participants, holders of written permission from AG 3, and media for editorial use |
+| Permission relied on | The first condition of the guidelines: the site is operated by ISO/IEC JTC 1/SC 29/WG 3, an MPEG working group, by its active participants, for an MPEG standard. No written permission from AG 3 has been requested; a notification to AG 3 (MPEG Liaison and Communication) is prepared and is sent only if the WG 3 Scene Description chair considers additional confirmation appropriate |
 | How it is used | 56 px high (50 px on small screens; the minimum is 50 px). Standard logo on the white header, inverted logo on the dark footer. Not recoloured, cropped, distorted or combined: the site name is separated from the logo by clear space and a divider. Not printed on white (hidden in print) |
 | Not used | The SVG versions (their line endings would have to be changed to meet the repository text format); the decorative header image and the site icon of www.mpeg.org |
 
@@ -65,7 +67,9 @@ recorded for REUSE in `REUSE.toml` and `LICENSES/LicenseRef-MPEG-Logo.txt`.
 ## Status indicators
 
 In tables with a column headed *Status* or *State*, the values of the controlled vocabulary below are shown as
-labels. The text is never changed or hidden; colour only reinforces it. Other values are shown as plain text.
+labels. Every label shows its status as text, which is never changed or hidden; colour only reinforces it, so the
+status is readable without colour (WCAG 1.4.1). Label text has a contrast of 7.7:1 or more. Other values are shown
+as plain text.
 
 | Label | Values |
 | --- | --- |
@@ -85,6 +89,11 @@ green).
 - Visible keyboard focus (3 px outline). Wide tables scroll in their own focusable region, named after the
   section heading.
 - The table filter announces the number of matching rows to screen readers.
-- Layouts for desktop, tablet (up to 960 px) and mobile (up to 680 px): the main navigation becomes a single row
-  that scrolls sideways; cards and footer columns stack.
+- Layouts for desktop, tablet (up to 960 px) and mobile (up to 680 px). On mobile a *Menu* button (a native button
+  with `aria-expanded`; Escape closes it) collapses the main navigation; *Issues & feedback* and *Extensions* stay
+  visible beside it. Without JavaScript the complete navigation is shown, wrapped over several lines. Cards and
+  footer columns stack.
+- The deployment notice shows a one-line summary (public entry point; WG 3 procedures proposed; the ISO/IEC text
+  is authoritative) in a native disclosure element (`details`/`summary`); its full text, unchanged, is one
+  activation away. On mobile the summary omits the ad hoc group agreement and its date, which stays in the full text.
 - Link texts name their target; the logo links to www.mpeg.org and says so.

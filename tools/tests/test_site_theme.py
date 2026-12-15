@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
-"""Site presentation (theme/, docs/site-design.md): shared components, logo provenance, preserved anchors."""
+"""Site presentation (theme/, theme/README.md): shared components, logo provenance, preserved anchors."""
 import hashlib
 import re
 import sys
@@ -43,10 +43,10 @@ class StatusDecoration(unittest.TestCase):
 
 class LogoProvenance(unittest.TestCase):
     def test_logo_files_match_the_recorded_hashes_and_are_annotated(self):
-        record = (ROOT / "docs/site-design.md").read_text(encoding="utf-8")
+        record = (ROOT / "theme/README.md").read_text(encoding="utf-8")
         for name in ("mpeg-logo.png", "mpeg-logo-inverted.png"):
             digest = hashlib.sha256((ROOT / "theme" / name).read_bytes()).hexdigest()
-            self.assertIn(f"`{name}` {digest}", record, f"{name}: SHA-256 differs from docs/site-design.md")
+            self.assertIn(f"`{name}` {digest}", record, f"{name}: SHA-256 differs from theme/README.md")
         reuse = (ROOT / "REUSE.toml").read_text(encoding="utf-8")
         self.assertIn('"theme/mpeg-logo.png"', reuse)
         self.assertIn('SPDX-License-Identifier = "LicenseRef-MPEG-Logo"', reuse)
@@ -83,6 +83,13 @@ class ThemedSiteBuild(unittest.TestCase):
                 self.assertIn(f'src="{up}assets/mpeg-logo-inverted.png"', page)
                 self.assertRegex(page, r"(Public entry point for ISO/IEC 23090-14 and 23090-24)")
                 self.assertLessEqual(page.count('aria-current="page"'), 2)  # navigation entry and breadcrumb
+                self.assertIn('<div class="wrap" id="site-nav-links">', page)  # target of the mobile menu button
+                self.assertEqual(page.count(" data-quick"), 2)  # Issues & feedback and Extensions stay visible
+                self.assertIn('<details class="notice"><summary><strong>Public entry point</strong>', page)
+                self.assertIn('src="' + up + 'assets/preview.js"', page)
+                for part in ("proposals to WG 3 and are not yet adopted", "ISO/IEC text remain authoritative",
+                             "WG 3 procedures: <strong>proposed</strong>", "the ISO/IEC text is authoritative"):
+                    self.assertIn(part, page)  # summary distinctions and the complete notice text
 
     def test_logo_assets_are_byte_identical_and_no_external_resources_are_loaded(self):
         for name in ("mpeg-logo.png", "mpeg-logo-inverted.png"):
