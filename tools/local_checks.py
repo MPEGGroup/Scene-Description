@@ -69,15 +69,17 @@ def main(argv=None):
     ap.add_argument("--keep-going", action="store_true", help="run every check even after a failure")
     a = ap.parse_args(argv)
     try:
-        base = a.base or git("merge-base", "HEAD", "origin/main")
+        base = git("rev-parse", "--verify", "--quiet", (a.base or git("merge-base", "HEAD", "origin/main")) + "^{commit}")
         head = git("rev-parse", "HEAD")
     except (subprocess.CalledProcessError, FileNotFoundError) as e:
-        print(f"git failed ({e}); pass --base and run inside a clone of the repository")
+        print(f"git failed ({e}): run inside a clone of the repository, and give a --base that exists "
+              "(for example after `git fetch upstream`)")
         return 2
     if f"{sys.version_info.major}.{sys.version_info.minor}" != PYTHON_VERSION:
         print(f"note: CI uses Python {PYTHON_VERSION}; this is {sys.version.split()[0]}")
     if git("status", "--porcelain"):
-        print("note: uncommitted changes are not seen by the REUSE and format checks; commit them first")
+        print("note: uncommitted changes: the checks read files on disk, but the format check sees only files "
+              "known to git (git add new files)")
     results = []
     for name, args in CHECKS:
         if "{base}" in args and git("rev-parse", base) == head:
