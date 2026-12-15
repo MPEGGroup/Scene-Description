@@ -1,0 +1,51 @@
+<!--
+SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+
+Reusable page components of the public site, used by tools/preview.py for every page and for the dashboard.
+Each component starts with a line "== name ==". Fields in braces are filled in by tools/preview.py:
+{up} is the relative path to the site root; {nav} the main navigation links; {banner} the deployment notice;
+{repo} the repository URL.
+
+The MPEG logo is the official asset from https://www.mpeg.org/mpeg-logo-guidelines/ and is used unmodified:
+at least 50 px high, the standard version on the white header, the inverted version on the dark footer, with
+clear space and a divider between the logo and the site name (docs/site-design.md).
+-->
+== header ==
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand-logo" href="https://www.mpeg.org/"><img src="{up}assets/mpeg-logo.png" width="202" height="56" alt="MPEG (opens mpeg.org)"></a>
+<a class="brand-site" href="{up}index.html"><span class="brand-kicker">ISO/IEC 23090-14 and 23090-24</span><span class="brand-name">MPEG-I Scene Description</span></a>
+<ul class="utility"><li><a href="{repo}">GitHub repository</a></li><li><a href="https://github.com/orgs/MPEGGroup/projects/2">Project board</a></li></ul>
+</div></header>
+<nav class="top" aria-label="Main"><div class="wrap">{nav}</div></nav>
+== banner ==
+<div class="banner" role="note"><div class="wrap">{banner}</div></div>
+== footer ==
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div class="footer-brand"><img src="{up}assets/mpeg-logo-inverted.png" width="202" height="56" alt="MPEG">
+<p>MPEG-I Scene Description (ISO/IEC 23090-14 and ISO/IEC 23090-24) is developed by ISO/IEC JTC 1/SC 29/WG 3, MPEG Systems. The ISO/IEC text is authoritative for normative content.</p></div>
+<nav aria-label="Scene Description"><h2>Scene Description</h2><ul>
+<li><a href="{up}docs/extensions/index.html">Extension catalogue</a></li>
+<li><a href="{up}docs/part24.html">Part 24: conformance and reference software</a></li>
+<li><a href="{up}docs/feedback.html">Issues and feedback</a></li>
+<li><a href="{up}docs/contributor-workflow.html">How to contribute</a></li>
+<li><a href="{up}site/index.html">Status dashboard</a></li>
+</ul></nav>
+<nav aria-label="MPEG"><h2>MPEG</h2><ul>
+<li><a href="https://www.mpeg.org/">MPEG website</a></li>
+<li><a href="https://www.mpeg.org/structure/systems/">WG 3: MPEG Systems</a></li>
+<li><a href="https://www.mpeg.org/standards/MPEG-I/14/">MPEG-I Part 14 on mpeg.org</a></li>
+<li><a href="https://www.mpeg.org/mpeg-logo-guidelines/">MPEG logo guidelines</a></li>
+</ul></nav>
+<nav aria-label="About this site"><h2>About this site</h2><ul>
+<li><a href="{repo}">Repository on GitHub</a></li>
+<li><a href="https://github.com/orgs/MPEGGroup/projects/2">Project board on GitHub</a></li>
+<li><a href="{up}docs/licensing.html">Licensing</a></li>
+<li><a href="{up}docs/publication.html">Publication rules</a></li>
+<li><a href="{up}docs/site-design.html">Site design and asset use</a></li>
+</ul></nav>
+</div>
+<div class="wrap footer-legal"><p>MPEG logo &#169; MPEG (ISO/IEC JTC 1/SC 29), used in accordance with the MPEG logo guidelines. This site is informational; the MPEG output documents and the ISO/IEC text remain authoritative.</p></div>
+</footer>
