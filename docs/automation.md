@@ -31,6 +31,15 @@ Back to [operations](operations.md).
 No workflow publishes an extension, opens or comments on a Khronos pull
 request, changes the register, records an approval or merges anything.
 
+Generated views (`docs/status/`, `site/`, `docs/traceability.md`,
+`docs/contributors.md`, `docs/extensions/`, `docs/gaps.md`,
+`docs/implementations.md`, `docs/khronos-status.md`, `docs/repositories.md`)
+are whole files written by a generator from the register and verified by
+its `--check` in the required CI job. The PR quality gate does not count
+them as procedure pages; a change to their generator or to the register
+rules is classified on its own. `docs/dashboard.md` is only partly
+generated and remains a procedure page.
+
 ## Human gates
 
 A consequential change is confirmed in two parts, both checked by the PR

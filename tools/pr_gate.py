@@ -50,7 +50,17 @@ TRUSTED_APPROVERS = ROOT / ".github/approvers.yml"  # likewise from the trusted 
 CONFIRM_LINE = re.compile(r"^ {0,3}human-approval:confirmed[ \t]*$", re.M)  # 4+ spaces: indented code
 BINDING_STATES = {"COMMENTED", "APPROVED"}
 MAX_BODY = 20000  # characters of the PR description that are checked
-GENERATED = ("docs/status/", "site/", "docs/traceability.md")
+# Generated views: whole files written by a generator from the register and compared by its --check in the
+# required CI job, so a hand edit fails CI. They are not procedure pages even though they live under docs/;
+# a change of their generator (tools/) or form stays consequential. docs/dashboard.md is only partly
+# generated (one marked section) and stays a procedure page.
+GENERATED = ("docs/status/", "site/", "docs/traceability.md", "docs/contributors.md", "docs/extensions/",
+             "docs/gaps.md", "docs/implementations.md", "docs/khronos-status.md", "docs/repositories.md")
+# Generator and the --check command of the required CI job that verifies each generated view.
+GENERATED_BY = {"docs/status/": "registry_report.py", "site/": "dashboard.py", "docs/traceability.md": "traceability.py",
+                "docs/contributors.md": "contributors.py", "docs/extensions/": "environment.py",
+                "docs/gaps.md": "environment.py", "docs/implementations.md": "environment.py",
+                "docs/khronos-status.md": "environment.py", "docs/repositories.md": "environment.py"}
 
 
 def git(root, *args):
