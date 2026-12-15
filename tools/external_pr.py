@@ -26,6 +26,9 @@ GATE = "PR quality gate"
 CONFIRM = "human-approval:confirmed"
 SENSITIVE = (".github/", "tools/", "REUSE.toml", "LICENSES/")
 STALE = {"failure", "cancelled", "timed_out", "startup_failure"}
+BOT = "github-actions[bot]"  # author of the notices (GITHUB_TOKEN)
+MAX_NOTICES = 5  # notices per run of `notify`
+MAX_FILES = 3000  # GitHub lists at most this many files of a pull request
 NOTICE_MARK = "<!-- external-pr:held-runs {sha} -->"
 NOTICE = (NOTICE_MARK + "\n"
           "Thank you for the contribution. The checks of this pull request are waiting for a maintainer to approve "
@@ -86,35 +89,60 @@ def confirmation_body(message):
 
 
 def needs_notice(comments, head):
+    """True unless the bot already posted the notice for this head (other people's comments do not count)."""
     mark = NOTICE_MARK.format(sha=head)
-    return not any(mark in (c.get("body") or "") for c in comments)
+    return not any(mark in (c.get("body") or "") and (c.get("user") or {}).get("login") == BOT for c in comments)
+
+
+def same_source(run, p):
+    """The run belongs to pull request `p`: same head commit and head branch, and the pull request's head repository.
+    GitHub reports 'pull_request_review' runs with the base repository as head repository, also for forks."""
+    head = p["head"]
+    repo = ((run.get("head_repository") or {}).get("full_name") or "").lower()
+    allowed = {((head.get("repo") or {}).get("full_name") or "").lower()} - {""}
+    if run.get("event") == "pull_request_review":
+        allowed.add(REPO.lower())
+    return run.get("head_sha") == head["sha"] and run.get("head_branch") == head.get("ref") and repo in allowed
+
+
+def files_complete(p, files):
+    """The file list is the whole change (GitHub stops listing at 3000 files)."""
+    return len(files) == p.get("changed_files") and len(files) < MAX_FILES
 
 
 # ---------------------------------------------------------------- GitHub reads
 
 def pr(n):
+    """The pull request and its changed files, read for one head (stops if the head moves during the read)."""
     p = api(f"repos/{REPO}/pulls/{int(n)}")
     files = [f["filename"] for f in pages(f"repos/{REPO}/pulls/{int(n)}/files?per_page=100")]
+    again = api(f"repos/{REPO}/pulls/{int(n)}")
+    if again["head"]["sha"] != p["head"]["sha"]:
+        raise SystemExit("the pull request head changed while it was read: run the command again")
     return p, files
 
 
-def open_heads():
-    """{head SHA: pull request number} of the open pull requests. Runs from forks do not list their pull request
-    (`pull_requests` is empty), so runs are matched to pull requests by head commit."""
-    return {p["head"]["sha"]: p["number"] for p in pages(f"repos/{REPO}/pulls?state=open&per_page=100")}
+def open_pulls():
+    return pages(f"repos/{REPO}/pulls?state=open&per_page=100")
 
 
-def held_by_pr(runs, heads):
-    """{(pull request number, head SHA): [held runs]} for runs on the head of an open pull request."""
+def held_by_pr(runs, pulls):
+    """{(pull request number, head SHA): [held runs]}. Runs from forks do not list their pull request (`pull_requests`
+    is empty), so a run is matched by head commit, head repository and head branch."""
     out = {}
     for r in runs:
-        if r.get("conclusion") == "action_required" and r.get("head_sha") in heads:
-            out.setdefault((heads[r["head_sha"]], r["head_sha"]), []).append(r)
+        if r.get("conclusion") != "action_required":
+            continue
+        for p in pulls:
+            if same_source(r, p):
+                out.setdefault((p["number"], p["head"]["sha"]), []).append(r)
     return out
 
 
-def runs_for(head):
-    return pages(f"repos/{REPO}/actions/runs?head_sha={head}&per_page=100")
+def runs_for(p):
+    """The runs of pull request `p` on its head."""
+    runs = pages(f"repos/{REPO}/actions/runs?head_sha={p['head']['sha']}&per_page=100")
+    return [r for r in runs if same_source(r, p)]
 
 
 def require_head(p, head):
@@ -127,7 +155,7 @@ def require_head(p, head):
 
 def cmd_held(_a):
     runs = pages(f"repos/{REPO}/actions/runs?status=action_required&per_page=100")
-    by_head = held_by_pr(runs, open_heads())
+    by_head = held_by_pr(runs, open_pulls())
     if not by_head:
         print("no open pull request has runs awaiting approval")
     for (n, head), rs in sorted(by_head.items()):
@@ -138,16 +166,18 @@ def cmd_held(_a):
 def cmd_status(a):
     p, files = pr(a.number)
     head = p["head"]["sha"]
-    runs = runs_for(head)
-    print(f"PR #{a.number} by {p['user']['login']} ({'fork' if p['head']['repo'] and p['head']['repo']['fork'] else 'branch'})")
+    runs = runs_for(p)
+    state = "merged" if p.get("merged_at") else p.get("state")
+    print(f"PR #{a.number} by {p['user']['login']} ({'fork' if p['head']['repo'] and p['head']['repo']['fork'] else 'branch'}; {state})")
     print(f"head {head}; mergeable_state {p.get('mergeable_state')}; labels {[x['name'] for x in p['labels']]}")
-    print(f"{len(files)} changed file(s); sensitive: {sensitive(files) or 'none'}")
+    print(f"{len(files)} changed file(s){'' if files_complete(p, files) else ' (INCOMPLETE list)'}; "
+          f"sensitive: {sensitive(files) or 'none'}")
     approvable, other = held_runs(runs, head)
     for r in approvable + other:
         print(f"  held: {r['name']} ({r['event']}, run {r['id']}){'' if r in approvable else ' - not approvable by API'}")
     for ev, r in latest_per_context(runs, head).items():
         print(f"  gate [{ev}]: {r['status']}/{r.get('conclusion')} (run {r['id']}, attempt {r.get('run_attempt')})")
-    reviews = api(f"repos/{REPO}/pulls/{int(a.number)}/reviews?per_page=100") or []
+    reviews = pages(f"repos/{REPO}/pulls/{int(a.number)}/reviews?per_page=100")
     bound = [r for r in reviews if r.get("commit_id") == head and CONFIRM in (r.get("body") or "")]
     print(f"  confirmation review on this head: {'yes, by ' + ', '.join(r['user']['login'] for r in bound) if bound else 'no'}")
     return 0
@@ -156,10 +186,13 @@ def cmd_status(a):
 def cmd_approve_runs(a):
     p, files = pr(a.number)
     require_head(p, a.head)
+    if not files_complete(p, files):
+        raise SystemExit(f"GitHub listed {len(files)} of {p.get('changed_files')} changed files: the change cannot be "
+                         "checked for sensitive paths here; review it in a clone and approve the runs on GitHub")
     s = sensitive(files)
     if s and not a.allow_sensitive:
         raise SystemExit(f"the pull request changes {', '.join(s[:5])}: security review first, then --allow-sensitive")
-    approvable, other = held_runs(runs_for(a.head), a.head)
+    approvable, other = held_runs(runs_for(p), a.head)
     for r in approvable:
         gh("api", "-X", "POST", f"repos/{REPO}/actions/runs/{r['id']}/approve")
         print(f"approved {r['name']} ({r['event']}, run {r['id']})")
@@ -187,7 +220,7 @@ def cmd_confirm(a):
 def cmd_rerun_stale(a):
     p, _files = pr(a.number)
     require_head(p, a.head)
-    stale = stale_gate_runs(runs_for(a.head), a.head)
+    stale = stale_gate_runs(runs_for(p), a.head)
     for r in stale:
         gh("run", "rerun", str(r["id"]), "-R", REPO)
         print(f"re-running {r['name']} ({r['event']}, run {r['id']}, was {r['conclusion']})")
@@ -199,17 +232,27 @@ def cmd_rerun_stale(a):
 def cmd_notify(a):
     """Post one notice per held head of an open pull request (scheduled workflow; trusted context only)."""
     runs = pages(f"repos/{REPO}/actions/runs?status=action_required&per_page=100")
-    for n, head in sorted(held_by_pr(runs, open_heads())):
-        comments = pages(f"repos/{REPO}/issues/{int(n)}/comments?per_page=100")
-        if not needs_notice(comments, head):
-            continue
-        if a.dry_run:
-            print(f"would notify PR #{n} (head {head[:12]})")
-            continue
-        api(f"repos/{REPO}/issues/{int(n)}/comments", "-X", "POST", "--input", "-",
-            data=json.dumps({"body": NOTICE.format(sha=head)}))
-        print(f"notified PR #{n} (head {head[:12]})")
-    return 0
+    posted, errors = 0, []
+    for n, head in sorted(held_by_pr(runs, open_pulls())):
+        if posted >= MAX_NOTICES:
+            print(f"limit of {MAX_NOTICES} notices per run reached; the rest follow in the next run")
+            break
+        try:  # one pull request that cannot be commented on (for example a locked conversation) stops nothing
+            comments = pages(f"repos/{REPO}/issues/{int(n)}/comments?per_page=100")
+            if not needs_notice(comments, head):
+                continue
+            if a.dry_run:
+                print(f"would notify PR #{n} (head {head[:12]})")
+            else:
+                api(f"repos/{REPO}/issues/{int(n)}/comments", "-X", "POST", "--input", "-",
+                    data=json.dumps({"body": NOTICE.format(sha=head)}))
+                print(f"notified PR #{n} (head {head[:12]})")
+            posted += 1
+        except SystemExit as e:
+            errors.append(f"PR #{n}: {e}")
+    for e in errors:
+        print(f"error: {e}")
+    return 1 if errors else 0
 
 
 def main(argv=None):

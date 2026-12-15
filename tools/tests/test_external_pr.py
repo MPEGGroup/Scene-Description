@@ -19,9 +19,16 @@ HEAD = "9c45c6ad339b670eaecfbb1773d4162b7186137c"
 OLD = "0bce08e" + "0" * 33
 
 
-def run(i, event, conclusion, created, name=ep.GATE, head=HEAD, status="completed"):
+FORK, BRANCH = "jordijoangimenez/Scene-Description", "fix/5g-mag-xr-links"
+
+
+def run(i, event, conclusion, created, name=ep.GATE, head=HEAD, status="completed", repo=FORK, branch=BRANCH):
     return {"id": i, "name": name, "event": event, "status": status, "conclusion": conclusion, "head_sha": head,
-            "created_at": created}
+            "created_at": created, "head_repository": {"full_name": repo}, "head_branch": branch}
+
+
+def pull(n=48, head=HEAD, repo=FORK, branch=BRANCH, changed=4):
+    return {"number": n, "changed_files": changed, "head": {"sha": head, "ref": branch, "repo": {"full_name": repo}}}
 
 
 # PR #48 after the confirmation: the push-time gate run failed (no confirmation yet), the label run passed after
@@ -29,7 +36,7 @@ def run(i, event, conclusion, created, name=ep.GATE, head=HEAD, status="complete
 PR48 = [
     run(49654384896, "pull_request", "failure", "2026-12-15T21:41:29Z"),
     run(49654385005, "pull_request", "success", "2026-12-15T21:41:29Z", name="CI"),
-    run(49657939763, "pull_request_review", "action_required", "2026-12-15T21:59:50Z"),
+    run(49657939763, "pull_request_review", "action_required", "2026-12-15T21:59:50Z", repo=ep.REPO),  # as GitHub reports it
     run(49657946016, "pull_request", "success", "2026-12-15T21:59:51Z"),
     run(49572329633, "pull_request", "action_required", "2026-12-15T15:10:32Z", head=OLD),
 ]
@@ -68,18 +75,38 @@ class Decisions(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(SystemExit):
                 ep.confirmation_body(bad)
 
-    def test_held_runs_are_matched_by_open_head(self):
-        heads = {HEAD: 48}
-        held = ep.held_by_pr(PR48, heads)
+    def test_held_runs_are_matched_by_head_repository_and_branch(self):
+        held = ep.held_by_pr(PR48, [pull()])
         self.assertEqual(list(held), [(48, HEAD)])  # the old head's run is not attributed to the PR
-        self.assertEqual(ep.held_by_pr(PR48, {}), {})
+        self.assertEqual(ep.held_by_pr(PR48, []), {})
+        other = pull(n=99, repo="someone/Scene-Description")  # a second pull request with the same head commit
+        held_other = ep.held_by_pr(PR48, [other])
+        # review-event runs carry only the branch name; the other fork's approvable runs are never PR #48's
+        self.assertEqual([r["event"] for rs in held_other.values() for r in rs], ["pull_request_review"])
+        self.assertEqual(ep.held_runs([r for rs in held_other.values() for r in rs], HEAD)[0], [])
+        self.assertEqual(list(ep.held_by_pr(PR48, [pull(branch="other")])), [])
+        self.assertEqual(sorted(ep.held_by_pr(PR48 + [run(1, "pull_request", "action_required", "z",
+                                                          repo="someone/Scene-Description")], [pull(), other])),
+                         [(48, HEAD), (99, HEAD)])
+
+    def test_review_runs_report_the_base_repository(self):
+        self.assertTrue(ep.same_source(PR48[2], pull()))
+        self.assertFalse(ep.same_source(dict(PR48[2], event="pull_request"), pull()))  # only for review events
+
+    def test_file_list_must_be_complete(self):
+        self.assertTrue(ep.files_complete(pull(changed=2), ["a", "b"]))
+        self.assertFalse(ep.files_complete(pull(changed=3001), ["a"] * 3000))
+        self.assertFalse(ep.files_complete(pull(changed=3000), ["a"] * 3000))
+        self.assertFalse(ep.files_complete(pull(changed=5), ["a", "b"]))
 
     def test_one_notice_per_head(self):
         self.assertTrue(ep.needs_notice([], HEAD))
-        posted = [{"body": ep.NOTICE.format(sha=HEAD)}]
+        posted = [{"body": ep.NOTICE.format(sha=HEAD), "user": {"login": ep.BOT}}]
         self.assertFalse(ep.needs_notice(posted, HEAD))
         self.assertTrue(ep.needs_notice(posted, OLD))  # a new head gets its own notice
-        self.assertTrue(ep.needs_notice([{"body": "mentions " + HEAD}], HEAD))
+        self.assertTrue(ep.needs_notice([{"body": "mentions " + HEAD, "user": {"login": ep.BOT}}], HEAD))
+        copied = [{"body": ep.NOTICE_MARK.format(sha=HEAD), "user": {"login": "someone"}}]
+        self.assertTrue(ep.needs_notice(copied, HEAD))  # anyone can copy the marker: it does not suppress
 
 
 if __name__ == "__main__":

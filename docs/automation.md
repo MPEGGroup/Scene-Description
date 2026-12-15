@@ -179,8 +179,9 @@ header names the deployed commit.
 ## Security
 
 - Least privilege: every workflow starts from `permissions: {}`; each job asks
-  only for what it needs; only two jobs have any write permission (one fixed
-  label; Pages deployment behind an environment).
+  only for what it needs; only three jobs have any write permission (one fixed
+  label; one fixed notice per held pull-request head, from a scheduled job
+  that runs no pull-request code; Pages deployment behind an environment).
 - Safe triggers: `pull_request` (and `pull_request_review` for the quality
   gate, which runs with the same read-only token for forks), never
   `pull_request_target` or `workflow_run`; no secrets are used.
