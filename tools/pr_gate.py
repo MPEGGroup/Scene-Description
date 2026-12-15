@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
 """Pull request quality gate.
 
-  python -I tools/pr_gate.py --event "$GITHUB_EVENT_PATH" [--base SHA --head SHA] [--out result.json]
-  python -I tools/pr_gate.py --base BASE --head HEAD --body-file body.md --labels a,b
+  PR_GATE_REVIEWS=reviews.jsonl PR_GATE_LIVE=pr.json python -I tools/pr_gate.py --event "$GITHUB_EVENT_PATH" [--base SHA --head SHA] [--out result.json]
+  python -I tools/pr_gate.py --base BASE --head HEAD --body-file body.md --labels a,b --reviews reviews.jsonl
 
 Checks:
 1. The pull request description has a summary, an MPEG basis and the ticked publication confirmation.
@@ -13,13 +13,19 @@ Checks:
 3. Consequential changes are listed with the role that must approve them: stage changes,
    new approval records, publication eligibility changes, procedure and lifecycle-model
    changes, automation changes. If there are any, the label 'human-approval:confirmed'
-   must have been set by a maintainer (a human act; labels need triage permission).
+   must be set (read from the API when the gate runs) AND the latest review of an approver listed
+   in .github/approvers.yml (read from the trusted base; matched by account id) must be on the
+   full head SHA under test, contain the line 'human-approval:confirmed', and not be edited by
+   anyone else; own pull requests only if the trusted list allows self-confirmation. A push, a
+   later review by the approver or a dismissal therefore invalidates the confirmation; missing or
+   incomplete review data fails closed (docs/automation.md#human-gates).
    Branch protection and CODEOWNERS review complete the gate (docs/automation.md#repository-settings-for-the-deployment).
 4. No restricted record file is part of the change.
 The gate never approves, merges or labels anything itself.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -36,10 +42,13 @@ PUBLICATION_BOX = re.compile(r"^- \[[xX]\] .*eligible for publication", re.M | r
 PROCEDURE_PATHS = ("PROCEDURES.md", "CONTRIBUTING.md", "docs/", "registry/lifecycle.yaml", "registry/requirements.yaml",
                    "registry/milestones.yaml", "registry/schema/", ".github/ISSUE_TEMPLATE/", ".github/labels.yml",
                    ".github/project.yml", ".github/PULL_REQUEST_TEMPLATE")
-AUTOMATION_PATHS = (".github/workflows/", "tools/", ".github/CODEOWNERS", ".github/dependabot", ".pre-commit-config.yaml")
+AUTOMATION_PATHS = (".github/workflows/", "tools/", ".github/CODEOWNERS", ".github/approvers.yml", ".github/dependabot", ".pre-commit-config.yaml")
 KNOWN_TOP = {"registry", "docs", "tools", ".github", "site", "templates", "migration", "LICENSES", "Related work",
              "README.md", "PROCEDURES.md", "CONTRIBUTING.md", "REUSE.toml", ".gitignore", ".gitattributes"}
 TRUSTED_MODEL = ROOT / "registry/lifecycle.yaml"  # the model next to this tool: the base tip in CI (trusted checkout)
+TRUSTED_APPROVERS = ROOT / ".github/approvers.yml"  # likewise from the trusted base, never from the pull request
+CONFIRM_LINE = re.compile(r"^ {0,3}human-approval:confirmed[ \t]*$", re.M)  # 4+ spaces: indented code
+BINDING_STATES = {"COMMENTED", "APPROVED"}
 MAX_BODY = 20000  # characters of the PR description that are checked
 GENERATED = ("docs/status/", "site/", "docs/traceability.md")
 
@@ -146,8 +155,86 @@ def registry_changes(base_doc, head_doc, model):
     return problems, cons
 
 
-def check(root, base, head, body, labels):
+def load_approvers(path=TRUSTED_APPROVERS):
+    """{"ids": {GitHub account id: login}, "self_confirmation": bool} from the trusted list.
+
+    Approvers are matched by numeric account id (a login can be renamed and re-registered); entries without an
+    integer id are ignored. A missing or unreadable file gives no approvers (fails closed)."""
+    try:
+        doc = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        doc = {}
+    ids = {a["id"]: str(a.get("login") or a["id"]) for a in doc.get("approvers", []) or []
+           if isinstance(a, dict) and type(a.get("id")) is int}
+    return {"ids": ids, "self_confirmation": doc.get("self_confirmation") is True}
+
+
+REVIEW_KEYS = {"id", "login", "user_id", "commit_id", "state", "body", "submitted_at", "editor", "edited_at"}
+
+
+def parse_reviews(text):
+    """Reviews from the workflow's JSON lines, or None if any line is unreadable or incomplete (fails closed)."""
+    out = []
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            return None
+        if (not isinstance(r, dict) or not REVIEW_KEYS <= set(r) or type(r["id"]) is not int
+                or not isinstance(r["state"], str) or not (r["user_id"] is None or type(r["user_id"]) is int)
+                or not (r["submitted_at"] is None or isinstance(r["submitted_at"], str))):
+            return None
+        out.append(r)
+    return out
+
+
+def confirms(body):
+    """True if the review text has the confirmation line outside code blocks, indented code and HTML comments."""
+    text = (body or "").replace("\r\n", "\n")
+    text = re.sub(r"<!--.*?(-->|$)", "", text, flags=re.S)
+    text = re.sub(r"^ {0,3}(```|~~~).*?(^ {0,3}\1[^\n]*$|\Z)", "", text, flags=re.S | re.M)
+    return bool(CONFIRM_LINE.search(text))
+
+
+def binding_reviews(reviews, head, approvers, author_id=None):
+    """Logins of approvers whose latest submitted review confirms exactly `head`.
+
+    Per approver (matched by account id), only the latest submitted review counts (GitHub's submitted_at, then
+    id). It confirms if its state is COMMENTED or APPROVED, it is on the full head SHA, its text has the
+    confirmation line, and nobody but its author edited it (an edited review whose editor is unknown, for example
+    a deleted account, does not count). Any later review by the same approver supersedes it:
+    a changes request, a plain comment or a dismissed review (so dismissing a changes request does not revive an
+    earlier confirmation). The author of the pull request cannot confirm it unless the trusted list allows
+    self-confirmation; if the author is unknown, only self-confirmation lets a review count (fails closed)."""
+    if not head or len(head) != 40:
+        return set()
+    latest = {}
+    for r in sorted((r for r in reviews or [] if r.get("submitted_at")), key=lambda r: (r["submitted_at"], r["id"])):
+        if r.get("user_id") in approvers["ids"]:
+            latest[r["user_id"]] = r
+    found = set()
+    for uid, r in latest.items():
+        editor = r.get("editor")
+        unedited = editor is None and not r.get("edited_at")
+        own_edit = editor is not None and str(editor).lower() == str(r.get("login") or "").lower()
+        if (r.get("state") in BINDING_STATES and r.get("commit_id") == head and confirms(r.get("body"))
+                and (unedited or own_edit)
+                and (approvers["self_confirmation"] or (author_id is not None and uid != author_id))):
+            found.add(approvers["ids"][uid])
+    return found
+
+
+def check(root, base, head, body, labels, reviews=None, approvers=None, live=None):
+    """`live` is the pull request as the API returns it when the gate runs (head, labels, author_id): it
+    replaces the labels of the event payload, which a re-run of an older run would repeat."""
     problems, cons, notes = [], [], []
+    if live is not None:
+        labels = list(live.get("labels") or [])
+        if live.get("head") != head:
+            problems.append("the pull request head changed after this run was triggered: the run for the new head "
+                            "decides (fails closed)")
     if section(body, "Summary") in (None, ""):
         problems.append("description: the 'Summary' section is missing or empty")
     if section(body, "MPEG basis") in (None, ""):
@@ -193,6 +280,19 @@ def check(root, base, head, body, labels):
     if cons and CONFIRM_LABEL not in labels:
         problems.append(f"consequential changes need the label '{CONFIRM_LABEL}', set by a maintainer after checking "
                         "the approval records listed below")
+    if cons:
+        approvers = load_approvers() if approvers is None else approvers
+        if not approvers["ids"]:
+            problems.append("no approvers in the trusted .github/approvers.yml: the confirmation cannot be checked "
+                            "(fails closed)")
+        elif reviews is None or live is None:
+            problems.append("the pull request reviews or its current state are missing, unreadable or incomplete: "
+                            "the confirmation cannot be checked (fails closed)")
+        elif not binding_reviews(reviews, head, approvers, live.get("author_id")):
+            problems.append(f"the confirmation is not bound to the head commit {(head or 'unknown')[:12]}: the latest "
+                            f"review of an approver must contain the line '{CONFIRM_LABEL}' and be on this commit (a "
+                            "review on an earlier commit, a later review, an edit by someone else or, unless allowed, "
+                            "a confirmation of one's own pull request does not count)")
     return {"problems": problems, "consequential": [{"change": c, "approver": r} for c, r in cons],
             "files": len(files), "notes": notes, "pass": not problems}
 
@@ -214,6 +314,12 @@ def main(argv=None):
     ap.add_argument("--head")
     ap.add_argument("--body-file", type=Path)
     ap.add_argument("--labels", default="")
+    ap.add_argument("--reviews", type=Path, default=os.environ.get("PR_GATE_REVIEWS") or None,
+                    help="pull request reviews, one JSON object per line: login, commit_id, state, body (the workflow "
+                    "fetches them read-only and passes the file in PR_GATE_REVIEWS)")
+    ap.add_argument("--live", type=Path, default=os.environ.get("PR_GATE_LIVE") or None,
+                    help="the pull request as read from the API when the gate runs: head, labels, author_id (passed "
+                    "in PR_GATE_LIVE by the workflow)")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--root", type=Path, default=ROOT)
     a = ap.parse_args(argv)
@@ -228,7 +334,22 @@ def main(argv=None):
         body = a.body_file.read_text(encoding="utf-8")
     if a.labels:
         labels += [x.strip() for x in a.labels.split(",") if x.strip()]
-    res = check(a.root, base, head, body[:MAX_BODY], labels)
+    reviews = None  # not given or unreadable: fails closed when a confirmation is needed
+    if a.reviews:
+        try:
+            reviews = parse_reviews(a.reviews.read_text(encoding="utf-8"))
+        except OSError:
+            reviews = None
+    live = None  # not given or unreadable: fails closed when a confirmation is needed
+    if a.live:
+        try:
+            d = json.loads(a.live.read_text(encoding="utf-8"))
+            if (isinstance(d, dict) and isinstance(d.get("head"), str) and isinstance(d.get("labels"), list)
+                    and all(isinstance(x, str) for x in d["labels"]) and type(d.get("author_id")) is int):
+                live = d
+        except (OSError, ValueError):
+            live = None
+    res = check(a.root, base, head, body[:MAX_BODY], labels, reviews, live=live)
     if a.out:
         a.out.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     sys.stdout.write(summary_md(res))

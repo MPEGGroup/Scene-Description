@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+#
+# Approvers whose pull request review binds 'human-approval:confirmed' to the reviewed head commit
+# (tools/pr_gate.py, docs/automation.md#human-gates). The PR quality gate reads this file from the
+# trusted base commit, never from the pull request, so a change to it takes effect only after it is
+# merged; the change itself is consequential (automation) and needs the confirmation of a listed
+# approver. Additions follow the agreement of the person and the decision of the role that appoints them.
+# Approvers are matched by GitHub account id (users/<login> .id); the login is for readers only.
+# self_confirmation: true lets an approver confirm a pull request they authored. It is a temporary
+# limitation of the single-maintainer configuration (docs/automation.md#temporary-limitations-single-maintainer-configuration):
+# set it to false in the pull request that lists the second approver and adds .github/CODEOWNERS.
+self_confirmation: true
+approvers:
+  - id: 2828689
+    login: haudiobe
+    name: Thomas Stockhammer
+    role: MPEG Systems maintainer

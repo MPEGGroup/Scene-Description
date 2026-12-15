@@ -90,7 +90,9 @@ Details: [governance](governance.md#3-repository-responsibilities).
    `python -I tools/dashboard.py`, `python -I tools/traceability.py`.
 4. Open a pull request with the register or procedures template. The quality gate
    lists the human approvals needed; a maintainer sets
-   `human-approval:confirmed` after checking them.
+   `human-approval:confirmed` after checking them and confirms it with a
+   review on the head commit containing that line (a push after the review
+   needs a new review).
 5. Before merging anything that changes publication-relevant content, the
    register maintainer runs
    `python -I tools/publication_check.py --restricted <record> --commits <base>..HEAD`

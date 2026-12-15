@@ -6,10 +6,18 @@
 # read-only token and no secrets, also for pull requests from forks. The PR
 # description is read from the event file by the tool, never interpolated
 # into a shell command. The gate approves, labels and merges nothing.
+# A consequential change needs the label AND a review by a listed approver
+# (.github/approvers.yml, read from the trusted base) on the head commit under
+# test: the reviews are read with a read-only token, so a push after the review
+# invalidates the confirmation. 'pull_request_review' re-runs the gate when the
+# review is submitted or dismissed; like 'pull_request' it runs with a
+# read-only token and no secrets for forks.
 name: PR quality gate
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
 permissions: {}
 concurrency:
   group: pr-gate-${{ github.event.pull_request.number }}
@@ -21,6 +29,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      pull-requests: read  # read the reviews that bind the confirmation to the head commit
     steps:
       # The trusted base commit is the working directory: the gate tool, its dependencies and the lifecycle
       # model come from it. The pull request is checked out into pr/ and is only read as data, so no code
@@ -38,8 +47,34 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -I -m pip install --disable-pip-version-check --no-input -r tools/requirements.txt
+      - name: Current state and reviews of this pull request (read only; the gate checks them)
+        # Labels and head are read when the run starts, not from the event payload (a re-run repeats an old
+        # payload). Reviews come from GraphQL with the account id of the author and the editor of each review.
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" \
+            --jq '{head: .head.sha, labels: [.labels[].name], author_id: .user.id}' > "$RUNNER_TEMP/pr-live.json"
+          gh api graphql --paginate -F owner="${GITHUB_REPOSITORY%/*}" -F name="${GITHUB_REPOSITORY#*/}" \
+            -F number="$PR_NUMBER" -F per=100 -f query='
+            query($owner: String!, $name: String!, $number: Int!, $per: Int!, $endCursor: String) {
+              repository(owner: $owner, name: $name) { pullRequest(number: $number) {
+                reviews(first: $per, after: $endCursor) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes { databaseId state body submittedAt lastEditedAt commit { oid } editor { login }
+                          author { login ... on User { databaseId } } } } } } }' \
+            --jq '.data.repository.pullRequest.reviews.nodes[] | {id: .databaseId, login: .author.login,
+              user_id: .author.databaseId, commit_id: .commit.oid, state: .state, body: .body,
+              submitted_at: .submittedAt, editor: .editor.login, edited_at: .lastEditedAt}' > "$RUNNER_TEMP/reviews.jsonl"
       - name: Quality gate (description, lifecycle transitions, consequential changes, human approval label)
         # 'shell: bash' runs bash -eo pipefail: the gate's exit status, not tee's, decides the check.
+        # Reviews and state are passed in PR_GATE_REVIEWS and PR_GATE_LIVE, not as options: a trusted-base tool from before the
+        # review binding ignores the variable instead of failing on an unknown option (no bootstrap exception).
         shell: bash
+        env:
+          PR_GATE_REVIEWS: ${{ runner.temp }}/reviews.jsonl
+          PR_GATE_LIVE: ${{ runner.temp }}/pr-live.json
         run: |
           python -I tools/pr_gate.py --root pr --event "$GITHUB_EVENT_PATH" --out "$RUNNER_TEMP/gate.json" | tee -a "$GITHUB_STEP_SUMMARY"
