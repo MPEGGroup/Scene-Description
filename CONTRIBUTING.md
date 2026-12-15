@@ -43,6 +43,13 @@ Blank issues are disabled so that the register fields are always collected.
 
 ## Pull requests
 
+From a fork, and especially for a first pull request, read
+[docs/external-contributions.md](docs/external-contributions.md). It covers
+what happens after you open the pull request, which steps are yours and
+which a maintainer's, and why checks may wait for a maintainer. To run the
+CI checks on your own computer first, see
+[docs/local-validation.md](docs/local-validation.md).
+
 1. Work on a branch; one topic per pull request.
 2. Complete the pull request template. For extension packages use
    `?template=extension-package.md`; for procedure pages use
