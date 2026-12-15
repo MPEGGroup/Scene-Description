@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+"""Maintainer helper for pull requests from forks (docs/external-contributions.md#5-for-maintainers-processing-an-external-pull-request).
+
+  python -I tools/external_pr.py held                                  # open pull requests with runs awaiting approval
+  python -I tools/external_pr.py status N                              # head, files, runs per context, confirmation
+  python -I tools/external_pr.py approve-runs N --head SHA [--allow-sensitive]
+  python -I tools/external_pr.py confirm N --head SHA --message TEXT   # review on SHA + label
+  python -I tools/external_pr.py rerun-stale N --head SHA              # re-run gate runs that predate the confirmation
+  python -I tools/external_pr.py notify [--dry-run]                    # scheduled workflow: one notice per held head
+
+Uses the GitHub CLI (`gh`) with the caller's credentials. Every write names the head commit the maintainer
+checked and stops if the pull request has moved on. The tool never merges, never approves a run of a pull
+request that changes .github/ or tools/ unless told to, and never uses an administrator bypass. The `notify`
+command only reads run metadata and writes a fixed comment; it never checks out or runs code of a pull request.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+
+REPO = os.environ.get("GITHUB_REPOSITORY") or "MPEGGroup/Scene-Description"
+GATE = "PR quality gate"
+CONFIRM = "human-approval:confirmed"
+SENSITIVE = (".github/", "tools/", "REUSE.toml", "LICENSES/")
+STALE = {"failure", "cancelled", "timed_out", "startup_failure"}
+NOTICE_MARK = "<!-- external-pr:held-runs {sha} -->"
+NOTICE = (NOTICE_MARK + "\n"
+          "Thank you for the contribution. The checks of this pull request are waiting for a maintainer to approve "
+          "them: GitHub holds workflow runs from a first-time contributor's fork until then. This is expected and "
+          "needs nothing from you; this comment lets the maintainers know. What happens next: "
+          "https://mpeggroup.github.io/Scene-Description/docs/external-contributions.html")
+
+
+def gh(*args, data=None):
+    r = subprocess.run(["gh", *args], input=data, capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"gh {' '.join(args[:3])} failed: {r.stderr.strip()[:300]}")
+    return r.stdout
+
+
+def api(path, *args, data=None):
+    out = gh("api", *args, path, data=data)
+    return json.loads(out) if out.strip() else None
+
+
+def pages(path):
+    out = gh("api", "--paginate", "--slurp", path)
+    return [x for page in json.loads(out) for x in (page if isinstance(page, list) else page.get("workflow_runs", []))]
+
+
+# ---------------------------------------------------------------- decisions (pure; unit-tested)
+
+def sensitive(files):
+    return sorted(f for f in files if f.startswith(SENSITIVE))
+
+
+def held_runs(runs, head):
+    """Runs on `head` that wait for a maintainer's approval; only 'pull_request' runs can be approved by API."""
+    held = [r for r in runs if r.get("head_sha") == head and r.get("conclusion") == "action_required"]
+    return ([r for r in held if r.get("event") == "pull_request"], [r for r in held if r.get("event") != "pull_request"])
+
+
+def latest_per_context(runs, head, name=GATE):
+    """The latest run of the gate per event context on `head` (GitHub keeps one result per context)."""
+    latest = {}
+    for r in sorted((r for r in runs if r.get("head_sha") == head and r.get("name") == name),
+                    key=lambda r: (r.get("created_at") or "", r.get("id") or 0)):
+        latest[r.get("event")] = r
+    return latest
+
+
+def stale_gate_runs(runs, head):
+    """Latest gate runs on `head` that ended red and were not held: candidates for a re-run after confirmation."""
+    return [r for r in latest_per_context(runs, head).values()
+            if r.get("status") == "completed" and r.get("conclusion") in STALE]
+
+
+def confirmation_body(message):
+    text = (message or "").strip()
+    if not text or CONFIRM in text:
+        raise SystemExit("--message: describe what you checked; the confirmation line is added by the tool")
+    return f"{text}\n\n{CONFIRM}\n"
+
+
+def needs_notice(comments, head):
+    mark = NOTICE_MARK.format(sha=head)
+    return not any(mark in (c.get("body") or "") for c in comments)
+
+
+# ---------------------------------------------------------------- GitHub reads
+
+def pr(n):
+    p = api(f"repos/{REPO}/pulls/{int(n)}")
+    files = [f["filename"] for f in pages(f"repos/{REPO}/pulls/{int(n)}/files?per_page=100")]
+    return p, files
+
+
+def open_heads():
+    """{head SHA: pull request number} of the open pull requests. Runs from forks do not list their pull request
+    (`pull_requests` is empty), so runs are matched to pull requests by head commit."""
+    return {p["head"]["sha"]: p["number"] for p in pages(f"repos/{REPO}/pulls?state=open&per_page=100")}
+
+
+def held_by_pr(runs, heads):
+    """{(pull request number, head SHA): [held runs]} for runs on the head of an open pull request."""
+    out = {}
+    for r in runs:
+        if r.get("conclusion") == "action_required" and r.get("head_sha") in heads:
+            out.setdefault((heads[r["head_sha"]], r["head_sha"]), []).append(r)
+    return out
+
+
+def runs_for(head):
+    return pages(f"repos/{REPO}/actions/runs?head_sha={head}&per_page=100")
+
+
+def require_head(p, head):
+    if not head or len(head) != 40 or p["head"]["sha"] != head:
+        raise SystemExit(f"the pull request head is {p['head']['sha']}, not {head!r}: check the new head first "
+                         "(give the full 40-character SHA)")
+
+
+# ---------------------------------------------------------------- commands
+
+def cmd_held(_a):
+    runs = pages(f"repos/{REPO}/actions/runs?status=action_required&per_page=100")
+    by_head = held_by_pr(runs, open_heads())
+    if not by_head:
+        print("no open pull request has runs awaiting approval")
+    for (n, head), rs in sorted(by_head.items()):
+        print(f"PR #{n} head {head[:12]}: " + ", ".join(f"{r['name']} ({r['event']}, run {r['id']})" for r in rs))
+    return 0
+
+
+def cmd_status(a):
+    p, files = pr(a.number)
+    head = p["head"]["sha"]
+    runs = runs_for(head)
+    print(f"PR #{a.number} by {p['user']['login']} ({'fork' if p['head']['repo'] and p['head']['repo']['fork'] else 'branch'})")
+    print(f"head {head}; mergeable_state {p.get('mergeable_state')}; labels {[x['name'] for x in p['labels']]}")
+    print(f"{len(files)} changed file(s); sensitive: {sensitive(files) or 'none'}")
+    approvable, other = held_runs(runs, head)
+    for r in approvable + other:
+        print(f"  held: {r['name']} ({r['event']}, run {r['id']}){'' if r in approvable else ' - not approvable by API'}")
+    for ev, r in latest_per_context(runs, head).items():
+        print(f"  gate [{ev}]: {r['status']}/{r.get('conclusion')} (run {r['id']}, attempt {r.get('run_attempt')})")
+    reviews = api(f"repos/{REPO}/pulls/{int(a.number)}/reviews?per_page=100") or []
+    bound = [r for r in reviews if r.get("commit_id") == head and CONFIRM in (r.get("body") or "")]
+    print(f"  confirmation review on this head: {'yes, by ' + ', '.join(r['user']['login'] for r in bound) if bound else 'no'}")
+    return 0
+
+
+def cmd_approve_runs(a):
+    p, files = pr(a.number)
+    require_head(p, a.head)
+    s = sensitive(files)
+    if s and not a.allow_sensitive:
+        raise SystemExit(f"the pull request changes {', '.join(s[:5])}: security review first, then --allow-sensitive")
+    approvable, other = held_runs(runs_for(a.head), a.head)
+    for r in approvable:
+        gh("api", "-X", "POST", f"repos/{REPO}/actions/runs/{r['id']}/approve")
+        print(f"approved {r['name']} ({r['event']}, run {r['id']})")
+    for r in other:
+        print(f"not approvable by API (does not block the merge): {r['name']} ({r['event']}, run {r['id']})")
+    if not approvable:
+        print("no approvable runs on this head")
+    return 0
+
+
+def cmd_confirm(a):
+    p, _files = pr(a.number)
+    require_head(p, a.head)
+    body = confirmation_body(a.message)
+    r = api(f"repos/{REPO}/pulls/{int(a.number)}/reviews", "-X", "POST", "--input", "-",
+            data=json.dumps({"commit_id": a.head, "event": "COMMENT", "body": body}))
+    print(f"review {r['id']} on {r['commit_id']} ({r['state']})")
+    if CONFIRM not in [x["name"] for x in p["labels"]]:
+        gh("pr", "edit", str(int(a.number)), "-R", REPO, "--add-label", CONFIRM)
+        print(f"label {CONFIRM} added")
+    print("next: approve held runs of a first-time contributor (approve-runs), wait for the runs, then rerun-stale")
+    return 0
+
+
+def cmd_rerun_stale(a):
+    p, _files = pr(a.number)
+    require_head(p, a.head)
+    stale = stale_gate_runs(runs_for(a.head), a.head)
+    for r in stale:
+        gh("run", "rerun", str(r["id"]), "-R", REPO)
+        print(f"re-running {r['name']} ({r['event']}, run {r['id']}, was {r['conclusion']})")
+    if not stale:
+        print("no stale gate run on this head")
+    return 0
+
+
+def cmd_notify(a):
+    """Post one notice per held head of an open pull request (scheduled workflow; trusted context only)."""
+    runs = pages(f"repos/{REPO}/actions/runs?status=action_required&per_page=100")
+    for n, head in sorted(held_by_pr(runs, open_heads())):
+        comments = pages(f"repos/{REPO}/issues/{int(n)}/comments?per_page=100")
+        if not needs_notice(comments, head):
+            continue
+        if a.dry_run:
+            print(f"would notify PR #{n} (head {head[:12]})")
+            continue
+        api(f"repos/{REPO}/issues/{int(n)}/comments", "-X", "POST", "--input", "-",
+            data=json.dumps({"body": NOTICE.format(sha=head)}))
+        print(f"notified PR #{n} (head {head[:12]})")
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("held")
+    s = sub.add_parser("status")
+    s.add_argument("number", type=int)
+    for name in ("approve-runs", "confirm", "rerun-stale"):
+        s = sub.add_parser(name)
+        s.add_argument("number", type=int)
+        s.add_argument("--head", required=True, help="full SHA of the head you checked")
+        if name == "approve-runs":
+            s.add_argument("--allow-sensitive", action="store_true")
+        if name == "confirm":
+            s.add_argument("--message", required=True)
+    s = sub.add_parser("notify")
+    s.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    return {"held": cmd_held, "status": cmd_status, "approve-runs": cmd_approve_runs, "confirm": cmd_confirm,
+            "rerun-stale": cmd_rerun_stale, "notify": cmd_notify}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

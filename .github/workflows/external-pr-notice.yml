@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+#
+# Notice for pull requests whose workflow runs await a maintainer's approval
+# (docs/external-contributions.md, docs/automation.md#workflows). GitHub holds the runs of a first-time
+# contributor's fork and does not notify anyone. Every hour this job lists held runs on the heads of open
+# pull requests and posts one fixed comment per held head. Repository watchers and the contributor are
+# notified that way. Trusted context only: it runs from main on a schedule, never on a pull request event,
+# checks out no pull request code, and passes no event or pull-request text to a shell. It approves,
+# labels and merges nothing.
+name: External PR notice
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: external-pr-notice
+  cancel-in-progress: false
+jobs:
+  notice:
+    name: Notice for runs awaiting approval
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read         # list runs awaiting approval
+      pull-requests: write  # one fixed comment per held head
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Post notices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/external_pr.py notify
