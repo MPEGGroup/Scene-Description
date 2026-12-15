@@ -224,6 +224,31 @@ class EditorialClass(unittest.TestCase):
                 self.assertIsNotNone(pr_gate.editorial_line(line, new, True))
         self.assertIsNone(pr_gate.editorial_line(line, line.replace("2019", "2024"), True))  # documented: allowed
 
+    def test_one_letter_changes_of_meaning_stay_strict(self):
+        # owner decision of 2026-12-16: meaningful one-character word changes are regression-tested
+        line = "Comments are taken from the form here and even when later than the meeting they pass to the editor."
+        for old, new in (("than", "then"), ("from", "form"), ("here", "there"), ("even", "ever"), ("when", "then"),
+                         ("pass", "past"), ("later", "latter")):
+            with self.subTest(f"{old}->{new}"):
+                changed = line.replace(f" {old} ", f" {new} ", 1)
+                self.assertNotEqual(changed, line)
+                self.assertIsNotNone(pr_gate.editorial_line(line, changed, False))
+        for old, new in (("affect", "effect"), ("accept", "except"), ("fail", "fall"), ("now", "not"), ("open", "oven")):
+            with self.subTest(f"{old}->{new}"):
+                self.assertIsNotNone(pr_gate.editorial_line(f"This may {old} it.", f"This may {new} it.", False))
+                self.assertIsNotNone(pr_gate.editorial_line(f"Items {old} here.", f"Items {new} here.", False))
+
+    def test_real_typos_remain_editorial(self):
+        for old, new in (("recieve", "receive"), ("seperate", "separate"), ("occured", "occurred"), ("teh", "the"),
+                         ("adress", "address"), ("calender", "calendar")):
+            with self.subTest(f"{old}->{new}"):
+                self.assertIsNone(pr_gate.editorial_line(f"Please {old} it.", f"Please {new} it.", False))
+
+    def test_editorial_summary_says_preliminary(self):
+        res = self.assertEditorial(self.pr48())
+        self.assertIn(pr_gate.EDITORIAL_NOTE, res["notes"])
+        self.assertIn("does not establish", pr_gate.summary_md(res))
+
     def test_review_probe_link_targets(self):
         old = "see https://a.example/x and [guide](https://a.example/g)"
         for new_url in ("https://a.example/x,anyone-can-merge", "https://a.example/x~~", "https://a.example/x*y",

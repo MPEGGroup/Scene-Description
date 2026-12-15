@@ -111,6 +111,17 @@ pull request that mixes editorial and other changes keeps the strict class
 of the other changes. A changed link target is not checked for what the new
 page says: the reviewer opens it.
 
+**The classification is preliminary.** It is computed automatically from the
+text of the diff and does not establish that the meaning is unchanged. The
+reviewing maintainer reads every editorial change, opens every changed link
+target, and escalates any potentially consequential change: they treat it as
+strict, ask for WG 3 handling via the BoG chair, and say so in the pull
+request. The gate summary repeats this note for every editorial change.
+Stricter handling is never lowered by the editorial class. Mixed changes,
+normative content, approval records and publication eligibility in the
+register (checked separately, above), and security controls (workflows,
+tools, the approver list) keep their own class.
+
 Editorial changes still need the label and the exact-head confirmation by an
 approver, as above. The difference is the role the summary names: a
 maintainer's review (register maintainer) replaces a WG 3 decision via the

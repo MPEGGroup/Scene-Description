@@ -83,6 +83,9 @@ EDITORIAL_MAX_TOKENS = 16  # changed words per line (wording rule)
 EDITORIAL_MAX_LINE = 2000  # characters per changed line (bounds the cost of the rule)
 EDITORIAL_MAX_WORD = 64  # characters per word compared by the spelling rule
 EDITORIAL_ROLE = "register-maintainer (maintainer review; no WG 3 decision needed)"
+EDITORIAL_NOTE = ("editorial is a preliminary, automated classification: it does not establish that the meaning is "
+                  "unchanged. The reviewing maintainer escalates any potentially consequential change to the strict "
+                  "class (docs/automation.md#editorial-changes)")
 PROTECTED = re.compile(
     r"^(must|shall|should|may|might|can|cannot|could|would|will|need|needs|required?|requires|requirements?|mandatory|"
     r"optional|recommended|not|no|non|none|never|neither|nor|only|except|unless|all|any|every|each|always|"
@@ -95,6 +98,9 @@ PROTECTED = re.compile(
     r"more|less|most|least|fewer|few|many|several|before|after|earlier|later|first|last|minimum|maximum|"
     r"majority|minority|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|"
     r"hundred|thousand|once|twice|half|double|single|multiple|"
+    # connectives and verbs whose one-letter neighbours change the meaning (than/then, from/form, affect/effect)
+    r"if|when|then|than|here|there|where|whether|either|ever|even|now|also|from|form|affect\w*|effect\w*|"
+    r"accept\w*|reject\w*|pass|passed|past|fail\w*|fall\w*|open|opened|close|closed|start\w*|end|ends|ended|"
     r"(mpeg|khr|ext|ext_)_\w*|\d+(\.\d+)+)$", re.I)
 URL = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)|<(https?://[^>\s]+)>|(https?://[^\s)\]>|]+)")
 SAFE_URL = re.compile(r"^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:[/?#][A-Za-z0-9._%/?#=&+:@-]*)?$")
@@ -442,6 +448,7 @@ def check(root, base, head, body, labels, reviews=None, approvers=None, live=Non
         else:
             cons.append((f"editorial change of {len(procedure)} page(s) (external links, spelling, informative "
                          "wording): " + ", ".join(sorted(procedure)[:10]), EDITORIAL_ROLE))
+            notes.append(EDITORIAL_NOTE)
     if any(f.startswith(AUTOMATION_PATHS) for f in files):
         cons.append(("automation or tool change: security review (docs/automation.md#security)", "register-maintainer"))
     other = sorted({f.split("/")[0] for f in files if f.split("/")[0] not in KNOWN_TOP and not f.startswith("MPEG_")})
