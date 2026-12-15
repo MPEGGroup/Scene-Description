@@ -1,13 +1,17 @@
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 #
-# PROPOSED GitHub Projects (v2) configuration (docs/operations.md#labels-milestones-and-the-project-board).
+# GitHub Projects (v2) configuration (docs/operations.md#labels-milestones-and-the-project-board).
+# Created on 2026-12-15 as https://github.com/orgs/MPEGGroup/projects/2 (project number 2).
 # tools/bootstrap_github.py --project prints the gh CLI commands that create the
-# project and its fields; the project owner runs them. Views cannot be created
-# through the API; they are listed here for manual creation.
+# project and its fields. The first five views below exist in the project (layout,
+# filter and visible fields set through the GraphQL API; grouping set by hand);
+# the others are proposals, created by hand when needed.
 # Project fields must hold only information eligible for publication.
 project_version: 1
-title: MPEG Scene Description operations (proposed)
+title: MPEG Scene Description operations
+number: 2
+url: https://github.com/orgs/MPEGGroup/projects/2
 owner: MPEGGroup
 visibility: public
 readme: >-
