@@ -1,0 +1,165 @@
+<!--
+SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+-->
+<!-- REUSE-IgnoreStart (quoted copyright lines are not this file's notice) -->
+
+# Copyright, licensing and the Community Hosting CLA
+
+Status: PROPOSED — not yet approved by ISO/IEC JTC 1/SC 29/WG 3.
+
+Back to [PROCEDURES.md](../PROCEDURES.md). This page describes procedure; it is
+not legal advice. To be reconciled with WG 3 N1896 / MDS 26787.
+
+## 1 Principles
+
+1. ISO/IEC copyright and licensing apply to MPEG extension packages. No other
+   licence shall be substituted for them.
+2. Publication in KhronosGroup/glTF-Community does not change the copyright
+   status of ISO/IEC publications and does not grant a general right to
+   reproduce ISO/IEC standards content.
+3. Every submitted package shall retain the applicable ISO/IEC copyright
+   notice and licensing information (WG 3 N1891).
+4. No permission shall be stated in a package unless its source and
+   applicability have been verified (clause 3).
+
+## 2 ISO/IEC copyright notice
+
+Each extension package README shall contain an ISO/IEC copyright notice. Two
+texts exist in the sources; the text to be used shall be confirmed from
+N1896 / MDS 26787.
+
+Notice in N1835 clause 3.2 (approved, July 2026):
+
+> Copyright (c), ISO/IEC
+>
+> The use of the "MPEG scene description extensions" is subject to the license
+> as accessible here: https://standards.iso.org/ and is subject to the IPR
+> policy as accessible here: https://www.iso.org/iso-standards-and-patents.html.
+
+A per-package notice proposed in input contribution m78838 (MPEG#156) was **not adopted** in the MPEG#156 recommendations (N1891 approves retaining the applicable ISO/IEC notice only). It is not reproduced here and is not used in any package.
+
+Rules:
+
+- The notice shall appear once per package README (N1835 reproduces it twice;
+  see [issues-found](issues-found.md#c-copyright-and-licensing)).
+- The notice text shall not be edited per package, other than filling in the
+  edition or amendment if the confirmed text requires it.
+
+## 3 Separate implementation or schema licence
+
+The Community Hosting CLA (§2.3) allows the submitter to state licensing terms
+offered to implementers. Such a statement shall be included only if:
+
+1. the licence has been identified in an MPEG output document or WG 3
+   decision as applying to the specific material (specification text, JSON
+   schemas, code); and
+2. the identification is recorded in the register (licence status
+   "verified", with the source identifier).
+
+Otherwise the licence status is "not verified" and no implementer licence is
+stated. Known items requiring verification:
+
+- The repository [README.md](../README.md) contains a BSD-style licence text
+  ("Copyright (c) 2010-2021, ISO/IEC"). Its applicability to extension
+  specification text and schemas is not verified.
+- N1835 liaison history records BSD-3-Clause for MPEG reference software and
+  proposals for dual licensing of validator code. These are not decisions on
+  extension packages.
+
+## 4 Scope of the Community Hosting CLA
+
+- The CLA is a hosting licence: it grants Khronos a worldwide, non-exclusive,
+  royalty-free licence to host, mirror, store, render, index, display and
+  distribute the unmodified submission (§2.1).
+- Ownership remains with the submitter; no other licence, express or implied,
+  is granted by the CLA (§2.2).
+- MPEG shall not add any grant beyond the CLA in a submission (no added
+  patent, trademark or reproduction grants). Implementer terms are only those
+  verified under clause 3.
+- The CLA places nothing within the Khronos IP Framework and creates no
+  Khronos endorsement (§6.3, §6.4).
+- Khronos may post notices that the submission is outside its IP framework;
+  these shall not be removed or contradicted (§4.2).
+- Takedown is by pull request removing the content (§5.1).
+
+## 5 Machine-readable representation (SPDX / REUSE)
+
+glTF-Community requires every file to carry copyright and licence
+information, either as an in-file SPDX header or as a `REUSE.toml`
+annotation (for JSON schemas and images), with every licence text present in
+`LICENSES/`; `.license` files are not used.
+
+### 5.1 Representation used for glTF-Community packages (proposed, implemented in the staging branches)
+
+| Element | Value |
+|---|---|
+| Markdown header | `SPDX-FileCopyrightText: <year> ISO/IEC` (year from the extension's existing copyright line, e.g. 2022 for the first edition) and `SPDX-License-Identifier: LicenseRef-ISO-IEC-23090-14` |
+| JSON schemas, figures | one `REUSE.toml` in each extension directory (`path = "**"`, `precedence = "closest"`) with the same two values; the repository-level glTF-Community `REUSE.toml` is not changed (applied in glTF-Community pull request 14 after the review comment of December 2026; the glTF-Community contribution guidelines still describe a repository-level entry, so the layout is still under discussion; generated by `tools/reuse_local.py`) |
+| Licence text | `LICENSES/LicenseRef-ISO-IEC-23090-14.txt`: restates the existing ISO/IEC notice and states that it grants no further rights (the m78838 notice was removed in Edition 1 commit ae0b8c9) |
+| Specification text | existing "License" section kept verbatim; IP Status and Trademarks sections added |
+| Repository metadata (index row, `vendors/MPEG.txt`) | governed by the glTF-Community rules for those files (CC-BY-4.0); recorded as a decision for WG 3 |
+
+No SPDX licence-list identifier matches the ISO/IEC terms, hence the `LicenseRef-`. ISO publishes
+BSD-3-Clause terms next to the 23090-14 schemas on standards.iso.org, together with a portal notice
+that allows unmodified use only; until ISO confirms which terms govern repository copies, schemas
+are **not** relabelled BSD-3-Clause. Validator and reference-software contributions are a separate
+licensing work item (see [conformance.md](conformance.md)).
+
+### 5.2 This repository
+
+This repository's own documentation and tools still carry the placeholders
+`LicenseRef-TBD-MPEG-SD-Docs` / `LicenseRef-TBD-MPEG-SD-Tools` pending a WG 3 decision; do not
+copy these placeholders into a Khronos submission.
+
+| Element | Value |
+|---|---|
+| Placeholder texts | `LICENSES/LicenseRef-TBD-MPEG-SD-Docs.txt` and `LICENSES/LicenseRef-TBD-MPEG-SD-Tools.txt` state that the licence is undecided and that they grant no rights |
+| ISO/IEC terms | Not used here: no file of this repository is labelled with the ISO/IEC terms. The migration records quote package headers inside REUSE ignore markers, so those headers are not read as the records' own licence |
+| Files without in-file headers (JSON, CSV, `.gitignore`, `.gitattributes`) | `REUSE.toml` annotations, only for files of the contributor environment; issue forms and the workflow carry in-file headers |
+| Pre-existing files (`MPEG_*` folders, `Related work/`, `README.md`) | not annotated: their copyright holder and licence are an open WG 3 decision. `reuse lint` therefore reports them as missing licence information |
+
+No licence is granted or implied by these files.
+
+### 5.3 What the automated checks do and do not establish
+
+`reuse lint`, `tools/check_reuse.py` and the CI workflow check **metadata only**. A pass shows that:
+
+- each checked file carries machine-readable copyright and licence information (in-file or in `REUSE.toml`);
+- every licence identifier used has a text in `LICENSES/`;
+- no SPDX expression is invalid.
+
+A pass does **not** establish:
+
+- that a licence has been decided or is legally effective: the placeholders state the opposite;
+- that the named copyright holder is correct;
+- that a file is free of third-party material, or that ISO/IEC or other rights holders have permitted its publication;
+- that the Community Hosting CLA, the ISO/IEC copyright policy or the N1891 conditions are satisfied.
+
+REUSE does not read lines between ignore markers. In this repository the ignore regions cover
+almost the whole body of `docs/licensing.md`, `docs/issues-found.md`, the licensing issue form,
+the migration change records and two generators, because those bodies quote the headers of other
+files. Short regions around quoted header patterns also exist in `templates/extension-README.md`,
+`tools/mpeg_ext_validate.py` and `tools/registry_report.py`. `tools/check_reuse.py` lists all these
+files and the number of unread lines. A person must review them.
+
+Licensing clearance is a decision of WG 3, or of the approver it designates. It is recorded in
+the approval record of the [submission and publication approval gate](submission-approval-gate.md)
+with the decision identifiers. A passing check is evidence for that record, never a substitute for it.
+
+## 6 Contributors and provenance
+
+Each package shall record contributor organizations and the provenance of its
+content (ISO/IEC text, MPEG input contributions, earlier KhronosGroup/glTF
+submissions). Use the
+[publication form](../.github/ISSUE_TEMPLATE/05-publication.yml)
+for open questions.
+
+## 7 Trademarks and IP status
+
+Each package README shall have an "Intellectual Property (IP) Status" section
+and a "Trademarks" section (glTF-Community template). The IP status shall
+refer to the ISO/IEC IPR policy and the ISO patent database rather than
+stating terms on behalf of patent holders.
+
+<!-- REUSE-IgnoreEnd -->

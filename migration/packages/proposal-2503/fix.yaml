@@ -1,0 +1,226 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+# Class C proposal (technical compatibility); requires a WG 3 decision.
+message: 'PROPOSAL (class C): split MPEG_interactivity into MPEG_scene_interactivity and MPEG_node_interactivity
+
+
+  glTF-Community requires one folder per extension. MPEG_interactivity is a
+
+  feature label; the normative identifiers (ISO/IEC 23090-14:2025 Table 2) are
+
+  MPEG_scene_interactivity and MPEG_node_interactivity. Unlike the lighting
+
+  split this needs schema changes: the scene-level schema files are renamed to
+
+  the identifier their own $refs already use (MPEG_scene_interactivity.*), and
+
+  the trigger.primitive schema, shared by both extensions, stays in the scene
+
+  folder; the node trigger references it with a relative cross-folder $ref.
+
+  No constraint changes. The README is split along its own ''Semantics at ...''
+
+  subsections; Table 24 (multiUsers, a scene trigger property) stays with the
+
+  scene extension. Figures are used by the shared processing model and are
+
+  copied into both folders. Index row and REUSE annotation follow.
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+moves:
+  extensions/MPEG/MPEG_interactivity/README.md:
+  - extensions/MPEG/MPEG_scene_interactivity/README.md
+  - extensions/MPEG/MPEG_node_interactivity/README.md
+  extensions/MPEG/MPEG_interactivity/figures/activation.png:
+  - extensions/MPEG/MPEG_scene_interactivity/figures/activation.png
+  - extensions/MPEG/MPEG_node_interactivity/figures/activation.png
+  extensions/MPEG/MPEG_interactivity/figures/update.png:
+  - extensions/MPEG/MPEG_scene_interactivity/figures/update.png
+  - extensions/MPEG/MPEG_node_interactivity/figures/update.png
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_interactivity.action.schema.json:
+  - extensions/MPEG/MPEG_scene_interactivity/schema/MPEG_scene_interactivity.action.schema.json
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_interactivity.behavior.schema.json:
+  - extensions/MPEG/MPEG_scene_interactivity/schema/MPEG_scene_interactivity.behavior.schema.json
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_interactivity.hapticActionMedia.schema.json:
+  - extensions/MPEG/MPEG_scene_interactivity/schema/MPEG_scene_interactivity.hapticActionMedia.schema.json
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_interactivity.hapticActionNode.schema.json:
+  - extensions/MPEG/MPEG_scene_interactivity/schema/MPEG_scene_interactivity.hapticActionNode.schema.json
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_interactivity.physicsobject.schema.json:
+  - extensions/MPEG/MPEG_scene_interactivity/schema/MPEG_scene_interactivity.physicsobject.schema.json
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_interactivity.trigger.primitive.schema.json:
+  - extensions/MPEG/MPEG_scene_interactivity/schema/MPEG_scene_interactivity.trigger.primitive.schema.json
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_interactivity.trigger.schema.json:
+  - extensions/MPEG/MPEG_scene_interactivity/schema/MPEG_scene_interactivity.trigger.schema.json
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_interactivity.schema.json:
+  - extensions/MPEG/MPEG_scene_interactivity/schema/MPEG_scene_interactivity.schema.json
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_node_interactivity.schema.json:
+  - extensions/MPEG/MPEG_node_interactivity/schema/MPEG_node_interactivity.schema.json
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_node_interactivity.trigger.physicsobject.schema.json:
+  - extensions/MPEG/MPEG_node_interactivity/schema/MPEG_node_interactivity.trigger.physicsobject.schema.json
+  extensions/MPEG/MPEG_interactivity/schema/MPEG_node_interactivity.trigger.schema.json:
+  - extensions/MPEG/MPEG_node_interactivity/schema/MPEG_node_interactivity.trigger.schema.json
+transforms:
+- id: C-ref-scene-primitive
+  category: C
+  schema: true
+  type: replace
+  old: '"$ref": "MPEG_interactivity.trigger.primitive.schema.json"'
+  new: '"$ref": "MPEG_scene_interactivity.trigger.primitive.schema.json"'
+  files:
+  - extensions/MPEG/MPEG_scene_interactivity/schema/MPEG_scene_interactivity.trigger.schema.json
+  expected_total: 1
+  description: shared primitive schema file renamed with its folder; constraint unchanged
+- id: C-ref-node-primitive
+  category: C
+  schema: true
+  type: replace
+  old: '"$ref": "MPEG_interactivity.trigger.primitive.schema.json"'
+  new: '"$ref": "../../MPEG_scene_interactivity/schema/MPEG_scene_interactivity.trigger.primitive.schema.json"'
+  files:
+  - extensions/MPEG/MPEG_node_interactivity/schema/MPEG_node_interactivity.trigger.schema.json
+  expected_total: 1
+  description: node trigger reuses the scene-level primitive schema across folders (relative $ref); constraint unchanged
+- id: C-title-scene
+  category: C
+  type: regex
+  pattern: ^#\s+MPEG Interactivity$
+  replacement: '# MPEG_scene_interactivity'
+  files:
+  - extensions/MPEG/MPEG_scene_interactivity/README.md
+  expected_total: 1
+  description: 'folder split: title = identifier'
+- id: C-title-node
+  category: C
+  type: regex
+  pattern: ^#\s+MPEG Interactivity$
+  replacement: '# MPEG_node_interactivity'
+  files:
+  - extensions/MPEG/MPEG_node_interactivity/README.md
+  expected_total: 1
+  description: 'folder split: title = identifier'
+- id: C-split-scene-drop-node-toc
+  category: C
+  type: regex
+  pattern: ^### \[Semantics at node level\]\(#semantics-at-node-level-1\)\n
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_scene_interactivity/README.md
+  expected_total: 1
+  description: TOC entry for the section moved to MPEG_node_interactivity
+- id: C-split-node-drop-scene-toc
+  category: C
+  type: regex
+  pattern: ^### \[Semantics at scene level\]\(#semantics-at-scene-level-1\)\n
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_node_interactivity/README.md
+  expected_total: 1
+  description: TOC entry for the section moved to MPEG_scene_interactivity
+- id: C-split-scene-drop-node-semantics
+  category: C
+  type: regex
+  pattern: (?s)<a name="semantics-at-node-level-1"></a>\n### Semantics at node level\n.*?(?=<a id="reference-mpeg_scene_interactivity-multiusers"></a>)
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_scene_interactivity/README.md
+  expected_total: 1
+  description: node-level semantics (Tables 21-23) belong to MPEG_node_interactivity; Table 24 (multiUsers, a scene
+    trigger property) stays here
+- id: C-split-node-drop-scene-semantics
+  category: C
+  type: regex
+  pattern: (?s)<a name="semantics-at-scene-level-1"></a>\n### Semantics at scene level\n.*?(?=<a name="semantics-at-node-level-1"></a>)
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_node_interactivity/README.md
+  expected_total: 1
+  description: scene-level semantics (Tables 1-20) belong to MPEG_scene_interactivity
+- id: C-split-node-drop-multiusers
+  category: C
+  type: regex
+  pattern: (?s)<a id="reference-mpeg_scene_interactivity-multiusers"></a>\n.*?(?=\n## \tProcessing model)
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_node_interactivity/README.md
+  expected_total: 1
+  description: Table 24 (multiUsers) is referenced from scene Table 3 and is kept in MPEG_scene_interactivity
+- id: C-schema-link-scene
+  category: C
+  type: replace
+  old: '[MPEG_scene_interactivity.schema.json](./schema/MPEG_interactivity.schema.json)'
+  new: '[MPEG_scene_interactivity.schema.json](./schema/MPEG_scene_interactivity.schema.json)'
+  files:
+  - extensions/MPEG/MPEG_scene_interactivity/README.md
+  expected_total: 1
+  description: schema file renamed with folder split
+- id: C-split-scene-drop-node-schema
+  category: C
+  type: regex
+  pattern: '^\* \*\*JSON schema\*\*: \[MPEG_node_interactivity\.schema\.json\]\(\./schema/MPEG_node_interactivity\.schema\.json\)\n'
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_scene_interactivity/README.md
+  expected_total: 1
+  description: schema list per extension
+- id: C-split-node-drop-scene-schema
+  category: C
+  type: regex
+  pattern: '^\* \*\*JSON schema\*\*: \[MPEG_scene_interactivity\.schema\.json\]\(\./schema/MPEG_interactivity\.schema\.json\)\n'
+  replacement: ''
+  files:
+  - extensions/MPEG/MPEG_node_interactivity/README.md
+  expected_total: 1
+  description: schema list per extension
+- id: C-title-scene-primitive
+  category: C
+  schema: true
+  type: replace
+  old: '"title" : "MPEG_interactivity.trigger.primitive object"'
+  new: '"title" : "MPEG_scene_interactivity.trigger.primitive object"'
+  files:
+  - extensions/MPEG/MPEG_scene_interactivity/schema/MPEG_scene_interactivity.trigger.primitive.schema.json
+  expected_total: 1
+  description: 'JSON Schema "title" annotation only (no validation effect); ISO ed.2 Table 35 caption reads MPEG_scene_interactive.trigger.primitive
+    (erratum candidate); identifier-based title subject to coordinator confirmation (decision I1)'
+repo_edits:
+- file: REUSE.toml
+  old: '    "extensions/MPEG/MPEG_interactivity/**",
+
+    '
+  new: "    \"extensions/MPEG/MPEG_node_interactivity/**\",\n    \"extensions/MPEG/MPEG_scene_interactivity/**\"\
+    ,\n"
+- file: REUSE.toml
+  old: extension package(s) MPEG_interactivity (ISO/IEC 23090-14)
+  new: extensions MPEG_node_interactivity, MPEG_scene_interactivity (ISO/IEC 23090-14)
+- file: extensions/README.md
+  old: '| [MPEG_interactivity](./MPEG/MPEG_interactivity/README.md) | MPEG (ISO/IEC JTC 1/SC 29/WG 3) | Scene- and
+    node-level interactivity: triggers, actions, behaviors (MPEG_scene_interactivity, MPEG_node_interactivity; ISO/IEC
+    23090-14). |
+
+    '
+  new: ''
+- file: extensions/README.md
+  old: '| [MPEG_mesh_linking](./MPEG/MPEG_mesh_linking/README.md) | MPEG (ISO/IEC JTC 1/SC 29/WG 3) | Links a dependent
+    mesh to a shadow mesh (ISO/IEC 23090-14). |
+
+    '
+  new: '| [MPEG_mesh_linking](./MPEG/MPEG_mesh_linking/README.md) | MPEG (ISO/IEC JTC 1/SC 29/WG 3) | Links a dependent
+    mesh to a shadow mesh (ISO/IEC 23090-14). |
+
+    | [MPEG_node_interactivity](./MPEG/MPEG_node_interactivity/README.md) | MPEG (ISO/IEC JTC 1/SC 29/WG 3) | Node-level
+    complement to scene interactivity: trigger specialisation and physics parameters (ISO/IEC 23090-14). |
+
+    '
+- file: extensions/README.md
+  old: '| [MPEG_scene_dynamic](./MPEG/MPEG_scene_dynamic/README.md) | MPEG (ISO/IEC JTC 1/SC 29/WG 3) | Dynamic
+    scene description updates carried as timed media (ISO/IEC 23090-14). |
+
+    '
+  new: '| [MPEG_scene_dynamic](./MPEG/MPEG_scene_dynamic/README.md) | MPEG (ISO/IEC JTC 1/SC 29/WG 3) | Dynamic
+    scene description updates carried as timed media (ISO/IEC 23090-14). |
+
+    | [MPEG_scene_interactivity](./MPEG/MPEG_scene_interactivity/README.md) | MPEG (ISO/IEC JTC 1/SC 29/WG 3) |
+    Scene-level interactivity: triggers, actions and behaviors (ISO/IEC 23090-14). |
+
+    '

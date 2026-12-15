@@ -1,0 +1,191 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+name: Extension migration
+description: Migrate a legacy KhronosGroup/glTF extension pull request to a KhronosGroup/glTF-Community package (one feature group per issue).
+title: '[Migration] MPEG_'
+labels:
+- form:extension-migration
+- type:khronos
+- gate:submission
+body:
+- type: markdown
+  attributes:
+    value: 'Status: PROPOSED procedure ([PROCEDURES.md](../blob/main/PROCEDURES.md)). An issue does not replace an MPEG input contribution or a WG 3 decision.
+
+
+      **This repository is public.** Post only information that is eligible for publication ([docs/publication.md](../blob/main/docs/publication.md)): no identifiers, clause pointers or text of unpublished
+      working drafts or amendments, no members-only documents, no personal e-mail addresses, no private correspondence. Cite MPEG documents by number.
+      Where details depend on an unpublished amendment, write only that they are held in the MPEG document system pending publication.
+
+
+      Submissions to KhronosGroup/glTF-Community are made only by the official WG 3 account (mpeg-systems), after the WG 3 / coordinator approval and the submission gate ([docs/khronos-submission.md](../blob/main/docs/khronos-submission.md)). Contributors work here.'
+- type: checkboxes
+  id: publication
+  attributes:
+    label: Publication eligibility
+    options:
+    - label: This issue contains only information that is eligible for publication.
+      required: true
+- type: input
+  id: extension
+  attributes:
+    label: Extension identifier(s)
+    description: Exactly as in the ISO/IEC text, including case. Never rename.
+    placeholder: MPEG_
+  validations:
+    required: true
+- type: input
+  id: register_entries
+  attributes:
+    label: Register entry ids
+    description: Entry ids in registry/extensions.yaml, comma-separated.
+    placeholder: e.g. 10, 11
+  validations:
+    required: false
+- type: input
+  id: legacy_pr
+  attributes:
+    label: Legacy KhronosGroup/glTF pull request(s)
+    placeholder: '#25xx or none'
+  validations:
+    required: true
+- type: dropdown
+  id: edition
+  attributes:
+    label: Edition / amendment
+    options:
+    - ISO/IEC 23090-14 1st edition
+    - ISO/IEC 23090-14 2nd edition
+    - ISO/IEC 23090-14 2nd edition Amd 1
+    - 'Later amendment (not yet public: do not name its content here)'
+  validations:
+    required: true
+- type: textarea
+  id: baseline
+  attributes:
+    label: Authoritative specification baseline
+    description: ISO/IEC edition, clause and table level only. For an unpublished amendment write only its number and "pointers withheld until publication".
+  validations:
+    required: true
+- type: dropdown
+  id: coordinator_status
+  attributes:
+    label: Coordinator status
+    options:
+    - Confirmed by WG 3
+    - Assignment recorded at an AHG, confirmation pending
+    - Proposed, not confirmed
+    - Not assigned
+  validations:
+    required: true
+- type: input
+  id: coordinator
+  attributes:
+    label: Proposed responsible contributor
+    description: Name and GitHub handle as recorded by WG 3 or the AHG; never an e-mail address. The person confirms by commenting on this issue.
+    placeholder: 'Name (`handle`)'
+  validations:
+    required: false
+- type: textarea
+  id: candidate
+  attributes:
+    label: Prepared candidate
+    description: Branch, commit and glTF-Community base commit of the prepared package, or "not built" and why.
+  validations:
+    required: true
+- type: textarea
+  id: validation
+  attributes:
+    label: Validation command and result
+    description: tools/mpeg_ext_validate.py command line (with --base, --registry, --source-manifest, --changes, --run-precommit, --run-reuse), counts PASS / FAIL / BLOCKED / NOT RUN, the FAIL rows, and the expected result.
+    render: text
+  validations:
+    required: true
+- type: textarea
+  id: findings
+  attributes:
+    label: Outstanding technical findings and questions
+    description: Numbered. Cite the source (register entry, published clause or table, review comment).
+  validations:
+    required: true
+- type: textarea
+  id: decisions
+  attributes:
+    label: Required normative or editorial decisions
+    description: Each decision, who takes it (WG 3, editors, coordinator) and what changes once it is taken. Normative content is never changed silently in a package.
+  validations:
+    required: true
+- type: checkboxes
+  id: checklist
+  attributes:
+    label: Package checklist
+    options:
+    - label: Package content equals the legacy pull request plus documented packaging and editorial corrections only
+      required: false
+    - label: Extension directory carries its own REUSE.toml; the repository-level REUSE.toml is unchanged
+      required: false
+    - label: README title equals the identifier; License, IP Status and Trademarks sections present
+      required: false
+    - label: Dependencies on other extensions declared in the README
+      required: false
+    - label: Every schema compiles and every $ref resolves, or the deviation is recorded as a defect report
+      required: false
+    - label: Naming rule met or WG 3 exception recorded
+      required: false
+    - label: Copyright year and licence identifier confirmed
+      required: false
+    - label: Validation report with 0 failures for the exact commit, external links checked
+      required: false
+    - label: Edition 1 migration merged and the candidate rebuilt on the merge commit
+      required: false
+    - label: Coordinator review completed
+      required: false
+    - label: Submission gate approval recorded
+      required: false
+    - label: Legacy pull request disposition recorded (comment only after WG 3 leadership approval)
+      required: false
+- type: textarea
+  id: acceptance
+  attributes:
+    label: Acceptance criteria
+    description: When this issue is done, for example "packaging validator 0 FAIL on the rebuilt candidate; decisions recorded; coordinator review recorded; submission gate approved".
+  validations:
+    required: true
+- type: checkboxes
+  id: blockers
+  attributes:
+    label: Blockers
+    options:
+    - label: Normative decision pending (WG 3)
+      required: false
+    - label: Licensing or copyright metadata pending
+      required: false
+    - label: Publication restriction (unpublished amendment)
+      required: false
+- type: textarea
+  id: blocker_details
+  attributes:
+    label: Blocker details
+  validations:
+    required: false
+- type: textarea
+  id: next_action
+  attributes:
+    label: Next responsible person and action
+  validations:
+    required: true
+- type: dropdown
+  id: responsible_role
+  attributes:
+    label: Responsible role
+    description: 'Who acts next (roles: registry/lifecycle.yaml).'
+    options:
+    - extension-coordinator
+    - editor
+    - register-maintainer
+    - bog-chair
+    - gate-approver
+    - liaison-officer
+    - wg3
+  validations:
+    required: true

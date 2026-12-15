@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+name: Implementation evidence
+description: Report or correct implementation evidence for an extension (MPEG deliverable or external implementation).
+title: '[Evidence] MPEG_'
+labels:
+- form:implementation-evidence
+- type:implementation
+body:
+- type: markdown
+  attributes:
+    value: 'Status: PROPOSED procedure ([docs/implementations.md](../blob/main/docs/implementations.md)). A maintainer records the evidence in registry/implementations.yaml after checking the source.
+
+
+      MPEG reference software and conformance evidence comes only from ISO/IEC 23090-24 deliverables and MPEG repositories. Independent implementations (for example 5G-MAG Reference Tools) are recorded as external implementation experience and are never counted as reference software or as proof of conformance.
+
+
+      **This repository is public.** Link only to public sources, or name the MPEG GitLab location without copying restricted content.'
+- type: checkboxes
+  id: publication
+  attributes:
+    label: Publication eligibility
+    options:
+    - label: This issue contains only information that is eligible for publication.
+      required: true
+- type: input
+  id: extension
+  attributes:
+    label: Extension identifier(s)
+    description: Exactly as in the ISO/IEC text, including case. Note any different spelling used by the implementation.
+    placeholder: MPEG_
+  validations:
+    required: true
+- type: dropdown
+  id: kind
+  attributes:
+    label: Kind of evidence
+    options:
+    - MPEG reference software (ISO/IEC 23090-24)
+    - MPEG conformance software or validator rules
+    - MPEG test assets or test scenario
+    - External implementation
+    - External validator
+    - External reference scenes or content
+    - Authoring tool
+    - Demonstration or tutorial
+  validations:
+    required: true
+- type: input
+  id: location
+  attributes:
+    label: Location
+    description: Repository, release, tag, commit or pull request.
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Version
+    description: Release, tag or commit the statement applies to.
+  validations:
+    required: true
+- type: input
+  id: edition
+  attributes:
+    label: Specification edition
+    description: Edition or amendment of ISO/IEC 23090-14 the implementation follows.
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: What was checked
+    description: How the support was verified (code, test, demonstration) and any known limitations or gaps.
+  validations:
+    required: true

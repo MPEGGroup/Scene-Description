@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+#
+# Weekly operational report (read-only artifact; docs/automation.md#workflows).
+name: Weekly operational report
+on:
+  schedule:
+    - cron: "7 6 * * 1"  # Mondays 06:07 UTC
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: weekly-report
+  cancel-in-progress: true
+jobs:
+  weekly:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-report.yml
+    with:
+      kind: weekly

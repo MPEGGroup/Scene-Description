@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+#
+# PROPOSED milestone calendar (docs/lifecycle.md#delivery-obligations). Used by tools/deadlines.py.
+# Rules: dates are recorded only when a public source states them; otherwise
+# null with the source to confirm from. Delivery obligations of N1835 5.3 are
+# counted in MPEG meetings, so they are computed from meeting numbers and do
+# not depend on dates.
+milestones_version: 1
+status: proposed
+
+meetings:
+  - number: 154
+    start: null
+    end: null
+    confirm_from: https://www.mpeg.org/meetings/
+  - number: 155
+    start: null
+    end: null
+    confirm_from: https://www.mpeg.org/meetings/
+  - number: 156
+    start: '2026-10-19'
+    end: '2026-10-23'
+    location: Hangzhou, CN
+    source: WG 3 N1891 cover page
+  - number: 157
+    start: null
+    end: null
+    confirm_from: https://www.mpeg.org/meetings/
+  - number: 158
+    start: null
+    end: null
+    confirm_from: https://www.mpeg.org/meetings/
+
+# Fixed external milestones (public sources only).
+external:
+  - id: khronos-vendor-migration
+    title: Khronos transition deadline for vendor extensions to KhronosGroup/glTF-Community
+    due: null
+    note: >-
+      The 31 December 2026 date in KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9 ("may be extended") is no
+      longer enforced, and no replacement deadline has been set (Khronos coordination, December 2026; see
+      registry/khronos.yaml). Unmigrated vendor extensions are still to be archived later. Record a new date here only
+      when Khronos publishes one.
+    source: KhronosGroup/glTF-Community vendors/README.md @ 98d8fc9; Khronos coordination, December 2026
+    applies_to: {khronos: [legacy-merged, legacy-open, candidate, ready]}
+
+# Recurring procedure milestones (N1835 clause 2 and 3.6 Stage 6).
+recurring:
+  - id: clause2-review
+    title: Review the project and time-plan information at every MPEG meeting
+    every: meeting
+    source: N1835-2
+  - id: validator-progress
+    title: Report validator progress at each MPEG meeting
+    every: meeting
+    source: N1835-3.6
+  - id: khronos-status-report
+    title: Report prefix, CLA, pull-request and blocker status at the next MPEG meeting
+    every: meeting
+    source: m78838-6
+
+# Delivery obligations counted from lifecycle.incorporated_meeting (N1835 5.3).
+delivery_obligations:
+  - id: one-meeting
+    offset_meetings: 1
+    checklist: one_meeting_deliverables
+    source: N1835-5.3
+  - id: two-meetings
+    offset_meetings: 2
+    checklist: two_meeting_deliverables
+    source: N1835-5.3
+
+# Public pull requests watched by tools/khronos_monitor.py in addition to the
+# legacy and community pull requests recorded in the register entries.
+watch:
+  - repo: KhronosGroup/glTF-Community
+    number: 11
+    purpose: MPEG prefix registration
+    checklist: prefix_registered
+    done_when: merged

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+#
+# Pre-existing findings of tools/schema_check.py in upstream files of this
+# repository. They are reported as KNOWN and do not fail CI; any other
+# finding does. Remove an entry when the file is corrected (maintenance issue).
+known:
+  - path: MPEG_lighting/schema/MPEG_lights_texture_based.schema.json
+    finding: not valid JSON
+    reason: file is empty (0 bytes) since commit 3dcfbc1 on main; the schema is in KhronosGroup/glTF#2576 and the staged package

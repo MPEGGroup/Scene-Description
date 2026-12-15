@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+# Class A/B corrections (mechanical/editorial; normative equivalence documented per transform). Built by tools/build_fix_branch.py.
+message: "MPEG_anchor: $ref case, identifier in a description, README title (A/B)\n\n- A: five $ref strings use camel case;\
+  \ the files\n  are lowercase. References now match the files exactly (erratum candidate).\n- B: 'light' description named\
+  \ the non-existent MPEG_lights_video_based;\n  ISO/IEC 23090-14:2025 Table 28 says MPEG_lights_texture_based.\n  Description\
+  \ text only, no constraint change.\n- B: README title 'MPEG_anchor extensions' -> 'MPEG_anchor'.\n\nCo-Authored-By: Claude\
+  \ Opus 5.5 <noreply@anthropic.com>"
+transforms:
+- id: A-ref-case-root
+  category: A
+  schema: true
+  type: regex
+  pattern: ("\$ref"\s*:\s*")MPEG_recommendedSpatialComputingConfig\.schema\.json"
+  replacement: \1MPEG_recommendedspatialcomputingconfig.schema.json"
+  files:
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.anchor.schema.json
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_recommendedspatialcomputingconfig.schema.json
+  description: $ref string case aligned to the existing file name (erratum candidate)
+  expected_total: 1
+- id: A-ref-case.scanDetails
+  category: A
+  schema: true
+  type: regex
+  pattern: ("\$ref"\s*:\s*")MPEG_recommendedSpatialComputingConfig\.scanDetails\.schema\.json"
+  replacement: \1MPEG_recommendedspatialcomputingconfig.scandetails.schema.json"
+  files:
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.anchor.schema.json
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_recommendedspatialcomputingconfig.schema.json
+  description: $ref string case aligned to the existing file name (erratum candidate)
+  expected_total: 1
+- id: A-ref-case.update
+  category: A
+  schema: true
+  type: regex
+  pattern: ("\$ref"\s*:\s*")MPEG_recommendedSpatialComputingConfig\.update\.schema\.json"
+  replacement: \1MPEG_recommendedspatialcomputingconfig.update.schema.json"
+  files:
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.anchor.schema.json
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_recommendedspatialcomputingconfig.schema.json
+  description: $ref string case aligned to the existing file name (erratum candidate)
+  expected_total: 2
+- id: A-ref-case.scanVolume
+  category: A
+  schema: true
+  type: regex
+  pattern: ("\$ref"\s*:\s*")MPEG_recommendedSpatialComputingConfig\.scanVolume\.schema\.json"
+  replacement: \1MPEG_recommendedspatialcomputingconfig.scanvolume.schema.json"
+  files:
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.anchor.schema.json
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_recommendedspatialcomputingconfig.schema.json
+  description: $ref string case aligned to the existing file name (erratum candidate)
+  expected_total: 1
+- id: B-desc-lights
+  category: B
+  schema: true
+  type: replace
+  old: lights array of the MPEG_lights_video_based extension
+  new: lights array of the MPEG_lights_texture_based extension
+  files:
+  - extensions/MPEG/MPEG_anchor/schema/MPEG_anchor.anchor.schema.json
+  expected_total: 1
+  description: ed.2 Table 28 (erratum candidate)
+- id: B-title-anchor
+  category: B
+  type: regex
+  pattern: ^#\s+MPEG_anchor extensions$
+  replacement: '# MPEG_anchor'
+  files:
+  - extensions/MPEG/MPEG_anchor/README.md
+  expected_total: 1
+  description: README title = normative identifier (ISO/IEC 23090-14:2025 Table 2)

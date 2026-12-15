@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+# Class A/B corrections (mechanical/editorial; normative equivalence documented per transform). Built by tools/build_fix_branch.py.
+message: 'MPEG_sampler_YCbCr: remove duplicated prefix ''MPEG_MPEG_'' (class B)
+
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+transforms:
+- id: B-dup-prefix
+  category: B
+  type: replace
+  old: MPEG_MPEG_sampler_YCbCr
+  new: MPEG_sampler_YCbCr
+  files:
+  - extensions/MPEG/MPEG_sampler_YCbCr/README.md
+  expected_total: 9
+  description: duplicated prefix; identifier per Table 2

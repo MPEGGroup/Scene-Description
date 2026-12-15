@@ -1,0 +1,105 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+name: Maintenance
+description: Change to a published extension (corrigendum, amendment, editorial fix, Khronos synchronisation).
+title: '[Maintenance] MPEG_'
+labels:
+- form:maintenance
+- type:maintenance
+body:
+- type: markdown
+  attributes:
+    value: 'Status: PROPOSED procedure ([PROCEDURES.md](../blob/main/PROCEDURES.md)). An issue does not replace an MPEG input contribution or a WG 3 decision.
+
+
+      **This repository is public.** Post only information that is eligible for publication ([docs/publication.md](../blob/main/docs/publication.md)): no identifiers, clause pointers or text of unpublished
+      working drafts or amendments, no members-only documents, no personal e-mail addresses, no private correspondence. Cite MPEG documents by number.'
+- type: checkboxes
+  id: publication
+  attributes:
+    label: Publication eligibility
+    options:
+    - label: This issue contains only information that is eligible for publication.
+      required: true
+- type: input
+  id: extension
+  attributes:
+    label: Extension identifier(s)
+    description: Exactly as in the ISO/IEC text, including case (e.g. MPEG_media). Never rename.
+    placeholder: MPEG_
+  validations:
+    required: true
+- type: input
+  id: register_entry
+  attributes:
+    label: Register entry id
+    description: Entry id in registry/extensions.yaml, if any.
+    placeholder: e.g. 14
+  validations:
+    required: false
+- type: dropdown
+  id: edition
+  attributes:
+    label: Edition / amendment
+    options:
+    - ISO/IEC 23090-14 1st edition
+    - ISO/IEC 23090-14 2nd edition
+    - ISO/IEC 23090-14 2nd edition Amd 1
+    - 'Later amendment (not yet public: do not name its content here)'
+    - Technologies under Consideration (not yet in a WD)
+    - Not specific to an edition
+  validations:
+    required: true
+- type: dropdown
+  id: change_class
+  attributes:
+    label: Change class (docs/maintenance.md §2)
+    options:
+    - A editorial
+    - B mechanical correction
+    - C normative change
+    - D Khronos synchronisation
+  validations:
+    required: true
+- type: textarea
+  id: change
+  attributes:
+    label: Description of the change
+  validations:
+    required: true
+- type: textarea
+  id: iso_effect
+  attributes:
+    label: Effect on the ISO/IEC text
+    description: Post-adoption normative changes are processed as an MPEG amendment or maintenance action before synchronisation with Khronos (N1835 3.6 Stage 7).
+  validations:
+    required: true
+- type: textarea
+  id: khronos_effect
+  attributes:
+    label: Effect on the Khronos-hosted copy
+  validations:
+    required: false
+- type: input
+  id: mpeg_basis
+  attributes:
+    label: MPEG basis
+    description: WG 3 output document, m-number or 'editorial'.
+    placeholder: WG 3 Nxxxx / m7xxxx
+  validations:
+    required: false
+- type: dropdown
+  id: responsible_role
+  attributes:
+    label: Responsible role
+    description: 'Who acts next (roles: registry/lifecycle.yaml).'
+    options:
+    - extension-coordinator
+    - editor
+    - register-maintainer
+    - bog-chair
+    - gate-approver
+    - liaison-officer
+    - wg3
+  validations:
+    required: true

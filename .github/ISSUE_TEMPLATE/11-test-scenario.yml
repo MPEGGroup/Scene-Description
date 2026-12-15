@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+name: Test scenario
+description: Propose a test scenario for an extension (template of WG 3 N1771 clause 2.3).
+title: '[Test scenario] '
+labels:
+- form:test-scenario
+- type:test-scenario
+body:
+- type: markdown
+  attributes:
+    value: 'Status: PROPOSED procedure ([docs/part24.md](../blob/main/docs/part24.md)). A new scenario is agreed through an input contribution to an MPEG meeting (WG 3 N1771 clause 2.2); this issue prepares and tracks it. Agreed scenarios and assets are kept in MPEG GitLab, not here.
+
+
+      **This repository is public.** Post only information that is eligible for publication ([docs/publication.md](../blob/main/docs/publication.md)). Do not attach restricted assets; link to their MPEG GitLab location or describe them.'
+- type: checkboxes
+  id: publication
+  attributes:
+    label: Publication eligibility
+    options:
+    - label: This issue contains only information that is eligible for publication.
+      required: true
+- type: input
+  id: title
+  attributes:
+    label: Title
+    description: A short, descriptive title.
+  validations:
+    required: true
+- type: input
+  id: extension
+  attributes:
+    label: Extension identifier(s)
+    description: Exactly as in the ISO/IEC text, including case. List dependencies on other extensions.
+    placeholder: MPEG_
+  validations:
+    required: true
+- type: textarea
+  id: description
+  attributes:
+    label: Description
+    description: The basic use case and how it relates to the MPEG-I requirements and use cases.
+  validations:
+    required: true
+- type: textarea
+  id: assets
+  attributes:
+    label: Required test assets
+    description: 3D scene, real-time media (2D/3D), other material; references to existing assets (for example conferenceroom, bbb.mp4).
+  validations:
+    required: true
+- type: textarea
+  id: current_support
+  attributes:
+    label: Current support
+    description: How glTF 2.0 can be used today and which gaps or inefficiencies the scenario addresses.
+  validations:
+    required: true
+- type: textarea
+  id: criteria
+  attributes:
+    label: Criteria
+    description: User-experience criteria and the criteria for passing the test scenario (expected behaviour).
+  validations:
+    required: true
+- type: input
+  id: contribution
+  attributes:
+    label: MPEG input contribution
+    description: Document number (m-number), if already registered.
+  validations:
+    required: false

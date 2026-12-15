@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+#
+# Validation on every pull request and on pushes to main
+# (docs/automation.md#workflows). Runs the reusable checks read-only.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-checks.yml
+    with:
+      # baseline: PR base, or the previous main commit on push; empty on manual runs
+      base: ${{ github.event.pull_request.base.sha || github.event.before || '' }}

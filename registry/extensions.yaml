@@ -1,0 +1,4312 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+#
+# PROPOSED operational register of MPEG glTF extensions. Schema: registry/schema/extensions.schema.json
+# Generated tables: tools/registry_report.py. Do not edit generated files under docs/status/.
+# PUBLIC register: every entry is eligible for publication (field 'publication', docs/publication.md).
+# Entries and field values that are not eligible are kept in the restricted record; their ids are never reused.
+registry_version: 0.3-proposed
+model: One entry of entry_kind 'extension' per normative extension identifier (ISO/IEC 23090-14 Table 2 and its amendments).
+  Entries of entry_kind 'update' describe later normative revisions of an identifier submitted as separate update pull requests.
+  feature_group is a non-normative label (e.g. MPEG_interactivity); submission_package records the staging branch and legacy
+  pull requests, which several entries may share.
+generated_from:
+- WG 3 internal tracking list (not public)
+- KhronosGroup/glTF@5fee798
+- KhronosGroup/glTF-Community@98d8fc9
+- MPEGGroup/glTF rel/* and dev/* branches
+- WG03 N1835, N1891, m78838
+baselines:
+  khronos_gltf: 5fee79829eb718a9a62c5913de82ef0b02f81f05
+  gltf_community: 98d8fc97a954d996a77108da018e37db81ccf1bb
+retired_ids:
+- id: 19
+  reason: was 'Update to MPEG_interactivity' (Amd 1); merged into consolidated entries 12 (MPEG_scene_interactivity) and 25
+    (MPEG_node_interactivity)
+  replaced_by:
+  - 12
+  - 25
+- id: 20
+  reason: was 'Update to MPEG_anchor' (Amd 1); merged into consolidated entry 9 (MPEG_anchor)
+  replaced_by:
+  - 9
+extensions:
+- id: 0
+  name: MPEG_accessor_timed
+  identifier: MPEG_accessor_timed
+  entry_kind: extension
+  feature_group: null
+  edition: '1'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025
+    stage: published (in 2nd edition)
+    stage_basis: ISO project pages 80900/90191 read via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 5.2.2, Tables 7-8
+  coordinator: null
+  source:
+    repo: KhronosGroup/glTF
+    ref: main
+    commit: 5fee79829eb718a9a62c5913de82ef0b02f81f05
+    path: extensions/2.0/Vendor/MPEG_accessor_timed
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: extensions/2.0/Vendor/MPEG_accessor_timed
+    pr: 2203
+    pr_state: merged
+    disposition: replace folder by link after community merge (Khronos step 7)
+  registration_status: submitted
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: 2022 ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: https://standards.iso.org/iso-iec/23090/-24/ (public ISO/IEC 23090-24 assets)
+    reference_software: ISO/IEC 23090-24 reference software (standards.iso.org)
+    validator: null
+  open_issues:
+  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+  verification:
+    source: verified
+    iso: verified
+    dependencies: verified
+    coordinator: unresolved
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - MPEGGroup/Scene-Description@main identical schemas, README differ only in schema link paths (2026-12-10)
+  - 'KhronosGroup/glTF PRs #2203, #2267'
+  last_verified: '2026-12-13'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_accessor_timed
+    pr: 14
+  submission_package:
+    id: edition1-migration
+    staging_branch: mpeg/edition1-migration
+    staging_commit: ae0b8c9
+    staged_path: extensions/MPEG/MPEG_accessor_timed
+    legacy_prs:
+    - 2203
+    batch: edition1-migration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: 'Marks an accessor as timed: the data it reads from a circular buffer can change over time.'
+    source: MPEG_accessor_timed README (public)
+  lifecycle:
+    stage: khronos-submitted
+    blocked: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: submitted
+    implementation: available
+    conformance: published
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_accessor_timed/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: true
+        evidence: license/cla status SUCCESS on KhronosGroup/glTF-Community#14 (cla-assistant, account mpeg-systems), 2026-12-12
+      package_validated:
+        done: true
+        evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
+      community_pr_recorded:
+        done: true
+        evidence: register:community.pr = 14
+      review_tracking:
+        done: true
+        evidence: register:lifecycle.submission (review state, requested changes, ISO/IEC effect, next action)
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2023, carried in ISO/IEC 23090-14:2025
+      date: null
+    - gate: submission-gate
+      record: 'Basis: WG 3 N1891 (MPEG 156, 2026-10-23) approves submission of the MPEG extensions under the Khronos Community
+        Hosting CLA. Submitted by the official account as https://github.com/KhronosGroup/glTF-Community/pull/14 on 2026-12-12.
+        No per-action approval record under docs/submission-approval-gate.md section 4 is referenced.'
+      date: '2026-10-23'
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_accessor_timed present
+        (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2203 merged_at=2023-02-28T19:53:54Z, reviews=30, created_at=2022-09-20T09:57:39Z (GitHub API pulls/2203)
+      - KhronosGroup/glTF#2267 merged_at=2023-03-14T10:16:09Z, reviews=1, created_at=2023-03-14T09:00:37Z (GitHub API pulls/2267)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF-Community#11 merged_at=2026-12-11T17:59:42Z, merge commit 35df6ba (GitHub API pulls/11, 2026-12-13)
+      - 'KhronosGroup/glTF-Community#14 open, created 2026-12-12T05:03:43Z by mpeg-systems, head 8f5d0ff (commits 13c7ac0, 8f5d0ff),
+        base 8f890b6, 37 files; no review and no review request; checks Prefix registrations, reuse-compliance-check, Code style
+        and file formatting: success; license/cla: success (GitHub API pulls/14, 2026-12-13)'
+      implementation:
+      - register:entry fields (iso, publication)
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      conformance:
+      - register:conformance.test_assets
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'https://standards.iso.org/iso-iec/23090/-24/ed-1/en/ directory listing (HTTP 200): ISO_IEC_23090-24 _assets-main.zip,
+        ISO_IEC_23090-24_carriage-1.0.zip'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - 'khronos-submitted: https://github.com/KhronosGroup/glTF-Community/pull/14 open under Khronos review (GitHub API, 2026-12-13)'
+      blocked:
+      - 'prefix registration dependency resolved: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)'
+    submission:
+      pr_url: https://github.com/KhronosGroup/glTF-Community/pull/14
+      submitted: '2026-12-12'
+      submitter: mpeg-systems
+      khronos_reviewer: null
+      review_state: awaiting-review
+      requested_changes: 'Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693):
+        a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory
+        its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797'
+      iso_effect: 'none: licensing metadata only; no specification or schema file changes'
+      next_action: await further Khronos review of KhronosGroup/glTF-Community#14; no MPEG action pending
+      cla:
+        status: accepted
+        account: mpeg-systems
+        date: '2026-12-12'
+        basis: license/cla status check on KhronosGroup/glTF-Community#14
+- id: 1
+  name: MPEG_animation_timing
+  identifier: MPEG_animation_timing
+  entry_kind: extension
+  feature_group: null
+  edition: '1'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025
+    stage: published (in 2nd edition)
+    stage_basis: ISO project pages 80900/90191 read via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 5.5.2, Table 20
+  coordinator: null
+  source:
+    repo: KhronosGroup/glTF
+    ref: main
+    commit: 5fee79829eb718a9a62c5913de82ef0b02f81f05
+    path: extensions/2.0/Vendor/MPEG_animation_timing
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: extensions/2.0/Vendor/MPEG_animation_timing
+    pr: 2203
+    pr_state: merged
+    disposition: replace folder by link after community merge (Khronos step 7)
+  registration_status: submitted
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - MPEG_accessor_timed
+  - MPEG_buffer_circular
+  - MPEG_media
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: 2022 ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: https://standards.iso.org/iso-iec/23090/-24/ (public ISO/IEC 23090-24 assets)
+    reference_software: ISO/IEC 23090-24 reference software (standards.iso.org)
+    validator: null
+  open_issues:
+  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+  verification:
+    source: verified
+    iso: verified
+    dependencies: verified
+    coordinator: unresolved
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - MPEGGroup/Scene-Description@main identical schemas, README differ only in schema link paths (2026-12-10)
+  - 'KhronosGroup/glTF PRs #2203, #2267'
+  last_verified: '2026-12-13'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_animation_timing
+    pr: 14
+  submission_package:
+    id: edition1-migration
+    staging_branch: mpeg/edition1-migration
+    staging_commit: ae0b8c9
+    staged_path: extensions/MPEG/MPEG_animation_timing
+    legacy_prs:
+    - 2203
+    batch: edition1-migration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Aligns glTF animations with media timelines so that animations and media can be controlled together.
+    source: MPEG_animation_timing README (public)
+  lifecycle:
+    stage: khronos-submitted
+    blocked: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: submitted
+    implementation: available
+    conformance: published
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_animation_timing/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: true
+        evidence: license/cla status SUCCESS on KhronosGroup/glTF-Community#14 (cla-assistant, account mpeg-systems), 2026-12-12
+      package_validated:
+        done: true
+        evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
+      community_pr_recorded:
+        done: true
+        evidence: register:community.pr = 14
+      review_tracking:
+        done: true
+        evidence: register:lifecycle.submission (review state, requested changes, ISO/IEC effect, next action)
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2023, carried in ISO/IEC 23090-14:2025
+      date: null
+    - gate: submission-gate
+      record: 'Basis: WG 3 N1891 (MPEG 156, 2026-10-23) approves submission of the MPEG extensions under the Khronos Community
+        Hosting CLA. Submitted by the official account as https://github.com/KhronosGroup/glTF-Community/pull/14 on 2026-12-12.
+        No per-action approval record under docs/submission-approval-gate.md section 4 is referenced.'
+      date: '2026-10-23'
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_animation_timing present
+        (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2203 merged_at=2023-02-28T19:53:54Z, reviews=30, created_at=2022-09-20T09:57:39Z (GitHub API pulls/2203)
+      - KhronosGroup/glTF#2267 merged_at=2023-03-14T10:16:09Z, reviews=1, created_at=2023-03-14T09:00:37Z (GitHub API pulls/2267)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF-Community#11 merged_at=2026-12-11T17:59:42Z, merge commit 35df6ba (GitHub API pulls/11, 2026-12-13)
+      - 'KhronosGroup/glTF-Community#14 open, created 2026-12-12T05:03:43Z by mpeg-systems, head 8f5d0ff (commits 13c7ac0, 8f5d0ff),
+        base 8f890b6, 37 files; no review and no review request; checks Prefix registrations, reuse-compliance-check, Code style
+        and file formatting: success; license/cla: success (GitHub API pulls/14, 2026-12-13)'
+      implementation:
+      - register:entry fields (iso, publication)
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      conformance:
+      - register:conformance.test_assets
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'https://standards.iso.org/iso-iec/23090/-24/ed-1/en/ directory listing (HTTP 200): ISO_IEC_23090-24 _assets-main.zip,
+        ISO_IEC_23090-24_carriage-1.0.zip'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - 'khronos-submitted: https://github.com/KhronosGroup/glTF-Community/pull/14 open under Khronos review (GitHub API, 2026-12-13)'
+      blocked:
+      - 'prefix registration dependency resolved: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)'
+    submission:
+      pr_url: https://github.com/KhronosGroup/glTF-Community/pull/14
+      submitted: '2026-12-12'
+      submitter: mpeg-systems
+      khronos_reviewer: null
+      review_state: awaiting-review
+      requested_changes: 'Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693):
+        a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory
+        its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797'
+      iso_effect: 'none: licensing metadata only; no specification or schema file changes'
+      next_action: await further Khronos review of KhronosGroup/glTF-Community#14; no MPEG action pending
+      cla:
+        status: accepted
+        account: mpeg-systems
+        date: '2026-12-12'
+        basis: license/cla status check on KhronosGroup/glTF-Community#14
+- id: 2
+  name: MPEG_audio_spatial
+  identifier: MPEG_audio_spatial
+  entry_kind: extension
+  feature_group: null
+  edition: '1'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025
+    stage: published (in 2nd edition)
+    stage_basis: ISO project pages 80900/90191 read via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 5.4.1, Tables 13-18
+  coordinator: null
+  source:
+    repo: KhronosGroup/glTF
+    ref: main
+    commit: 5fee79829eb718a9a62c5913de82ef0b02f81f05
+    path: extensions/2.0/Vendor/MPEG_audio_spatial
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: extensions/2.0/Vendor/MPEG_audio_spatial
+    pr: 2203
+    pr_state: merged
+    disposition: replace folder by link after community merge (Khronos step 7)
+  registration_status: submitted
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - MPEG_accessor_timed
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: 2022 ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: https://standards.iso.org/iso-iec/23090/-24/ (public ISO/IEC 23090-24 assets)
+    reference_software: ISO/IEC 23090-24 reference software (standards.iso.org)
+    validator: null
+  open_issues:
+  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+  - '2nd edition adds isCluster, clusterProperties, targetSampleRate: submit as a separate single-extension update after migration
+    (entry 23)'
+  verification:
+    source: verified
+    iso: verified
+    dependencies: verified
+    coordinator: historical
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - MPEGGroup/Scene-Description@main identical schemas, README differ only in schema link paths (2026-12-10)
+  - 'KhronosGroup/glTF PRs #2203, #2267'
+  last_verified: '2026-12-13'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_audio_spatial
+    pr: 14
+  submission_package:
+    id: edition1-migration
+    staging_branch: mpeg/edition1-migration
+    staging_commit: ae0b8c9
+    staged_path: extensions/MPEG/MPEG_audio_spatial
+    legacy_prs:
+    - 2203
+    batch: edition1-migration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Adds spatial audio (audio sources, reverb and listener) to the scene or to nodes.
+    source: MPEG_audio_spatial README (public)
+  lifecycle:
+    stage: khronos-submitted
+    blocked: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: submitted
+    implementation: available
+    conformance: published
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_audio_spatial/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: true
+        evidence: license/cla status SUCCESS on KhronosGroup/glTF-Community#14 (cla-assistant, account mpeg-systems), 2026-12-12
+      package_validated:
+        done: true
+        evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
+      community_pr_recorded:
+        done: true
+        evidence: register:community.pr = 14
+      review_tracking:
+        done: true
+        evidence: register:lifecycle.submission (review state, requested changes, ISO/IEC effect, next action)
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2023, carried in ISO/IEC 23090-14:2025
+      date: null
+    - gate: submission-gate
+      record: 'Basis: WG 3 N1891 (MPEG 156, 2026-10-23) approves submission of the MPEG extensions under the Khronos Community
+        Hosting CLA. Submitted by the official account as https://github.com/KhronosGroup/glTF-Community/pull/14 on 2026-12-12.
+        No per-action approval record under docs/submission-approval-gate.md section 4 is referenced.'
+      date: '2026-10-23'
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_audio_spatial present
+        (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2203 merged_at=2023-02-28T19:53:54Z, reviews=30, created_at=2022-09-20T09:57:39Z (GitHub API pulls/2203)
+      - KhronosGroup/glTF#2267 merged_at=2023-03-14T10:16:09Z, reviews=1, created_at=2023-03-14T09:00:37Z (GitHub API pulls/2267)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF-Community#11 merged_at=2026-12-11T17:59:42Z, merge commit 35df6ba (GitHub API pulls/11, 2026-12-13)
+      - 'KhronosGroup/glTF-Community#14 open, created 2026-12-12T05:03:43Z by mpeg-systems, head 8f5d0ff (commits 13c7ac0, 8f5d0ff),
+        base 8f890b6, 37 files; no review and no review request; checks Prefix registrations, reuse-compliance-check, Code style
+        and file formatting: success; license/cla: success (GitHub API pulls/14, 2026-12-13)'
+      implementation:
+      - register:entry fields (iso, publication)
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      conformance:
+      - register:conformance.test_assets
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'https://standards.iso.org/iso-iec/23090/-24/ed-1/en/ directory listing (HTTP 200): ISO_IEC_23090-24 _assets-main.zip,
+        ISO_IEC_23090-24_carriage-1.0.zip'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - 'khronos-submitted: https://github.com/KhronosGroup/glTF-Community/pull/14 open under Khronos review (GitHub API, 2026-12-13)'
+      blocked:
+      - 'prefix registration dependency resolved: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)'
+    submission:
+      pr_url: https://github.com/KhronosGroup/glTF-Community/pull/14
+      submitted: '2026-12-12'
+      submitter: mpeg-systems
+      khronos_reviewer: null
+      review_state: awaiting-review
+      requested_changes: 'Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693):
+        a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory
+        its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797'
+      iso_effect: 'none: licensing metadata only; no specification or schema file changes'
+      next_action: await further Khronos review of KhronosGroup/glTF-Community#14; no MPEG action pending
+      cla:
+        status: accepted
+        account: mpeg-systems
+        date: '2026-12-12'
+        basis: license/cla status check on KhronosGroup/glTF-Community#14
+- id: 3
+  name: MPEG_buffer_circular
+  identifier: MPEG_buffer_circular
+  entry_kind: extension
+  feature_group: null
+  edition: '1'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025
+    stage: published (in 2nd edition)
+    stage_basis: ISO project pages 80900/90191 read via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 5.2.3, Table 9
+  coordinator: null
+  source:
+    repo: KhronosGroup/glTF
+    ref: main
+    commit: 5fee79829eb718a9a62c5913de82ef0b02f81f05
+    path: extensions/2.0/Vendor/MPEG_buffer_circular
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: extensions/2.0/Vendor/MPEG_buffer_circular
+    pr: 2203
+    pr_state: merged
+    disposition: replace folder by link after community merge (Khronos step 7)
+  registration_status: submitted
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - MPEG_media
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: 2022 ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: https://standards.iso.org/iso-iec/23090/-24/ (public ISO/IEC 23090-24 assets)
+    reference_software: ISO/IEC 23090-24 reference software (standards.iso.org)
+    validator: null
+  open_issues:
+  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+  verification:
+    source: verified
+    iso: verified
+    dependencies: verified
+    coordinator: historical
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - MPEGGroup/Scene-Description@main identical schemas, README differ only in schema link paths (2026-12-10)
+  - 'KhronosGroup/glTF PRs #2203, #2267'
+  last_verified: '2026-12-13'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_buffer_circular
+    pr: 14
+  submission_package:
+    id: edition1-migration
+    staging_branch: mpeg/edition1-migration
+    staging_commit: ae0b8c9
+    staged_path: extensions/MPEG/MPEG_buffer_circular
+    legacy_prs:
+    - 2203
+    batch: edition1-migration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Describes a buffer as a circular buffer that is filled with timed data at run time.
+    source: MPEG_buffer_circular README and schema (public)
+  lifecycle:
+    stage: khronos-submitted
+    blocked: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: submitted
+    implementation: available
+    conformance: published
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_buffer_circular/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: true
+        evidence: license/cla status SUCCESS on KhronosGroup/glTF-Community#14 (cla-assistant, account mpeg-systems), 2026-12-12
+      package_validated:
+        done: true
+        evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
+      community_pr_recorded:
+        done: true
+        evidence: register:community.pr = 14
+      review_tracking:
+        done: true
+        evidence: register:lifecycle.submission (review state, requested changes, ISO/IEC effect, next action)
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2023, carried in ISO/IEC 23090-14:2025
+      date: null
+    - gate: submission-gate
+      record: 'Basis: WG 3 N1891 (MPEG 156, 2026-10-23) approves submission of the MPEG extensions under the Khronos Community
+        Hosting CLA. Submitted by the official account as https://github.com/KhronosGroup/glTF-Community/pull/14 on 2026-12-12.
+        No per-action approval record under docs/submission-approval-gate.md section 4 is referenced.'
+      date: '2026-10-23'
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_buffer_circular present
+        (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2203 merged_at=2023-02-28T19:53:54Z, reviews=30, created_at=2022-09-20T09:57:39Z (GitHub API pulls/2203)
+      - KhronosGroup/glTF#2267 merged_at=2023-03-14T10:16:09Z, reviews=1, created_at=2023-03-14T09:00:37Z (GitHub API pulls/2267)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF-Community#11 merged_at=2026-12-11T17:59:42Z, merge commit 35df6ba (GitHub API pulls/11, 2026-12-13)
+      - 'KhronosGroup/glTF-Community#14 open, created 2026-12-12T05:03:43Z by mpeg-systems, head 8f5d0ff (commits 13c7ac0, 8f5d0ff),
+        base 8f890b6, 37 files; no review and no review request; checks Prefix registrations, reuse-compliance-check, Code style
+        and file formatting: success; license/cla: success (GitHub API pulls/14, 2026-12-13)'
+      implementation:
+      - register:entry fields (iso, publication)
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      conformance:
+      - register:conformance.test_assets
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'https://standards.iso.org/iso-iec/23090/-24/ed-1/en/ directory listing (HTTP 200): ISO_IEC_23090-24 _assets-main.zip,
+        ISO_IEC_23090-24_carriage-1.0.zip'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - 'khronos-submitted: https://github.com/KhronosGroup/glTF-Community/pull/14 open under Khronos review (GitHub API, 2026-12-13)'
+      blocked:
+      - 'prefix registration dependency resolved: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)'
+    submission:
+      pr_url: https://github.com/KhronosGroup/glTF-Community/pull/14
+      submitted: '2026-12-12'
+      submitter: mpeg-systems
+      khronos_reviewer: null
+      review_state: awaiting-review
+      requested_changes: 'Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693):
+        a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory
+        its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797'
+      iso_effect: 'none: licensing metadata only; no specification or schema file changes'
+      next_action: await further Khronos review of KhronosGroup/glTF-Community#14; no MPEG action pending
+      cla:
+        status: accepted
+        account: mpeg-systems
+        date: '2026-12-12'
+        basis: license/cla status check on KhronosGroup/glTF-Community#14
+- id: 4
+  name: MPEG_media
+  identifier: MPEG_media
+  entry_kind: extension
+  feature_group: null
+  edition: '1'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025
+    stage: published (in 2nd edition)
+    stage_basis: ISO project pages 80900/90191 read via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 5.2.1, Tables 3-6
+  coordinator: null
+  source:
+    repo: KhronosGroup/glTF
+    ref: main
+    commit: 5fee79829eb718a9a62c5913de82ef0b02f81f05
+    path: extensions/2.0/Vendor/MPEG_media
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: extensions/2.0/Vendor/MPEG_media
+    pr: 2203
+    pr_state: merged
+    disposition: replace folder by link after community merge (Khronos step 7)
+  registration_status: submitted
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: 2022 ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: https://standards.iso.org/iso-iec/23090/-24/ (public ISO/IEC 23090-24 assets)
+    reference_software: ISO/IEC 23090-24 reference software (standards.iso.org)
+    validator: null
+  open_issues:
+  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+  - 'ed.1 schema requires oneOf startTime/autoplay; ed.2 makes both optional: separate single-extension update (entry 24)'
+  verification:
+    source: verified
+    iso: verified
+    dependencies: verified
+    coordinator: historical
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - MPEGGroup/Scene-Description@main identical schemas, README differ only in schema link paths (2026-12-10)
+  - 'KhronosGroup/glTF PRs #2203, #2267'
+  last_verified: '2026-12-13'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_media
+    pr: 14
+  submission_package:
+    id: edition1-migration
+    staging_branch: mpeg/edition1-migration
+    staging_commit: ae0b8c9
+    staged_path: extensions/MPEG/MPEG_media
+    legacy_prs:
+    - 2203
+    batch: edition1-migration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Lists the media items, alternatives and tracks that other MPEG extensions reference.
+    source: MPEG_media README (public)
+  lifecycle:
+    stage: khronos-submitted
+    blocked: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: submitted
+    implementation: available
+    conformance: published
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_media/ (README, schema); status, test assets and limitations recorded
+          in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: true
+        evidence: license/cla status SUCCESS on KhronosGroup/glTF-Community#14 (cla-assistant, account mpeg-systems), 2026-12-12
+      package_validated:
+        done: true
+        evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
+      community_pr_recorded:
+        done: true
+        evidence: register:community.pr = 14
+      review_tracking:
+        done: true
+        evidence: register:lifecycle.submission (review state, requested changes, ISO/IEC effect, next action)
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2023, carried in ISO/IEC 23090-14:2025
+      date: null
+    - gate: submission-gate
+      record: 'Basis: WG 3 N1891 (MPEG 156, 2026-10-23) approves submission of the MPEG extensions under the Khronos Community
+        Hosting CLA. Submitted by the official account as https://github.com/KhronosGroup/glTF-Community/pull/14 on 2026-12-12.
+        No per-action approval record under docs/submission-approval-gate.md section 4 is referenced.'
+      date: '2026-10-23'
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_media present (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2203 merged_at=2023-02-28T19:53:54Z, reviews=30, created_at=2022-09-20T09:57:39Z (GitHub API pulls/2203)
+      - KhronosGroup/glTF#2267 merged_at=2023-03-14T10:16:09Z, reviews=1, created_at=2023-03-14T09:00:37Z (GitHub API pulls/2267)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF-Community#11 merged_at=2026-12-11T17:59:42Z, merge commit 35df6ba (GitHub API pulls/11, 2026-12-13)
+      - 'KhronosGroup/glTF-Community#14 open, created 2026-12-12T05:03:43Z by mpeg-systems, head 8f5d0ff (commits 13c7ac0, 8f5d0ff),
+        base 8f890b6, 37 files; no review and no review request; checks Prefix registrations, reuse-compliance-check, Code style
+        and file formatting: success; license/cla: success (GitHub API pulls/14, 2026-12-13)'
+      implementation:
+      - register:entry fields (iso, publication)
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      conformance:
+      - register:conformance.test_assets
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'https://standards.iso.org/iso-iec/23090/-24/ed-1/en/ directory listing (HTTP 200): ISO_IEC_23090-24 _assets-main.zip,
+        ISO_IEC_23090-24_carriage-1.0.zip'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - 'khronos-submitted: https://github.com/KhronosGroup/glTF-Community/pull/14 open under Khronos review (GitHub API, 2026-12-13)'
+      blocked:
+      - 'prefix registration dependency resolved: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)'
+    submission:
+      pr_url: https://github.com/KhronosGroup/glTF-Community/pull/14
+      submitted: '2026-12-12'
+      submitter: mpeg-systems
+      khronos_reviewer: null
+      review_state: awaiting-review
+      requested_changes: 'Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693):
+        a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory
+        its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797'
+      iso_effect: 'none: licensing metadata only; no specification or schema file changes'
+      next_action: await further Khronos review of KhronosGroup/glTF-Community#14; no MPEG action pending
+      cla:
+        status: accepted
+        account: mpeg-systems
+        date: '2026-12-12'
+        basis: license/cla status check on KhronosGroup/glTF-Community#14
+- id: 5
+  name: MPEG_mesh_linking
+  identifier: MPEG_mesh_linking
+  entry_kind: extension
+  feature_group: null
+  edition: '1'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025
+    stage: published (in 2nd edition)
+    stage_basis: ISO project pages 80900/90191 read via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 5.3.2, Table 12
+  coordinator: null
+  source:
+    repo: KhronosGroup/glTF
+    ref: main
+    commit: 5fee79829eb718a9a62c5913de82ef0b02f81f05
+    path: extensions/2.0/Vendor/MPEG_mesh_linking
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: extensions/2.0/Vendor/MPEG_mesh_linking
+    pr: 2203
+    pr_state: merged
+    disposition: replace folder by link after community merge (Khronos step 7)
+  registration_status: submitted
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: 2022 ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: https://standards.iso.org/iso-iec/23090/-24/ (public ISO/IEC 23090-24 assets)
+    reference_software: ISO/IEC 23090-24 reference software (standards.iso.org)
+    validator: null
+  open_issues:
+  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+  verification:
+    source: verified
+    iso: verified
+    dependencies: verified
+    coordinator: unresolved
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - MPEGGroup/Scene-Description@main identical schemas, README differ only in schema link paths (2026-12-10)
+  - 'KhronosGroup/glTF PRs #2203, #2267'
+  last_verified: '2026-12-13'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_mesh_linking
+    pr: 14
+  submission_package:
+    id: edition1-migration
+    staging_branch: mpeg/edition1-migration
+    staging_commit: ae0b8c9
+    staged_path: extensions/MPEG/MPEG_mesh_linking
+    legacy_prs:
+    - 2203
+    batch: edition1-migration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Links a dependent mesh to a shadow mesh so that it can be transformed and animated through it.
+    source: MPEG_mesh_linking README (public)
+  lifecycle:
+    stage: khronos-submitted
+    blocked: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: submitted
+    implementation: available
+    conformance: published
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_mesh_linking/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: true
+        evidence: license/cla status SUCCESS on KhronosGroup/glTF-Community#14 (cla-assistant, account mpeg-systems), 2026-12-12
+      package_validated:
+        done: true
+        evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
+      community_pr_recorded:
+        done: true
+        evidence: register:community.pr = 14
+      review_tracking:
+        done: true
+        evidence: register:lifecycle.submission (review state, requested changes, ISO/IEC effect, next action)
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2023, carried in ISO/IEC 23090-14:2025
+      date: null
+    - gate: submission-gate
+      record: 'Basis: WG 3 N1891 (MPEG 156, 2026-10-23) approves submission of the MPEG extensions under the Khronos Community
+        Hosting CLA. Submitted by the official account as https://github.com/KhronosGroup/glTF-Community/pull/14 on 2026-12-12.
+        No per-action approval record under docs/submission-approval-gate.md section 4 is referenced.'
+      date: '2026-10-23'
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_mesh_linking present
+        (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2203 merged_at=2023-02-28T19:53:54Z, reviews=30, created_at=2022-09-20T09:57:39Z (GitHub API pulls/2203)
+      - KhronosGroup/glTF#2267 merged_at=2023-03-14T10:16:09Z, reviews=1, created_at=2023-03-14T09:00:37Z (GitHub API pulls/2267)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF-Community#11 merged_at=2026-12-11T17:59:42Z, merge commit 35df6ba (GitHub API pulls/11, 2026-12-13)
+      - 'KhronosGroup/glTF-Community#14 open, created 2026-12-12T05:03:43Z by mpeg-systems, head 8f5d0ff (commits 13c7ac0, 8f5d0ff),
+        base 8f890b6, 37 files; no review and no review request; checks Prefix registrations, reuse-compliance-check, Code style
+        and file formatting: success; license/cla: success (GitHub API pulls/14, 2026-12-13)'
+      implementation:
+      - register:entry fields (iso, publication)
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      conformance:
+      - register:conformance.test_assets
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'https://standards.iso.org/iso-iec/23090/-24/ed-1/en/ directory listing (HTTP 200): ISO_IEC_23090-24 _assets-main.zip,
+        ISO_IEC_23090-24_carriage-1.0.zip'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - 'khronos-submitted: https://github.com/KhronosGroup/glTF-Community/pull/14 open under Khronos review (GitHub API, 2026-12-13)'
+      blocked:
+      - 'prefix registration dependency resolved: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)'
+    submission:
+      pr_url: https://github.com/KhronosGroup/glTF-Community/pull/14
+      submitted: '2026-12-12'
+      submitter: mpeg-systems
+      khronos_reviewer: null
+      review_state: awaiting-review
+      requested_changes: 'Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693):
+        a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory
+        its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797'
+      iso_effect: 'none: licensing metadata only; no specification or schema file changes'
+      next_action: await further Khronos review of KhronosGroup/glTF-Community#14; no MPEG action pending
+      cla:
+        status: accepted
+        account: mpeg-systems
+        date: '2026-12-12'
+        basis: license/cla status check on KhronosGroup/glTF-Community#14
+- id: 6
+  name: MPEG_scene_dynamic
+  identifier: MPEG_scene_dynamic
+  entry_kind: extension
+  feature_group: null
+  edition: '1'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025
+    stage: published (in 2nd edition)
+    stage_basis: ISO project pages 80900/90191 read via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 5.2.4, Table 10
+  coordinator: null
+  source:
+    repo: KhronosGroup/glTF
+    ref: main
+    commit: 5fee79829eb718a9a62c5913de82ef0b02f81f05
+    path: extensions/2.0/Vendor/MPEG_scene_dynamic
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: extensions/2.0/Vendor/MPEG_scene_dynamic
+    pr: 2203
+    pr_state: merged
+    disposition: replace folder by link after community merge (Khronos step 7)
+  registration_status: submitted
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - MPEG_media
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: 2022 ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: https://standards.iso.org/iso-iec/23090/-24/ (public ISO/IEC 23090-24 assets)
+    reference_software: ISO/IEC 23090-24 reference software (standards.iso.org)
+    validator: null
+  open_issues:
+  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+  verification:
+    source: verified
+    iso: verified
+    dependencies: verified
+    coordinator: unresolved
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - MPEGGroup/Scene-Description@main identical schemas, README differ only in schema link paths (2026-12-10)
+  - 'KhronosGroup/glTF PRs #2203, #2267'
+  last_verified: '2026-12-13'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_scene_dynamic
+    pr: 14
+  submission_package:
+    id: edition1-migration
+    staging_branch: mpeg/edition1-migration
+    staging_commit: ae0b8c9
+    staged_path: extensions/MPEG/MPEG_scene_dynamic
+    legacy_prs:
+    - 2203
+    batch: edition1-migration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Signals that the scene description is dynamic and can be updated during presentation.
+    source: MPEG_scene_dynamic README and schema (public)
+  lifecycle:
+    stage: khronos-submitted
+    blocked: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: submitted
+    implementation: available
+    conformance: published
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_scene_dynamic/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: true
+        evidence: license/cla status SUCCESS on KhronosGroup/glTF-Community#14 (cla-assistant, account mpeg-systems), 2026-12-12
+      package_validated:
+        done: true
+        evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
+      community_pr_recorded:
+        done: true
+        evidence: register:community.pr = 14
+      review_tracking:
+        done: true
+        evidence: register:lifecycle.submission (review state, requested changes, ISO/IEC effect, next action)
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2023, carried in ISO/IEC 23090-14:2025
+      date: null
+    - gate: submission-gate
+      record: 'Basis: WG 3 N1891 (MPEG 156, 2026-10-23) approves submission of the MPEG extensions under the Khronos Community
+        Hosting CLA. Submitted by the official account as https://github.com/KhronosGroup/glTF-Community/pull/14 on 2026-12-12.
+        No per-action approval record under docs/submission-approval-gate.md section 4 is referenced.'
+      date: '2026-10-23'
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_scene_dynamic present
+        (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2203 merged_at=2023-02-28T19:53:54Z, reviews=30, created_at=2022-09-20T09:57:39Z (GitHub API pulls/2203)
+      - KhronosGroup/glTF#2267 merged_at=2023-03-14T10:16:09Z, reviews=1, created_at=2023-03-14T09:00:37Z (GitHub API pulls/2267)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF-Community#11 merged_at=2026-12-11T17:59:42Z, merge commit 35df6ba (GitHub API pulls/11, 2026-12-13)
+      - 'KhronosGroup/glTF-Community#14 open, created 2026-12-12T05:03:43Z by mpeg-systems, head 8f5d0ff (commits 13c7ac0, 8f5d0ff),
+        base 8f890b6, 37 files; no review and no review request; checks Prefix registrations, reuse-compliance-check, Code style
+        and file formatting: success; license/cla: success (GitHub API pulls/14, 2026-12-13)'
+      implementation:
+      - register:entry fields (iso, publication)
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      conformance:
+      - register:conformance.test_assets
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'https://standards.iso.org/iso-iec/23090/-24/ed-1/en/ directory listing (HTTP 200): ISO_IEC_23090-24 _assets-main.zip,
+        ISO_IEC_23090-24_carriage-1.0.zip'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - 'khronos-submitted: https://github.com/KhronosGroup/glTF-Community/pull/14 open under Khronos review (GitHub API, 2026-12-13)'
+      blocked:
+      - 'prefix registration dependency resolved: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)'
+    submission:
+      pr_url: https://github.com/KhronosGroup/glTF-Community/pull/14
+      submitted: '2026-12-12'
+      submitter: mpeg-systems
+      khronos_reviewer: null
+      review_state: awaiting-review
+      requested_changes: 'Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693):
+        a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory
+        its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797'
+      iso_effect: 'none: licensing metadata only; no specification or schema file changes'
+      next_action: await further Khronos review of KhronosGroup/glTF-Community#14; no MPEG action pending
+      cla:
+        status: accepted
+        account: mpeg-systems
+        date: '2026-12-12'
+        basis: license/cla status check on KhronosGroup/glTF-Community#14
+- id: 7
+  name: MPEG_texture_video
+  identifier: MPEG_texture_video
+  entry_kind: extension
+  feature_group: null
+  edition: '1'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025
+    stage: published (in 2nd edition)
+    stage_basis: ISO project pages 80900/90191 read via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 5.3.1, Table 11
+  coordinator: null
+  source:
+    repo: KhronosGroup/glTF
+    ref: main
+    commit: 5fee79829eb718a9a62c5913de82ef0b02f81f05
+    path: extensions/2.0/Vendor/MPEG_texture_video
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: extensions/2.0/Vendor/MPEG_texture_video
+    pr: 2203
+    pr_state: merged
+    disposition: replace folder by link after community merge (Khronos step 7)
+  registration_status: submitted
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - MPEG_accessor_timed
+  - MPEG_media
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: 2022 ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: https://standards.iso.org/iso-iec/23090/-24/ (public ISO/IEC 23090-24 assets)
+    reference_software: ISO/IEC 23090-24 reference software (standards.iso.org)
+    validator: null
+  open_issues:
+  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+  verification:
+    source: verified
+    iso: verified
+    dependencies: verified
+    coordinator: historical
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - MPEGGroup/Scene-Description@main identical schemas, README differ only in schema link paths (2026-12-10)
+  - 'KhronosGroup/glTF PRs #2203, #2267'
+  last_verified: '2026-12-13'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_texture_video
+    pr: 14
+  submission_package:
+    id: edition1-migration
+    staging_branch: mpeg/edition1-migration
+    staging_commit: ae0b8c9
+    staged_path: extensions/MPEG/MPEG_texture_video
+    legacy_prs:
+    - 2203
+    batch: edition1-migration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Links a texture to a media track listed in MPEG_media through a timed accessor (video texture).
+    source: MPEG_texture_video README (public)
+  lifecycle:
+    stage: khronos-submitted
+    blocked: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: submitted
+    implementation: available
+    conformance: published
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_texture_video/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: true
+        evidence: license/cla status SUCCESS on KhronosGroup/glTF-Community#14 (cla-assistant, account mpeg-systems), 2026-12-12
+      package_validated:
+        done: true
+        evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
+      community_pr_recorded:
+        done: true
+        evidence: register:community.pr = 14
+      review_tracking:
+        done: true
+        evidence: register:lifecycle.submission (review state, requested changes, ISO/IEC effect, next action)
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2023, carried in ISO/IEC 23090-14:2025
+      date: null
+    - gate: submission-gate
+      record: 'Basis: WG 3 N1891 (MPEG 156, 2026-10-23) approves submission of the MPEG extensions under the Khronos Community
+        Hosting CLA. Submitted by the official account as https://github.com/KhronosGroup/glTF-Community/pull/14 on 2026-12-12.
+        No per-action approval record under docs/submission-approval-gate.md section 4 is referenced.'
+      date: '2026-10-23'
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_texture_video present
+        (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2203 merged_at=2023-02-28T19:53:54Z, reviews=30, created_at=2022-09-20T09:57:39Z (GitHub API pulls/2203)
+      - KhronosGroup/glTF#2267 merged_at=2023-03-14T10:16:09Z, reviews=1, created_at=2023-03-14T09:00:37Z (GitHub API pulls/2267)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF-Community#11 merged_at=2026-12-11T17:59:42Z, merge commit 35df6ba (GitHub API pulls/11, 2026-12-13)
+      - 'KhronosGroup/glTF-Community#14 open, created 2026-12-12T05:03:43Z by mpeg-systems, head 8f5d0ff (commits 13c7ac0, 8f5d0ff),
+        base 8f890b6, 37 files; no review and no review request; checks Prefix registrations, reuse-compliance-check, Code style
+        and file formatting: success; license/cla: success (GitHub API pulls/14, 2026-12-13)'
+      implementation:
+      - register:entry fields (iso, publication)
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      conformance:
+      - register:conformance.test_assets
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'https://standards.iso.org/iso-iec/23090/-24/ed-1/en/ directory listing (HTTP 200): ISO_IEC_23090-24 _assets-main.zip,
+        ISO_IEC_23090-24_carriage-1.0.zip'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - 'khronos-submitted: https://github.com/KhronosGroup/glTF-Community/pull/14 open under Khronos review (GitHub API, 2026-12-13)'
+      blocked:
+      - 'prefix registration dependency resolved: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)'
+    submission:
+      pr_url: https://github.com/KhronosGroup/glTF-Community/pull/14
+      submitted: '2026-12-12'
+      submitter: mpeg-systems
+      khronos_reviewer: null
+      review_state: awaiting-review
+      requested_changes: 'Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693):
+        a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory
+        its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797'
+      iso_effect: 'none: licensing metadata only; no specification or schema file changes'
+      next_action: await further Khronos review of KhronosGroup/glTF-Community#14; no MPEG action pending
+      cla:
+        status: accepted
+        account: mpeg-systems
+        date: '2026-12-12'
+        basis: license/cla status check on KhronosGroup/glTF-Community#14
+- id: 8
+  name: MPEG_viewport_recommended
+  identifier: MPEG_viewport_recommended
+  entry_kind: extension
+  feature_group: null
+  edition: '1'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2023 (withdrawn 2025-11-07); carried in ISO/IEC 23090-14:2025
+    stage: published (in 2nd edition)
+    stage_basis: ISO project pages 80900/90191 read via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 5.5.1, Table 19
+  coordinator: null
+  source:
+    repo: KhronosGroup/glTF
+    ref: main
+    commit: 5fee79829eb718a9a62c5913de82ef0b02f81f05
+    path: extensions/2.0/Vendor/MPEG_viewport_recommended
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: extensions/2.0/Vendor/MPEG_viewport_recommended
+    pr: 2203
+    pr_state: merged
+    disposition: replace folder by link after community merge (Khronos step 7)
+  registration_status: submitted
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: 2022 ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: https://standards.iso.org/iso-iec/23090/-24/ (public ISO/IEC 23090-24 assets)
+    reference_software: ISO/IEC 23090-24 reference software (standards.iso.org)
+    validator: null
+  open_issues:
+  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+  verification:
+    source: verified
+    iso: verified
+    dependencies: verified
+    coordinator: unresolved
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - MPEGGroup/Scene-Description@main identical schemas, README differ only in schema link paths (2026-12-10)
+  - 'KhronosGroup/glTF PRs #2203, #2267'
+  last_verified: '2026-12-13'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_viewport_recommended
+    pr: 14
+  submission_package:
+    id: edition1-migration
+    staging_branch: mpeg/edition1-migration
+    staging_commit: ae0b8c9
+    staged_path: extensions/MPEG/MPEG_viewport_recommended
+    legacy_prs:
+    - 2203
+    batch: edition1-migration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Links a camera to timed recommended-viewport information.
+    source: MPEG_viewport_recommended README (public)
+  lifecycle:
+    stage: khronos-submitted
+    blocked: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: submitted
+    implementation: available
+    conformance: published
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_viewport_recommended/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: true
+        evidence: license/cla status SUCCESS on KhronosGroup/glTF-Community#14 (cla-assistant, account mpeg-systems), 2026-12-12
+      package_validated:
+        done: true
+        evidence: 'tools/mpeg_ext_validate.py (validator b32cb49) on the submitted head 8f5d0ff of KhronosGroup/glTF-Community#14:
+          238 PASS, 0 FAIL, 10 NOT RUN (9 external-link checks, not run offline, and runtime conformance), 2026-12-13; Khronos
+          CI at 8f5d0ff: reuse-compliance-check, Code style and file formatting, Prefix registrations and license/cla passed
+          (2026-12-13)'
+      community_pr_recorded:
+        done: true
+        evidence: register:community.pr = 14
+      review_tracking:
+        done: true
+        evidence: register:lifecycle.submission (review state, requested changes, ISO/IEC effect, next action)
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2023, carried in ISO/IEC 23090-14:2025
+      date: null
+    - gate: submission-gate
+      record: 'Basis: WG 3 N1891 (MPEG 156, 2026-10-23) approves submission of the MPEG extensions under the Khronos Community
+        Hosting CLA. Submitted by the official account as https://github.com/KhronosGroup/glTF-Community/pull/14 on 2026-12-12.
+        No per-action approval record under docs/submission-approval-gate.md section 4 is referenced.'
+      date: '2026-10-23'
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_viewport_recommended
+        present (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2203 merged_at=2023-02-28T19:53:54Z, reviews=30, created_at=2022-09-20T09:57:39Z (GitHub API pulls/2203)
+      - KhronosGroup/glTF#2267 merged_at=2023-03-14T10:16:09Z, reviews=1, created_at=2023-03-14T09:00:37Z (GitHub API pulls/2267)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF-Community#11 merged_at=2026-12-11T17:59:42Z, merge commit 35df6ba (GitHub API pulls/11, 2026-12-13)
+      - 'KhronosGroup/glTF-Community#14 open, created 2026-12-12T05:03:43Z by mpeg-systems, head 8f5d0ff (commits 13c7ac0, 8f5d0ff),
+        base 8f890b6, 37 files; no review and no review request; checks Prefix registrations, reuse-compliance-check, Code style
+        and file formatting: success; license/cla: success (GitHub API pulls/14, 2026-12-13)'
+      implementation:
+      - register:entry fields (iso, publication)
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      conformance:
+      - register:conformance.test_assets
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 13: ISO/IEC 23090-24 (IS text 2024-03-15) status ''Published'' (ISO
+        project 83696)'
+      - 'https://standards.iso.org/iso-iec/23090/-24/ed-1/en/ directory listing (HTTP 200): ISO_IEC_23090-24 _assets-main.zip,
+        ISO_IEC_23090-24_carriage-1.0.zip'
+      - 'evidence level: area (ISO/IEC 23090-24 edition 1 as a whole); per-extension coverage not verified'
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - 'khronos-submitted: https://github.com/KhronosGroup/glTF-Community/pull/14 open under Khronos review (GitHub API, 2026-12-13)'
+      blocked:
+      - 'prefix registration dependency resolved: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)'
+    submission:
+      pr_url: https://github.com/KhronosGroup/glTF-Community/pull/14
+      submitted: '2026-12-12'
+      submitter: mpeg-systems
+      khronos_reviewer: null
+      review_state: awaiting-review
+      requested_changes: 'Review comment of 2026-12-12 (https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7651481693):
+        a suggestion, with two options, to keep the repository-level REUSE.toml unchanged and give each extension directory
+        its own REUSE.toml. Followed in 8f5d0ff (pushed 2026-12-13, all checks pass); reply https://github.com/KhronosGroup/glTF-Community/pull/14#issuecomment-7673032797'
+      iso_effect: 'none: licensing metadata only; no specification or schema file changes'
+      next_action: await further Khronos review of KhronosGroup/glTF-Community#14; no MPEG action pending
+      cla:
+        status: accepted
+        account: mpeg-systems
+        date: '2026-12-12'
+        basis: license/cla status check on KhronosGroup/glTF-Community#14
+- id: 9
+  name: MPEG_anchor
+  identifier: MPEG_anchor
+  entry_kind: extension
+  feature_group: null
+  edition: '2.1'
+  amendment: ed.2 + Amd 1 (consolidated)
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)
+    stage: 60.00 under publication since 2026-11-18 (ISO 90213)
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 8.1, Tables 27-31; A.11 (amendment pointers withheld until publication)
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_anchor
+    commit: be5a603509133b89c1a503fbd77e817555708efc
+    path: extensions/2.0/Vendor/MPEG_anchor
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2575
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - MPEG_lights_texture_based
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - ed.2 state is not submitted separately; the package carries the consolidated ed.2 + Amd 1 text
+  - '$ref case mismatch MPEG_recommendedSpatialComputingConfig vs lowercase file names (#2575): corrected on fix branch (class
+    A, 5 refs)'
+  - schema MPEG_anchor.anchor.schema.json (#2575) describes property light as referring to non-existent MPEG_lights_video_based;
+    ed.2 Table 28 says MPEG_lights_texture_based
+  - schema files MPEG_recommendedspatialcomputingconfig.* do not carry the extension name (property schemas)
+  - '#2501 closed duplicate; #2276 (2023 draft) open and superseded'
+  - 'trackable schema: type 6 requires geoCoordinate but the property is coordinate; ed.2 Table 29 names it coordinates (WG
+    3 decision needed)'
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: historical
+    clauses: verified
+    identifier: verified
+  provenance:
+  - migration/packages/pr-2575/ (manifest + changes)
+  - migration/packages/fix-2575/ (class A/B corrections; combined manifest + changes)
+  last_verified: '2026-12-10'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_anchor
+    pr: null
+  submission_package:
+    id: pkg-2575-anchor
+    staging_branch: mpeg/fix-2575-anchor
+    staging_commit: 28d81a08c3360411e80ba22dc2440a4fa4ab9b56
+    staged_path: extensions/MPEG/MPEG_anchor
+    legacy_prs:
+    - 2575
+    batch: pkg-2575-anchor
+    baseline_branch: mpeg/pkg-2575-anchor
+    baseline_commit: dbafe08e50020d2dc52d4ee1f001e9805ab998e9
+    proposal_branches:
+    - branch: mpeg/proposal-2575-anchor-filenames
+      commit: 3d5a2eb04dfa0d198f6fb99d601e9dc0492b87e0
+      decision: option 2 (rename) vs option 1 (keep ISO names + documented exception)
+  decisions_pending:
+  - coordinate/coordinates/geoCoordinate
+  - schema file names
+  - dependency declaration
+  - alignment with Amd 1 (details withheld until publication)
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: ISO/IEC 23090-14:2025/Amd 1 (ISO stage 60.00, not yet published)
+    withheld:
+    - decisions_pending
+    - iso.clauses
+    release_condition: ISO publication of Amd 1 (stage 60.60) or WG 3 authorisation
+  summary:
+    text: Anchors nodes or the scene to trackables in the real world for augmented reality.
+    source: MPEG_anchor README (public)
+  lifecycle:
+    stage: published
+    blocked:
+      reason_class: decision-pending
+      refs:
+      - coordinate/coordinates/geoCoordinate
+      - schema file names
+      - dependency declaration
+      - alignment with Amd 1 (details withheld until publication)
+      since: null
+    mpeg_approval: fdis
+    publication: public-package
+    khronos: legacy-open
+    implementation: null
+    conformance: null
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_anchor/ (README, schema); status, test assets and limitations recorded
+          in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025/Amd 1 at ISO stage 60.00 (ISO project 90213)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      - 'mapping: ISO stage 60.00 (approved amendment under publication) -> ''fdis'' (latest value before ''published'')'
+      - 'note: the identifier itself is in ISO/IEC 23090-14:2025 (published); value describes the consolidated 2nd edition +
+        Amd 1 state of the entry; definition point D-Q6-1'
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_anchor present (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2575 state=open, reviews=0, created_at=2026-05-01T12:20:46Z (GitHub API pulls/2575)
+      - register:khronos_legacy.pr_state
+      - 'KhronosGroup/glTF#2501 state=closed, reviews=0, created_at=2025-07-01T11:10:33Z, closed_at=2026-05-01T12:18:32Z (closed
+        unmerged; same head branch as #2575) (GitHub API pulls/2501)'
+      - KhronosGroup/glTF#2276 (2023 draft) state=open, created_at=2023-03-31T09:24:09Z (GitHub API pulls/2276)
+      implementation:
+      - 'not evidenced by identifier: the ISO/IEC 23090-24 AMD 1 WD title names ''augmented reality''; mapping to MPEG_anchor
+        not confirmed'
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'not evidenced by identifier: the ISO/IEC 23090-24 AMD 1 WD title names ''augmented reality''; mapping to MPEG_anchor
+        not confirmed'
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 10
+  name: MPEG_haptic
+  identifier: MPEG_haptic
+  entry_kind: extension
+  feature_group: null
+  edition: '2'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition)
+    stage: published 2025-11-07
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: G.3.1-G.3.2, Tables 71-73; A.12
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_haptic
+    commit: a9f676c4b32cfb3ce9f7e56446bddc94817b8676
+    path: extensions/2.0/Vendor/MPEG_haptic
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2502
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - MPEG_media
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - README title 'MPEG_haptics' differs from identifier
+  - '#2278 (2023 draft, MPEG_material_haptic) open and superseded'
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: historical
+    clauses: verified
+    identifier: verified
+  provenance:
+  - migration/packages/pr-2502/ (manifest + changes)
+  - migration/packages/fix-2502/ (class A/B corrections; combined manifest + changes)
+  - 'figure licences: ISO/IEC 23090-14:2025 Figures 12-16 (see the package record)'
+  last_verified: '2026-12-10'
+  aliases:
+  - MPEG_haptics
+  community:
+    path: extensions/MPEG/MPEG_haptic
+    pr: null
+  submission_package:
+    id: pkg-2502-haptic
+    staging_branch: mpeg/fix-2502-haptic
+    staging_commit: e348325846028808d6c3bc374144c881e19e1525
+    staged_path: extensions/MPEG/MPEG_haptic
+    legacy_prs:
+    - 2502
+    batch: pkg-2502-haptic
+    baseline_branch: mpeg/pkg-2502-haptic
+    baseline_commit: fffd136eb82c76c37227f8efbd1ed5a7d4912a78
+    proposal_branches:
+    - branch: mpeg/proposal-2502-textureinfo
+      commit: a7a184556e176c6e54b7d79eb4cd4f4c42a8c449
+      decision: '(textureInfo $ref to glTF core #2711)'
+  decisions_pending:
+  - dependency declaration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Adds haptic media and haptic objects to the scene.
+    source: MPEG_haptic README (public)
+  lifecycle:
+    stage: published
+    blocked:
+      reason_class: decision-pending
+      refs:
+      - dependency declaration
+      since: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: legacy-open
+    implementation: tracking
+    conformance: in-progress
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_haptic/ (README, schema); status, test assets and limitations recorded
+          in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025 (published 2025-11-07)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:iso.stage
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_haptic present (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2502 state=open, reviews=0, created_at=2025-07-01T11:11:20Z (GitHub API pulls/2502)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF#2278 (2023 draft) state=open, created_at=2023-03-31T09:32:16Z (GitHub API pulls/2278)
+      implementation:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'haptics'; lower bound
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'haptics'; lower bound
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 11
+  name: MPEG_haptic_material
+  identifier: MPEG_haptic_material
+  entry_kind: extension
+  feature_group: null
+  edition: '2'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition)
+    stage: published 2025-11-07
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: 'G.3.3, Tables 74-78 (G.3.4 Table 79: processing examples)'
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_haptic
+    commit: a9f676c4b32cfb3ce9f7e56446bddc94817b8676
+    path: extensions/2.0/Vendor/MPEG_haptic_material
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2502
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - MPEG_haptic
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - README title 'MPEG_haptics_material' differs from identifier
+  - unresolved $ref in MPEG_haptic_material.material.texture.schema.json
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: historical
+    clauses: verified
+    identifier: verified
+  provenance:
+  - 'ISO/IEC 23090-14:2025 electronic insert ed-2/en/MPEG_haptic_material/schema/ (4 files, Last-Modified 2025-04-29): byte-identical
+    to the MPEGGroup/glTF package at a9f676c (checked 2026-12-11)'
+  - migration/packages/pr-2502/ (manifest + changes)
+  - migration/packages/fix-2502/ (class A/B corrections; combined manifest + changes)
+  last_verified: '2026-12-10'
+  aliases:
+  - MPEG_haptics_material
+  - MPEG_Haptic_material
+  community:
+    path: extensions/MPEG/MPEG_haptic_material
+    pr: null
+  submission_package:
+    id: pkg-2502-haptic
+    staging_branch: mpeg/fix-2502-haptic
+    staging_commit: e348325846028808d6c3bc374144c881e19e1525
+    staged_path: extensions/MPEG/MPEG_haptic_material
+    legacy_prs:
+    - 2502
+    batch: pkg-2502-haptic
+    baseline_branch: mpeg/pkg-2502-haptic
+    baseline_commit: fffd136eb82c76c37227f8efbd1ed5a7d4912a78
+    proposal_branches:
+    - branch: mpeg/proposal-2502-textureinfo
+      commit: a7a184556e176c6e54b7d79eb4cd4f4c42a8c449
+      decision: '(textureInfo $ref to glTF core #2711)'
+  decisions_pending:
+  - 'textureInfo $ref, glTF core #2711'
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Adds haptic properties to materials.
+    source: MPEG_haptic_material README (public)
+  lifecycle:
+    stage: published
+    blocked:
+      reason_class: normative-discrepancy
+      since: null
+      refs:
+      - 'unresolved $ref in MPEG_haptic_material.material.texture.schema.json (textureInfo, glTF core #2711); also in the published
+        ISO/IEC schema'
+    mpeg_approval: published
+    publication: public-package
+    khronos: legacy-open
+    implementation: tracking
+    conformance: in-progress
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_haptic_material/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025 (published 2025-11-07)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:iso.stage
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_haptic_material present
+        (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2502 state=open, reviews=0, created_at=2025-07-01T11:11:20Z (GitHub API pulls/2502)
+      - register:khronos_legacy.pr_state
+      implementation:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'haptics'; lower bound
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'haptics'; lower bound
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 12
+  name: MPEG_scene_interactivity
+  identifier: MPEG_scene_interactivity
+  entry_kind: extension
+  feature_group: MPEG_interactivity
+  edition: '2.1'
+  amendment: ed.2 + Amd 1 (consolidated)
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)
+    stage: 60.00 under publication since 2026-11-18 (ISO 90213)
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 8.2.2.1, Tables 32-50; 8.2.3; A.13 (amendment pointers withheld until publication)
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_interactivity
+    commit: 2fe1dbf4ccf6a0fbe13f927c2e43df9de05ef9b9
+    path: extensions/2.0/Vendor/MPEG_interactivity
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2503
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: true
+    issue: 'staged in shared folder extensions/MPEG/MPEG_interactivity on the fix branch; split prepared on mpeg/proposal-2503-interactivity-split
+      (class C: schema file renames and a cross-folder $ref), pending coordinator decision'
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - MPEG_haptic
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - 6 $ref to MPEG_scene_interactivity.*.schema.json unresolved; files are named MPEG_interactivity.*
+  - Package to be aligned with Amd 1 (under publication) before submission
+  - non-normative avatar/permission properties in action schema
+  - '#2279 (2023 draft) open and superseded'
+  - README text to be aligned with Amd 1 (under publication) before submission
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: historical
+    clauses: verified
+    identifier: verified
+  provenance:
+  - migration/packages/pr-2503/ (manifest + changes)
+  - migration/packages/fix-2503/ (class A/B corrections; combined manifest + changes)
+  - 'figure licences: ISO/IEC 23090-14:2025 Figures 12-16 (see the package record)'
+  last_verified: '2026-12-10'
+  aliases:
+  - MPEG_interactivity (feature label)
+  community:
+    path: extensions/MPEG/MPEG_scene_interactivity
+    pr: null
+  submission_package:
+    id: pkg-2503-interactivity
+    staging_branch: mpeg/fix-2503-interactivity
+    staging_commit: 384579237b1c798e39d423de99112d49cb4312d8
+    staged_path: extensions/MPEG/MPEG_interactivity
+    legacy_prs:
+    - 2503
+    batch: pkg-2503-interactivity
+    baseline_branch: mpeg/pkg-2503-interactivity
+    baseline_commit: 6c199ab8295db1b5c0ba6d53b6b12908ac3a6f32
+    proposal_branches:
+    - branch: mpeg/proposal-2503-interactivity-split
+      commit: eed05ad9c594acdf9bac8f8193240377d45c1c79
+      decision: (folder split, schema file renames, primitive title, relative $ref)
+  decisions_pending:
+  - folder split, file names
+  - non-normative action properties
+  - alignment with Amd 1 (details withheld until publication)
+  - dependency declaration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: ISO/IEC 23090-14:2025/Amd 1 (ISO stage 60.00, not yet published)
+    withheld:
+    - decisions_pending
+    - iso.clauses
+    release_condition: ISO publication of Amd 1 (stage 60.60) or WG 3 authorisation
+  summary:
+    text: 'Defines scene-level interactivity: behaviours composed of triggers and actions.'
+    source: MPEG_interactivity README (public)
+  lifecycle:
+    stage: published
+    blocked:
+      reason_class: decision-pending
+      refs:
+      - folder split, file names
+      - non-normative action properties
+      - alignment with Amd 1 (details withheld until publication)
+      - dependency declaration
+      since: null
+    mpeg_approval: fdis
+    publication: public-package
+    khronos: legacy-open
+    implementation: tracking
+    conformance: in-progress
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_interactivity/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025/Amd 1 at ISO stage 60.00 (ISO project 90213)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      - 'mapping: ISO stage 60.00 (approved amendment under publication) -> ''fdis'' (latest value before ''published'')'
+      - 'note: the identifier itself is in ISO/IEC 23090-14:2025 (published); value describes the consolidated 2nd edition +
+        Amd 1 state of the entry; definition point D-Q6-1'
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_interactivity present
+        (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2503 state=open, reviews=0, created_at=2025-07-01T11:11:58Z (GitHub API pulls/2503)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF#2279 (2023 draft) state=open, created_at=2023-03-31T09:33:59Z (GitHub API pulls/2279)
+      implementation:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'interactivity'; lower bound
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'interactivity'; lower bound
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 13
+  name: MPEG_lights_texture_based
+  identifier: MPEG_lights_texture_based
+  entry_kind: extension
+  feature_group: MPEG_lighting
+  edition: '2'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition)
+    stage: published 2025-11-07
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: 8.4.2.1, Tables 55-57; 8.4.3; A.15
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_lighting
+    commit: 797ee022b81684bfe0b7b5ff95c7994b4365924c
+    path: extensions/2.0/Vendor/MPEG_lighting
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2576
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - EXT_lights_image_based
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - unanswered review question on overlap with KHR_animation_pointer (#2576)
+  - MPEG_lighting/schema/MPEG_lights_texture_based.schema.json in this repository is empty (0 bytes); the schema is in
+  - 'Scene-Description lights_updates branch (PR #21) identical to #2576'
+  - '#2280 (2023 draft) open and superseded'
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: historical
+    clauses: verified
+    identifier: verified
+  provenance:
+  - migration/packages/pr-2576/ (manifest + changes)
+  - migration/packages/fix-2576/ (class A/B corrections; combined manifest + changes)
+  last_verified: '2026-12-10'
+  aliases:
+  - MPEG_lighting (feature label)
+  community:
+    path: extensions/MPEG/MPEG_lights_texture_based
+    pr: null
+  submission_package:
+    id: pkg-2576-lighting
+    staging_branch: mpeg/fix-2576-lighting
+    staging_commit: e8658b63911e2990973234c9bf5ef67af9e3aa92
+    staged_path: extensions/MPEG/MPEG_lights_texture_based
+    legacy_prs:
+    - 2576
+    batch: pkg-2576-lighting
+    baseline_branch: mpeg/pkg-2576-lighting
+    baseline_commit: b5720822649e567205274a014d393019d976eeaf
+  decisions_pending:
+  - KHR_animation_pointer question
+  - dependency declarations
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Adds texture-based lights.
+    source: MPEG_lighting README (public)
+  lifecycle:
+    stage: published
+    blocked:
+      reason_class: decision-pending
+      refs:
+      - 'shared package with entry 26 (KhronosGroup/glTF#2576): alignment decision recorded on entry 26'
+      - KHR_animation_pointer question
+      - dependency declarations
+      since: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: legacy-open
+    implementation: tracking
+    conformance: in-progress
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_lighting/ (README, schema); status, test assets and limitations recorded
+          in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025 (published 2025-11-07)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:iso.stage
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_lighting present (git
+        ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2576 state=open, reviews=0, created_at=2026-05-01T12:30:33Z (GitHub API pulls/2576)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF#2280 (2023 draft) state=open, created_at=2023-03-31T09:38:09Z (GitHub API pulls/2280)
+      implementation:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'lighting'; lower bound
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'lighting'; lower bound
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 14
+  name: MPEG_node_avatar
+  identifier: MPEG_node_avatar
+  entry_kind: extension
+  feature_group: null
+  edition: '2'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition)
+    stage: published 2025-11-07
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: 8.3, Tables 53-54
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_node_avatar
+    commit: cfe552c07dd71fe7d7465c10bda83aea306bc0a6
+    path: extensions/2.0/Vendor/MPEG_node_avatar
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2574
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - Coordinator role to be confirmed by WG 3
+  - 'unanswered review question: comparison with VRM (#2574)'
+  - '#2277 (2023 draft) open and superseded'
+  verification:
+    source: verified
+    iso: verified
+    coordinator: unresolved
+    conformance: historical
+    clauses: verified
+    identifier: verified
+  provenance:
+  - migration/packages/pr-2574/ (manifest + changes)
+  - migration/packages/fix-2574/ (class A/B corrections; combined manifest + changes)
+  - WG03 N1835 (approved) presenter table; KhronosGroup/glTF commit 49428bcf
+  - 'figure licences: ISO/IEC 23090-14:2025 Figures 12-16 (see the package record)'
+  last_verified: '2026-12-13'
+  aliases:
+  - MPEG_avatar
+  community:
+    path: extensions/MPEG/MPEG_node_avatar
+    pr: null
+  submission_package:
+    id: pkg-2574-node_avatar
+    staging_branch: mpeg/node-avatar-submission
+    staging_commit: e1ee110ce279b141ea5ad89c5a93105cb38b47e7
+    staged_path: extensions/MPEG/MPEG_node_avatar
+    legacy_prs:
+    - 2574
+    batch: pkg-2574-node_avatar
+    baseline_branch: mpeg/pkg-2574-node_avatar
+    baseline_commit: 2dc059d81e0d7d222c52d18137f12189d2e186e0
+  decisions_pending:
+  - coordinator role
+  - VRM review question
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Identifies a node hierarchy as an avatar and maps it to a reference avatar model.
+    source: MPEG_node_avatar README (public)
+  lifecycle:
+    stage: published
+    blocked:
+      reason_class: external-dependency
+      refs:
+      - Edition 1 migration (KhronosGroup/glTF-Community#14) open, not merged; new-extension pull requests follow it (docs/khronos-submission.md
+        section 3)
+      since: null
+    mpeg_approval: published
+    publication: public-package
+    khronos: legacy-open
+    implementation: tracking
+    conformance: in-progress
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_node_avatar/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      package_validated:
+        done: true
+        evidence: 'tools/mpeg_ext_validate.py (validator 99eb127) on mpeg/node-avatar-submission e1ee110, stacked on KhronosGroup/glTF-Community#14
+          head 8f5d0ff, with pre-commit and reuse lint: 50 PASS, 0 FAIL, 2 NOT RUN (external links offline; runtime conformance),
+          2026-12-13; extension-local REUSE.toml, repository REUSE.toml unchanged'
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025 (published 2025-11-07)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:iso.stage
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_node_avatar present (git
+        ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2574 state=open, reviews=0, created_at=2026-05-01T12:02:54Z (GitHub API pulls/2574)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF#2277 (2023 draft) state=open, created_at=2023-03-31T09:28:18Z (GitHub API pulls/2277)
+      implementation:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'avatars'; lower bound
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'avatars'; lower bound
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+      blocked:
+      - 'KhronosGroup/glTF-Community#11 merged_at=2026-12-11T17:59:42Z, merge commit 35df6ba; #14 open at 8f5d0ff, not merged
+        (GitHub API pulls/11 and pulls/14, 2026-12-13)'
+      - 'docs/khronos-submission.md section 3 (order: prefix PR, Edition 1 migration PR, new-extension PRs) at'
+      - register:decisions_pending
+- id: 15
+  name: MPEG_primitive_V3C
+  identifier: MPEG_primitive_V3C
+  entry_kind: extension
+  feature_group: null
+  edition: '2'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition)
+    stage: published 2025-11-07
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: G.1, Tables 60-69
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_primitive_V3C
+    commit: d3dd383f295cf8d2d786efd72c13934216b64d85
+    path: extensions/2.0/Vendor/MPEG_primitive_V3C
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2535
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: false
+    issue: uppercase 'V3C' after prefix violates glTF-Community folder/name rule; retained as the normative identifier (exception
+      accepted, see exception_accepted)
+    exception_accepted: 'Khronos coordination, December 2026: existing MPEG naming conventions, including capitalisation after
+      the vendor prefix, may be retained. This resolves the naming question only; schema alignment is separate.'
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - License section missing in source; added with the standard MPEG notice (confirm)
+  - '#2281 (2023 draft) open and superseded'
+  - 'package schema differs from the published ISO/IEC 23090-14:2025 schema (electronic insert ed-2/en/MPEG_primitive_V3C/):
+    occupancy map property _MPEG_V3C_OVD_MAP (ISO) vs _MPEG_V3C_OVD_MAPS (package); ISO adds _MPEG_V3C_CAD with MPEG_primitive_V3C.CAD.schema.json;
+    in the atlas object ISO replaces the integer property version by buffer_format (baseline, extended, miv or another string);
+    ISO defines _MPEG_V3C_AD as the atlas object and uses glTFid references where the package uses integers; ISO adds the glTFProperty
+    base to the atlas, attribute and CAD objects. Normative discrepancy: WG 3 to decide the alignment'
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - ISO/IEC 23090-14:2025 electronic insert ed-2/en/MPEG_primitive_V3C/ (4 files, Last-Modified 2025-04-29) compared with the
+    MPEGGroup/glTF package at d3dd383 (3 files) on 2026-12-11
+  - migration/packages/pr-2535/ (manifest + changes)
+  - migration/packages/fix-2535/ (class A/B corrections; combined manifest + changes)
+  last_verified: '2026-12-13'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_primitive_V3C
+    pr: null
+  submission_package:
+    id: pkg-2535-primitive_V3C
+    staging_branch: mpeg/fix-2535-primitive_V3C
+    staging_commit: 84e63b36beb7e9661d9b13eb5e7f4e3643b64815
+    staged_path: extensions/MPEG/MPEG_primitive_V3C
+    legacy_prs:
+    - 2535
+    batch: pkg-2535-primitive_V3C
+    baseline_branch: mpeg/pkg-2535-primitive_V3C
+    baseline_commit: f360caa564baf492ca17092cf5a56f03ba7ab590
+  decisions_pending:
+  - package vs published ISO/IEC schema (normative discrepancy)
+  - 'naming exception: WG 3 confirmation'
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Carries V3C (visual volumetric video-based coding) content as mesh primitives.
+    source: KhronosGroup/glTF#2535 README (public)
+  lifecycle:
+    stage: mpeg-approved
+    blocked:
+      reason_class: decision-pending
+      refs:
+      - package schema differs from the published ISO/IEC schema (occupancy map property name, CAD object, atlas object version
+        vs buffer_format, glTFid and glTFProperty references)
+      since: null
+    mpeg_approval: published
+    publication: eligible
+    khronos: legacy-open
+    implementation: null
+    conformance: null
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: false
+        evidence: Khronos accepts the existing naming (Khronos coordination, December 2026); WG 3 confirmation of the exception
+          pending (registry/lifecycle.yaml naming_rules requires a WG 3-approved exception)
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025 (published 2025-11-07)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:iso.stage
+      publication:
+      - register:publication.identifier_basis
+      khronos:
+      - KhronosGroup/glTF#2535 state=open, reviews=0, created_at=2025-10-10T16:49:30Z (GitHub API pulls/2535)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF#2281 (2023 draft) state=open, created_at=2023-03-31T09:41:05Z (GitHub API pulls/2281)
+      implementation:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 16
+  name: MPEG_sampler_YCbCr
+  identifier: MPEG_sampler_YCbCr
+  entry_kind: extension
+  feature_group: null
+  edition: '2'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition)
+    stage: published 2025-11-07
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: G.2, Table 70
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_sampler_ycbcr
+    commit: 2b195e65da933785854f149413439abde6de0ded
+    path: extensions/2.0/Vendor/MPEG_sampler_YCbCr
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2536
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: false
+    issue: uppercase 'YCbCr' violates glTF-Community rule; retained as the normative identifier (exception accepted, see exception_accepted)
+    exception_accepted: 'Khronos coordination, December 2026: existing MPEG naming conventions, including capitalisation after
+      the vendor prefix, may be retained. This resolves the naming question only; schema alignment is separate.'
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - README says MPEG_MPEG_sampler_YCbCr 9 times (corrected on the fix branch, class B); schema title empty
+  - License section missing in source; added with the standard MPEG notice (confirm)
+  - no conformance/reference-software reference in README
+  - '#2282 (2023 draft) open and superseded'
+  - package schema lacks the glTFProperty base (allOf) of the published ISO/IEC 23090-14:2025 schema (electronic insert ed-2/en/MPEG_sampler_YCbCr/);
+    otherwise identical. Align the package with the ISO schema (WG 3 to confirm)
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - ISO/IEC 23090-14:2025 electronic insert ed-2/en/MPEG_sampler_YCbCr/ (1 file, Last-Modified 2025-04-29) compared with the
+    MPEGGroup/glTF package at 2b195e6 on 2026-12-11
+  - migration/packages/pr-2536/ (manifest + changes)
+  - migration/packages/fix-2536/ (class A/B corrections; combined manifest + changes)
+  last_verified: '2026-12-13'
+  aliases:
+  - MPEG_sampler_ycbcr
+  community:
+    path: extensions/MPEG/MPEG_sampler_YCbCr
+    pr: null
+  submission_package:
+    id: pkg-2536-sampler_ycbcr
+    staging_branch: mpeg/fix-2536-sampler_ycbcr
+    staging_commit: 0552bc6e51a998ba50eddcc2d91492fe95fa95d9
+    staged_path: extensions/MPEG/MPEG_sampler_YCbCr
+    legacy_prs:
+    - 2536
+    batch: pkg-2536-sampler_ycbcr
+    baseline_branch: mpeg/pkg-2536-sampler_ycbcr
+    baseline_commit: b150709e124c53244d46e1953db2866e2f6ce204
+  decisions_pending:
+  - alignment with the published ISO/IEC schema (glTFProperty base)
+  - 'naming exception: WG 3 confirmation'
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Adds YCbCr sampler conversion information for textures.
+    source: KhronosGroup/glTF#2536 README (public)
+  lifecycle:
+    stage: mpeg-approved
+    blocked:
+      reason_class: decision-pending
+      refs:
+      - package schema lacks the glTFProperty base of the published ISO/IEC schema
+      since: null
+    mpeg_approval: published
+    publication: eligible
+    khronos: legacy-open
+    implementation: null
+    conformance: null
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: false
+        evidence: Khronos accepts the existing naming (Khronos coordination, December 2026); WG 3 confirmation of the exception
+          pending (registry/lifecycle.yaml naming_rules requires a WG 3-approved exception)
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025 (published 2025-11-07)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:iso.stage
+      publication:
+      - register:publication.identifier_basis
+      khronos:
+      - KhronosGroup/glTF#2536 state=open, reviews=0, created_at=2025-10-10T16:52:39Z (GitHub API pulls/2536)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF#2282 (2023 draft) state=open, created_at=2023-03-31T09:42:24Z (GitHub API pulls/2282)
+      implementation:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 17
+  name: MPEG_gaussian_splatting_transport
+  identifier: MPEG_gaussian_splatting_transport
+  entry_kind: extension
+  feature_group: null
+  edition: '2.1'
+  amendment: Amd 1
+  iso:
+    document: ISO/IEC 23090-14:2025/Amd 1 (FDAM)
+    stage: 60.00 under publication since 2026-11-18 (ISO 90213)
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: Amendment 1 (pointers withheld until publication)
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_GS
+    commit: eafc640c7ce4b8b919bb651a632b7ee3d1674df0
+    path: extensions/2.0/Vendor/MPEG_gaussian_splatting_transport
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2573
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - KHR_gaussian_splatting
+  - MPEG_accessor_timed
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - Package to be aligned with Amd 1 (under publication) before submission
+  - depends on KHR_gaussian_splatting (KhronosGroup/glTF#2490, merged)
+  - '#2573 also edits the legacy extension index (not carried over)'
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - migration/packages/pr-2573/ (manifest + changes)
+  last_verified: '2026-12-10'
+  aliases:
+  - MPEG_GS
+  community:
+    path: extensions/MPEG/MPEG_gaussian_splatting_transport
+    pr: null
+  submission_package:
+    id: pkg-2573-GS
+    staging_branch: mpeg/pkg-2573-GS
+    staging_commit: 17ee8967035511aace971ff84df35b3814cf1e97
+    staged_path: extensions/MPEG/MPEG_gaussian_splatting_transport
+    legacy_prs:
+    - 2573
+    batch: pkg-2573-GS
+  decisions_pending:
+  - reference schema form
+  - confirmations
+  - dependency declaration
+  publication:
+    eligibility: public
+    identifier_basis: public-repository
+    reference: KhronosGroup/glTF#2573
+    unpublished_source: ISO/IEC 23090-14:2025/Amd 1 (ISO stage 60.00, not yet published)
+    withheld:
+    - decisions_pending
+    - iso.clauses
+    release_condition: ISO publication of Amd 1 (stage 60.60) or WG 3 authorisation
+  summary:
+    text: Adds transport and streaming capabilities to KHR_gaussian_splatting.
+    source: KhronosGroup/glTF#2573 README (public)
+  lifecycle:
+    stage: mpeg-approved
+    blocked:
+      reason_class: decision-pending
+      refs:
+      - reference schema form
+      - confirmations
+      - dependency declaration
+      since: null
+    mpeg_approval: fdis
+    publication: eligible
+    khronos: legacy-open
+    implementation: null
+    conformance: null
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = public-repository
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025/Amd 1 at ISO stage 60.00 (ISO project 90213)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      - 'mapping: ISO stage 60.00 (approved amendment under publication) -> ''fdis'' (latest value before ''published'')'
+      publication:
+      - register:publication.identifier_basis
+      khronos:
+      - KhronosGroup/glTF#2573 state=open, reviews=0, created_at=2026-05-01T10:36:04Z (GitHub API pulls/2573)
+      - register:khronos_legacy.pr_state
+      implementation:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 18
+  name: MPEG_material_stereo
+  identifier: MPEG_material_stereo
+  entry_kind: extension
+  feature_group: null
+  edition: '2.1'
+  amendment: Amd 1
+  iso:
+    document: ISO/IEC 23090-14:2025/Amd 1 (FDAM)
+    stage: 60.00 under publication since 2026-11-18 (ISO 90213)
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: Amendment 1 (pointers withheld until publication)
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_material_stereo
+    commit: 527a1b59d1c9f2bab4bbdc41449b9b5f05e4b6aa
+    path: extensions/2.0/Vendor/MPEG_material_stereo
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2554
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - 'MPEG_material_stereo.schema.json is invalid JSON (unterminated $schema string) in #2554: needs editorial correction by
+    coordinator'
+  - broken schema link repaired mechanically
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: historical
+    clauses: verified
+    identifier: verified
+  provenance:
+  - migration/packages/pr-2554/ (manifest + changes)
+  - migration/packages/fix-2554/ (class A/B corrections; combined manifest + changes)
+  last_verified: '2026-12-10'
+  aliases:
+  - MPEG_Material_stereo
+  community:
+    path: extensions/MPEG/MPEG_material_stereo
+    pr: null
+  submission_package:
+    id: pkg-2554-material_stereo
+    staging_branch: mpeg/fix-2554-material_stereo
+    staging_commit: 47b2d3ba78c79ecdab382abe39b679a23b251c77
+    staged_path: extensions/MPEG/MPEG_material_stereo
+    legacy_prs:
+    - 2554
+    batch: pkg-2554-material_stereo
+    baseline_branch: mpeg/pkg-2554-material_stereo
+    baseline_commit: 5b8ae5462e60d323df019fa80398a97449e64a0c
+  decisions_pending:
+  - schema constraint (details withheld until publication)
+  publication:
+    eligibility: public
+    identifier_basis: public-repository
+    reference: KhronosGroup/glTF#2554
+    unpublished_source: ISO/IEC 23090-14:2025/Amd 1 (ISO stage 60.00, not yet published)
+    withheld:
+    - decisions_pending
+    - iso.clauses
+    release_condition: ISO publication of Amd 1 (stage 60.60) or WG 3 authorisation
+  summary:
+    text: Adds stereoscopic material support.
+    source: KhronosGroup/glTF#2554 README (public)
+  lifecycle:
+    stage: mpeg-approved
+    blocked:
+      reason_class: decision-pending
+      refs:
+      - schema constraint (details withheld until publication)
+      since: null
+    mpeg_approval: fdis
+    publication: eligible
+    khronos: legacy-open
+    implementation: null
+    conformance: null
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = public-repository
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025/Amd 1 at ISO stage 60.00 (ISO project 90213)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      - 'mapping: ISO stage 60.00 (approved amendment under publication) -> ''fdis'' (latest value before ''published'')'
+      publication:
+      - register:publication.identifier_basis
+      khronos:
+      - KhronosGroup/glTF#2554 state=open, reviews=0, created_at=2026-01-20T15:40:08Z (GitHub API pulls/2554)
+      - register:khronos_legacy.pr_state
+      implementation:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 21
+  name: MPEG_node_mapping
+  identifier: MPEG_node_mapping
+  entry_kind: extension
+  feature_group: null
+  edition: '2.1'
+  amendment: Amd 1
+  iso:
+    document: ISO/IEC 23090-14:2025/Amd 1 (FDAM)
+    stage: 60.00 under publication since 2026-11-18 (ISO 90213)
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: Amendment 1 (pointers withheld until publication)
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: null
+    commit: null
+    path: null
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: null
+    pr_state: null
+    disposition: null
+  registration_status: in-development
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: null
+    copyright: null
+    status: pending-decision
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - package to be prepared from the published ISO/IEC Amd 1 schema (no MPEGGroup/glTF branch or pull request yet; details of
+    the amendment text withheld until publication)
+  verification:
+    source: unresolved
+    iso: verified
+    coordinator: unresolved
+    conformance: unresolved
+    clauses: verified
+    identifier: verified
+  provenance:
+  - 'ISO/IEC 23090-14:2025/Amd 1 electronic insert, standards.iso.org .../-14/ed-2/en/amd/1/schemas/: MPEG_node_mapping.schema.json,
+    MPEG_node_mapping.mapping.schema.json, MPEG_node_mapping.mapping.update.schema.json (Last-Modified 2026-05-08; checked 2026-12-11)'
+  last_verified: '2026-12-11'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_node_mapping
+    pr: null
+  submission_package:
+    id: null
+    staging_branch: null
+    staging_commit: null
+    staged_path: null
+    legacy_prs: []
+    batch: null
+  decisions_pending:
+  - package preparation and alignment with Amd 1
+  publication:
+    eligibility: public
+    identifier_basis: iso-electronic-insert
+    reference: https://standards.iso.org/iso-iec/23090/-14/ed-2/en/amd/1/schemas/
+    unpublished_source: ISO/IEC 23090-14:2025/Amd 1 (ISO stage 60.00, not yet published)
+    withheld:
+    - iso.clauses
+    release_condition: ISO publication of Amd 1 (stage 60.60) or WG 3 authorisation
+  summary:
+    text: Maps glTF nodes for the integration of MPEG-I audio.
+    source: ISO/IEC 23090-14:2025/Amd 1 electronic insert, MPEG_node_mapping.schema.json description (public)
+  lifecycle:
+    stage: mpeg-approved
+    blocked:
+      reason_class: missing-deliverable
+      refs:
+      - no MPEGGroup/glTF branch, extension package or pull request
+      - no sample asset, validator cases or implementation evidence
+      since: null
+    mpeg_approval: fdis
+    publication: eligible
+    khronos: none
+    implementation: null
+    conformance: null
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: false
+        evidence: null
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-electronic-insert
+      legacy_disposition:
+        done: true
+        evidence: no KhronosGroup/glTF pull request exists for this identifier
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025/Amd 1 at ISO stage 60.00 (ISO project 90213)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      - 'mapping: ISO stage 60.00 (approved amendment under publication) -> ''fdis'' (latest value before ''published'')'
+      publication:
+      - register:publication.identifier_basis = iso-electronic-insert
+      khronos:
+      - no KhronosGroup/glTF pull request for this identifier
+      validator:
+      - not found in ISO/IEC 23090-24 Amd 1 validator 1.1.1 (searched 2026-12-11)
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 23
+  name: Update to MPEG_audio_spatial (2nd edition)
+  identifier: MPEG_audio_spatial
+  entry_kind: update
+  feature_group: null
+  edition: '2'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition)
+    stage: published 2025-11-07
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: 5.4.1, Tables 13-18
+  coordinator: null
+  source:
+    repo: ISO/IEC 23090-14:2025 (no GitHub branch yet)
+    ref: null
+    commit: null
+    path: null
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: null
+    pr_state: null
+    disposition: null
+  registration_status: not-started
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: null
+    status: pending-decision
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - isCluster, clusterProperties, targetSampleRate added in ed.2
+  - 'glTF-Community: an update PR must contain only this one extension'
+  verification:
+    iso: verified
+    clauses: verified
+    source: unresolved
+    coordinator: unresolved
+    identifier: verified
+  provenance: []
+  last_verified: '2026-12-10'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_audio_spatial
+    pr: null
+  submission_package:
+    id: single-extension update after Edition 1 migration
+    staging_branch: null
+    staging_commit: null
+    staged_path: null
+    legacy_prs: []
+    batch: single-extension update after Edition 1 migration
+  decisions_pending:
+  - ed.2 content not on GitHub
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Second-edition revision of MPEG_audio_spatial, to be submitted as a single-extension update.
+    source: register open_issues; ISO/IEC 23090-14:2025
+  lifecycle:
+    stage: mpeg-approved
+    blocked:
+      reason_class: missing-deliverable
+      refs:
+      - 2nd-edition schema and README not on GitHub (register decisions_pending)
+      since: null
+    mpeg_approval: published
+    publication: eligible
+    khronos: none
+    implementation: null
+    conformance: null
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: false
+        evidence: null
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+    grandfathered:
+      before_stage: published
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025 (published 2025-11-07)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:iso.stage
+      publication:
+      - register:publication.identifier_basis
+      khronos:
+      - register:khronos_legacy.pr
+      - 'glTF-Community pull requests (state=all, 8 PRs): none for this entry'
+      implementation:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+      blocked:
+      - register:decisions_pending
+- id: 24
+  name: Update to MPEG_media (2nd edition)
+  identifier: MPEG_media
+  entry_kind: update
+  feature_group: null
+  edition: '2'
+  amendment: null
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition)
+    stage: published 2025-11-07
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: 5.2.1, Tables 3-6
+  coordinator: null
+  source:
+    repo: ISO/IEC 23090-14:2025 (no GitHub branch yet)
+    ref: null
+    commit: null
+    path: null
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: null
+    pr_state: null
+    disposition: null
+  registration_status: not-started
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies: []
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: null
+    status: pending-decision
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - startTime/autoplay oneOf relaxed in ed.2
+  - 'glTF-Community: an update PR must contain only this one extension'
+  verification:
+    iso: verified
+    clauses: verified
+    source: unresolved
+    coordinator: unresolved
+    identifier: verified
+  provenance: []
+  last_verified: '2026-12-10'
+  aliases: []
+  community:
+    path: extensions/MPEG/MPEG_media
+    pr: null
+  submission_package:
+    id: single-extension update after Edition 1 migration
+    staging_branch: null
+    staging_commit: null
+    staged_path: null
+    legacy_prs: []
+    batch: single-extension update after Edition 1 migration
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: null
+    withheld: []
+    release_condition: null
+  summary:
+    text: Second-edition revision of MPEG_media, to be submitted as a single-extension update.
+    source: register open_issues; ISO/IEC 23090-14:2025
+  lifecycle:
+    stage: mpeg-approved
+    blocked:
+      reason_class: missing-deliverable
+      refs:
+      - no staged 2nd-edition package (register submission_package.staging_branch null; verification.source unresolved)
+      since: null
+    mpeg_approval: published
+    publication: eligible
+    khronos: none
+    implementation: null
+    conformance: null
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: false
+        evidence: null
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+    grandfathered:
+      before_stage: published
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025 (published 2025-11-07)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:iso.stage
+      publication:
+      - register:publication.identifier_basis
+      khronos:
+      - register:khronos_legacy.pr
+      - 'glTF-Community pull requests (state=all, 8 PRs): none for this entry'
+      implementation:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'not evidenced: no accessible source names reference software or conformance material for this identifier'
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+      blocked:
+      - register:entry fields (iso, publication)
+- id: 25
+  name: MPEG_node_interactivity
+  identifier: MPEG_node_interactivity
+  entry_kind: extension
+  feature_group: MPEG_interactivity
+  edition: '2.1'
+  amendment: ed.2 + Amd 1 (consolidated)
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)
+    stage: 60.00 under publication since 2026-11-18 (ISO 90213)
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 8.2.2.2, Tables 51-52; 8.2.3; A.13 (amendment pointers withheld until publication)
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_interactivity
+    commit: 2fe1dbf4ccf6a0fbe13f927c2e43df9de05ef9b9
+    path: extensions/2.0/Vendor/MPEG_interactivity
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2503
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: true
+    issue: 'staged in shared folder extensions/MPEG/MPEG_interactivity on the fix branch; split prepared on mpeg/proposal-2503-interactivity-split
+      (class C: schema file renames and a cross-folder $ref), pending coordinator decision'
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - MPEG_scene_interactivity
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - 6 $ref to MPEG_scene_interactivity.*.schema.json unresolved; files are named MPEG_interactivity.*
+  - Package to be aligned with Amd 1 (under publication) before submission
+  - non-normative avatar/permission properties in action schema
+  - '#2279 (2023 draft) open and superseded'
+  - README text to be aligned with Amd 1 (under publication) before submission
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: historical
+    clauses: verified
+    identifier: verified
+  provenance:
+  - migration/packages/pr-2503/ (manifest + changes)
+  - migration/packages/fix-2503/ (class A/B corrections; combined manifest + changes)
+  - 'figure licences: ISO/IEC 23090-14:2025 Figures 12-16 (see the package record)'
+  last_verified: '2026-12-10'
+  aliases:
+  - MPEG_interactivity (feature label)
+  community:
+    path: extensions/MPEG/MPEG_node_interactivity
+    pr: null
+  submission_package:
+    id: pkg-2503-interactivity
+    staging_branch: mpeg/fix-2503-interactivity
+    staging_commit: 384579237b1c798e39d423de99112d49cb4312d8
+    staged_path: extensions/MPEG/MPEG_interactivity
+    legacy_prs:
+    - 2503
+    batch: pkg-2503-interactivity
+    baseline_branch: mpeg/pkg-2503-interactivity
+    baseline_commit: 6c199ab8295db1b5c0ba6d53b6b12908ac3a6f32
+    proposal_branches:
+    - branch: mpeg/proposal-2503-interactivity-split
+      commit: eed05ad9c594acdf9bac8f8193240377d45c1c79
+      decision: (folder split, schema file renames, primitive title, relative $ref)
+  decisions_pending:
+  - folder split, file names
+  - alignment with Amd 1 (details withheld until publication)
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: ISO/IEC 23090-14:2025/Amd 1 (ISO stage 60.00, not yet published)
+    withheld:
+    - decisions_pending
+    - iso.clauses
+    release_condition: ISO publication of Amd 1 (stage 60.60) or WG 3 authorisation
+  summary:
+    text: Defines node-level interactivity that complements MPEG_scene_interactivity.
+    source: MPEG_interactivity README (public)
+  lifecycle:
+    stage: published
+    blocked:
+      reason_class: decision-pending
+      refs:
+      - folder split, file names
+      - alignment with Amd 1 (details withheld until publication)
+      since: null
+    mpeg_approval: fdis
+    publication: public-package
+    khronos: legacy-open
+    implementation: tracking
+    conformance: in-progress
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_interactivity/ (README, schema); status, test assets and limitations
+          recorded in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025/Amd 1 at ISO stage 60.00 (ISO project 90213)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      - 'mapping: ISO stage 60.00 (approved amendment under publication) -> ''fdis'' (latest value before ''published'')'
+      - 'note: the identifier itself is in ISO/IEC 23090-14:2025 (published); value describes the consolidated 2nd edition +
+        Amd 1 state of the entry; definition point D-Q6-1'
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_interactivity present
+        (git ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2503 state=open, reviews=0, created_at=2025-07-01T11:11:58Z (GitHub API pulls/2503)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF#2279 (2023 draft) state=open, created_at=2023-03-31T09:33:59Z (GitHub API pulls/2279)
+      implementation:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'interactivity'; lower bound
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'interactivity'; lower bound
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above
+- id: 26
+  name: MPEG_lights_punctual
+  identifier: MPEG_lights_punctual
+  entry_kind: extension
+  feature_group: MPEG_lighting
+  edition: '2'
+  amendment: ed.2 + Amd 1 (consolidated)
+  iso:
+    document: ISO/IEC 23090-14:2025 (2nd edition); ISO/IEC 23090-14:2025/Amd 1 (FDAM)
+    stage: 60.00 under publication since 2026-11-18 (ISO 90213)
+    stage_basis: ISO project pages via committee.iso.org 2026-12-10
+    clauses: ISO/IEC 23090-14:2025 8.4.2.2, Table 58; 8.4.3 (amendment pointers withheld until publication)
+  coordinator: null
+  source:
+    repo: MPEGGroup/glTF
+    ref: rel/MPEG_lighting
+    commit: 797ee022b81684bfe0b7b5ff95c7994b4365924c
+    path: extensions/2.0/Vendor/MPEG_lighting
+  khronos_legacy:
+    repo: KhronosGroup/glTF
+    path: null
+    pr: 2576
+    pr_state: open (no Khronos review; CLA unsigned by most contributors)
+    disposition: keep open until the glTF-Community PR exists; then comment with link (needs approval)
+  registration_status: staged-new
+  naming:
+    community_rule_ok: true
+    issue: null
+  supersedes: []
+  superseded_by: []
+  dependencies:
+  - KHR_lights_punctual
+  license:
+    spdx: LicenseRef-ISO-IEC-23090-14
+    copyright: ISO/IEC
+    status: represented
+  cla_dependency: true
+  conformance:
+    evidence: null
+    test_assets: null
+    reference_software: null
+    validator: null
+  open_issues:
+  - unanswered review question on overlap with KHR_animation_pointer (#2576)
+  - 'Scene-Description lights_updates branch (PR #21) identical to #2576'
+  - '#2280 (2023 draft) open and superseded'
+  verification:
+    source: verified
+    iso: verified
+    coordinator: historical
+    conformance: historical
+    clauses: verified
+    identifier: verified
+  provenance:
+  - migration/packages/pr-2576/ (manifest + changes)
+  - migration/packages/fix-2576/ (class A/B corrections; combined manifest + changes)
+  last_verified: '2026-12-10'
+  aliases:
+  - MPEG_lighting (feature label)
+  - MPEG_light_punctual
+  community:
+    path: extensions/MPEG/MPEG_lights_punctual
+    pr: null
+  submission_package:
+    id: pkg-2576-lighting
+    staging_branch: mpeg/fix-2576-lighting
+    staging_commit: e8658b63911e2990973234c9bf5ef67af9e3aa92
+    staged_path: extensions/MPEG/MPEG_lights_punctual
+    legacy_prs:
+    - 2576
+    batch: pkg-2576-lighting
+    baseline_branch: mpeg/pkg-2576-lighting
+    baseline_commit: b5720822649e567205274a014d393019d976eeaf
+  decisions_pending:
+  - KHR_animation_pointer question
+  - dependency declarations
+  - alignment with Amd 1 (details withheld until publication)
+  publication:
+    eligibility: public
+    identifier_basis: iso-published
+    reference: ISO/IEC 23090-14:2025
+    unpublished_source: ISO/IEC 23090-14:2025/Amd 1 (ISO stage 60.00, not yet published)
+    withheld:
+    - decisions_pending
+    - iso.clauses
+    release_condition: ISO publication of Amd 1 (stage 60.60) or WG 3 authorisation
+  summary:
+    text: Extends KHR_lights_punctual for MPEG scene lighting.
+    source: MPEG_lighting README (public)
+  lifecycle:
+    stage: published
+    blocked:
+      reason_class: decision-pending
+      refs:
+      - KHR_animation_pointer question
+      - dependency declarations
+      - alignment with Amd 1 (details withheld until publication)
+      since: null
+    mpeg_approval: fdis
+    publication: public-package
+    khronos: legacy-open
+    implementation: tracking
+    conformance: in-progress
+    validator: none
+    incorporated_meeting: null
+    checklist:
+      naming_rules:
+        done: true
+        evidence: register:naming.community_rule_ok
+      licence_metadata:
+        done: true
+        evidence: register:license.status (LicenseRef-ISO-IEC-23090-14)
+      publication_basis:
+        done: true
+        evidence: register:publication.identifier_basis = iso-published
+      public_package:
+        done: true
+        evidence: MPEGGroup/Scene-Description@5e39101:MPEG_lighting/ (README, schema); status, test assets and limitations recorded
+          in this register
+      legacy_disposition:
+        done: true
+        evidence: register:khronos_legacy.disposition
+      prefix_registered:
+        done: true
+        evidence: KhronosGroup/glTF-Community#11 merged 2026-12-11 (merge commit 35df6ba)
+      cla_accepted:
+        done: false
+        evidence: null
+    grandfathered:
+      before_stage: published
+      items:
+      - publication-gate
+      reason: Approved by WG 3 before these procedures; ISO/IEC publication (or ISO stage 60.00) is the approval record. Earlier-stage
+        checklist items (TuC, WD, snapshot tags) were not recorded in this form; the folder was published in the MPEG public
+        repository before the publication gate existed.
+    approvals:
+    - gate: wg3-stage
+      record: ISO/IEC 23090-14:2025/Amd 1 at ISO stage 60.00 (ISO project 90213)
+      date: null
+    milestones: []
+    links:
+      tracking_issue: null
+    provenance:
+      mpeg_approval:
+      - register:entry fields (iso, publication)
+      - 'mapping: ISO stage 60.00 (approved amendment under publication) -> ''fdis'' (latest value before ''published'')'
+      - 'note: the identifier itself is in ISO/IEC 23090-14:2025 (published); value describes the consolidated 2nd edition +
+        Amd 1 state of the entry; definition point D-Q6-1'
+      publication:
+      - register:publication.eligibility
+      - MPEGGroup/Scene-Description@5e39101 (main HEAD, GitHub API commits/main) top-level folder MPEG_lighting present (git
+        ls-tree)
+      khronos:
+      - KhronosGroup/glTF#2576 state=open, reviews=0, created_at=2026-05-01T12:30:33Z (GitHub API pulls/2576)
+      - register:khronos_legacy.pr_state
+      - KhronosGroup/glTF#2280 (2023 draft) state=open, created_at=2023-03-31T09:38:09Z (GitHub API pulls/2280)
+      implementation:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'lighting'; lower bound
+      - register:conformance.reference_software
+      - 'GitLab API GET /groups/mpeg-i%2Fscene-description/projects -> 404; project paths .../mpegtrimesh, conformance, scenarios,
+        test-vectors -> 404; web -> 302 sign-in: repositories not publicly visible'
+      conformance:
+      - 'MPEGGroup/Scene-Description@5e39101 README.md line 14: Working Draft of ISO/IEC 23090-24 AMD 1 ''Conformance and reference
+        software for scene description on haptics, augmented reality, avatars, interactivity, MPEG-I audio and lighting'' (2024-08-28,
+        ISO project 87584, README status ''Timeline extended''); area-level evidence, per-extension coverage not verified'
+      - area 'lighting'; lower bound
+      - register:conformance.test_assets
+      validator:
+      - register:conformance.validator
+      - 'GitHub search API: ''MPEG repo:KhronosGroup/glTF-Validator'' -> 1 hit (#148 release 2.0.0-dev.3.3, 2020, unrelated);
+        ''validator repo:MPEGGroup/Scene-Description'' -> #26, #19 (closed, unrelated): no validator tracking issue'
+      incorporated_meeting:
+      - 'not evidenced: no MPEG meeting number for first incorporation into a WD/amendment text found in any accessible source'
+      blocked:
+      - register:entry fields (iso, publication)
+      - register:open_issues
+      stage:
+      - derived by docs/lifecycle.md rules from the fields above

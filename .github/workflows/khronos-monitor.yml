@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+#
+# Khronos pull-request status monitoring (read-only; docs/automation.md#workflows).
+name: Khronos PR monitor
+on:
+  schedule:
+    - cron: "17 5 * * 1-5"  # weekdays 05:17 UTC
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: khronos-report
+  cancel-in-progress: true
+jobs:
+  monitor:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-report.yml
+    with:
+      kind: khronos

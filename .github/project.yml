@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+#
+# PROPOSED GitHub Projects (v2) configuration (docs/operations.md#labels-milestones-and-the-project-board).
+# tools/bootstrap_github.py --project prints the gh CLI commands that create the
+# project and its fields; the project owner runs them. Views cannot be created
+# through the API; they are listed here for manual creation.
+# Project fields must hold only information eligible for publication.
+project_version: 1
+title: MPEG Scene Description operations (proposed)
+owner: MPEGGroup
+visibility: public
+readme: >-
+  Operational board for MPEG glTF extensions. The register (registry/extensions.yaml)
+  is authoritative; project fields mirror it for planning and are refreshed by humans.
+fields:
+  - name: Stage
+    type: single_select
+    options: [proposed, tuc, development, mpeg-approved, published, khronos-submitted, khronos-hosted, maintained, superseded, withdrawn]
+    source: registry lifecycle.stage
+  - name: Readiness
+    type: single_select
+    options: [blocked, ready, in-progress, complete]
+    source: tools/lifecycle.py readiness
+  - name: Edition
+    type: single_select
+    options: ["1st edition", "2nd edition", "2nd edition + Amd 1", "not edition-specific"]
+  - name: Work type
+    type: single_select
+    options: [proposal, extension, defect, discrepancy, publication, khronos, implementation, conformance, procedure, maintenance]
+  - name: Responsible role
+    type: single_select
+    options: [extension-coordinator, editor, register-maintainer, bog-chair, gate-approver, liaison-officer, wg3]
+  - name: Extension
+    type: text
+  - name: Register entry
+    type: number
+  - name: Due meeting
+    type: number
+    description: MPEG meeting number by which the item is due
+  - name: Due date
+    type: date
+  - name: Gate
+    type: single_select
+    options: [none, publication, submission, wg3-decision]
+views:
+  - name: Lifecycle board
+    layout: board
+    group_by: Stage
+    filter: "is:open"
+  - name: Blocked and decisions
+    layout: table
+    filter: "is:open label:blocked:normative-discrepancy,blocked:external-dependency,blocked:decision-pending,blocked:missing-deliverable"
+    fields: [Extension, Stage, Responsible role, Due meeting]
+  - name: Ready for approval
+    layout: table
+    filter: "is:open Readiness:ready"
+    fields: [Extension, Stage, Gate, Responsible role]
+  - name: By edition
+    layout: table
+    group_by: Edition
+    fields: [Extension, Stage, Readiness, Work type]
+  - name: Meeting plan
+    layout: roadmap
+    date_field: Due date
+    group_by: Due meeting
+  - name: By role
+    layout: board
+    group_by: Responsible role
+    filter: "is:open"

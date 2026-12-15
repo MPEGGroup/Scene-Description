@@ -1,0 +1,755 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+"""Tests for the operations platform (docs/operations.md, docs/lifecycle.md, docs/automation.md):
+lifecycle guards, dashboard publication safety, issue completeness, PR gate, bootstrap
+idempotency (fake GitHub), deadlines, dependencies, Khronos monitor, schema check,
+traceability and workflow policy. No network access; no GitHub writes.
+
+    python -I -m unittest discover -s tools/tests -v
+"""
+import copy
+import datetime as dt
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+import urllib.parse
+from pathlib import Path
+
+import yaml
+
+TOOLS = Path(__file__).resolve().parents[1]
+ROOT = TOOLS.parent
+sys.path.insert(0, str(TOOLS))
+
+import bootstrap_github as bg  # noqa: E402
+import dashboard  # noqa: E402
+import deadlines  # noqa: E402
+import deps_check  # noqa: E402
+import issue_check  # noqa: E402
+import khronos_monitor as km  # noqa: E402
+import lifecycle  # noqa: E402
+import pr_gate  # noqa: E402
+import schema_check  # noqa: E402
+import traceability  # noqa: E402
+
+TODAY = dt.date(2026, 12, 10)
+
+
+def load(p):
+    return yaml.safe_load((ROOT / p).read_text(encoding="utf-8"))
+
+
+REG = load("registry/extensions.yaml")
+MODEL_DOC = load("registry/lifecycle.yaml")
+MODEL = lifecycle.Model(MODEL_DOC)
+MS = load("registry/milestones.yaml")
+
+
+def entry(identifier):
+    return copy.deepcopy(next(e for e in REG["extensions"] if e["identifier"] == identifier))
+
+
+def satisfy(e, upto):
+    """Make entry `e` meet every requirement of stages up to and including `upto`."""
+    lc = e["lifecycle"]
+    lc["blocked"] = None
+    lc.setdefault("checklist", {})
+    lc["approvals"] = list(lc.get("approvals") or [])
+    for sid in MODEL.stages[: MODEL.index(upto) + 1]:
+        req = MODEL.by_id[sid].get("requires") or {}
+        for c in req.get("checklist", []):
+            lc["checklist"][c] = {"done": True, "evidence": "test"}
+        for g in req.get("approvals", []):
+            lc["approvals"].append({"gate": g, "record": "WG 3 N0000 (test)", "date": "2026-01-01"})
+        for dim, allowed in (req.get("dimensions") or {}).items():
+            if lc.get(dim) not in allowed:
+                lc[dim] = allowed[-1] if dim != "khronos" else allowed[0]
+        for f in req.get("fields", []):
+            if f == "incorporated_meeting":
+                lc["incorporated_meeting"] = lc.get("incorporated_meeting") or 150
+            elif f.startswith("submission."):
+                sub = lc.setdefault("submission", {})
+                if f == "submission.cla.status":
+                    sub.setdefault("cla", {})["status"] = "accepted"
+                else:
+                    sub[f.split(".", 1)[1]] = "x"
+    return e
+
+
+def proposal():
+    e = entry("MPEG_media")
+    e.update(id=999, identifier="MPEG_simulated_example", name="MPEG_simulated_example", dependencies=[])
+    e["lifecycle"] = {"stage": "proposed", "blocked": None, "mpeg_approval": None, "publication": None, "khronos": None,
+                      "implementation": None, "conformance": None, "validator": None, "incorporated_meeting": None,
+                      "checklist": {"proposal_issue": {"done": True, "evidence": "issue #0 (simulated)"}}, "approvals": []}
+    return e
+
+
+# ------------------------------------------------------------------ lifecycle
+
+class Lifecycle(unittest.TestCase):
+    def test_register_consistent(self):
+        self.assertEqual(lifecycle.check(REG, MODEL), [])
+
+    def test_requirement_refs_resolve(self):
+        self.assertEqual(lifecycle.check_requirement_refs(MODEL_DOC, load("registry/requirements.yaml")), [])
+
+    def test_proposal_needs_checklist_and_approval(self):
+        ok, why = lifecycle.transition(proposal(), MODEL, "tuc")
+        self.assertFalse(ok)
+        self.assertTrue(any("WG 3" in r or "approv" in r.lower() for r in why), why)
+
+    def test_proposal_allowed_after_guards(self):
+        e = satisfy(proposal(), "tuc")
+        ok, why = lifecycle.transition(e, MODEL, "tuc")
+        self.assertTrue(ok, why)
+
+    def test_no_skipping(self):
+        e = satisfy(proposal(), "development")
+        ok, why = lifecycle.transition(e, MODEL, "development")
+        self.assertFalse(ok)
+        self.assertTrue(any("skipped" in r for r in why))
+
+    def test_blocked_refuses_forward(self):
+        e = satisfy(entry("MPEG_haptic_material"), "khronos-submitted")
+        e["lifecycle"]["stage"] = "published"
+        e["lifecycle"]["blocked"] = {"reason_class": "normative-discrepancy", "refs": ["test"]}
+        ok, why = lifecycle.transition(e, MODEL, "khronos-submitted")
+        self.assertFalse(ok)
+        self.assertEqual(lifecycle.readiness(e, MODEL)[0], "blocked")
+
+    def test_submission_fields_required(self):
+        e = satisfy(entry("MPEG_node_avatar"), "khronos-submitted")
+        e["lifecycle"]["stage"] = "published"
+        e["lifecycle"]["submission"]["pr_url"] = None
+        ok, why = lifecycle.transition(e, MODEL, "khronos-submitted")
+        self.assertFalse(ok)
+        self.assertTrue(any("submission.pr_url" in r for r in why))
+
+    def test_backward_needs_wg3_decision(self):
+        e = satisfy(entry("MPEG_media"), "published")
+        e["lifecycle"]["stage"] = "published"
+        self.assertFalse(lifecycle.transition(e, MODEL, "development")[0])
+        e["lifecycle"]["approvals"].append({"gate": "wg3-stage", "record": "N0000", "for_transition": "development"})
+        self.assertTrue(lifecycle.transition(e, MODEL, "development")[0])
+
+    def test_approval_without_record_does_not_count(self):
+        e = satisfy(proposal(), "tuc")
+        for a in e["lifecycle"]["approvals"]:
+            a["record"] = None
+        self.assertFalse(lifecycle.transition(e, MODEL, "tuc")[0])
+
+    def test_null_dimension_is_not_evidence(self):
+        e = satisfy(entry("MPEG_media"), "maintained")
+        e["lifecycle"]["stage"] = "khronos-hosted"
+        e["lifecycle"]["conformance"] = None
+        ok, why = lifecycle.transition(e, MODEL, "maintained")
+        self.assertFalse(ok)
+
+
+# ------------------------------------------------------------------ dashboard
+
+class Dashboard(unittest.TestCase):
+    def test_builds_from_public_register(self):
+        d = dashboard.build(REG, MODEL, MS, TODAY)
+        self.assertEqual(len(d["entries"]), len(REG["extensions"]))
+
+    def test_refuses_non_public_entry(self):
+        doc = copy.deepcopy(REG)
+        doc["extensions"][0]["publication"]["eligibility"] = "restricted"
+        with self.assertRaises(dashboard.PublicationError):
+            dashboard.build(doc, MODEL, MS, TODAY)
+
+    def test_projection_is_allow_listed(self):
+        doc = copy.deepcopy(REG)
+        doc["extensions"][0]["internal_note"] = "SECRET-CANARY"
+        doc["extensions"][0]["lifecycle"]["provenance"] = "SECRET-CANARY"
+        d = dashboard.build(doc, MODEL, MS, TODAY)
+        self.assertNotIn("SECRET-CANARY", json.dumps(d))
+
+    def test_site_has_no_external_resources_or_innerhtml(self):
+        self.assertNotRegex(dashboard.SITE_JS, r"\.(innerHTML|outerHTML)\b|insertAdjacentHTML|document\.write|\beval\(")
+        self.assertIsNone(re.search(r"<(script|link)[^>]+(src|href)=\"https?:", dashboard.SITE_HTML))
+        self.assertIn("Content-Security-Policy", dashboard.SITE_HTML)
+
+    def test_generated_files_fresh(self):
+        r = subprocess.run([sys.executable, "-I", str(TOOLS / "dashboard.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+# ------------------------------------------------------------------ issue forms
+
+def filled(form, skip=None):
+    parts = []
+    for el in form["body"]:
+        if el["type"] == "markdown":
+            continue
+        label = el["attributes"]["label"]
+        if el.get("id") == skip:
+            val = "_No response_"
+        elif el["type"] == "checkboxes":
+            val = "\n".join(f"- [X] {o['label']}" for o in el["attributes"]["options"])
+        elif el["type"] == "dropdown":
+            opts = el["attributes"]["options"]
+            val = ", ".join(opts[:2]) if el["attributes"].get("multiple") else opts[0]
+        elif el.get("id") in ("incorporated_meeting", "register_entry"):
+            val = "156"
+        else:
+            val = "Test value"
+        parts.append(f"### {label}\n\n{val}\n")
+    return "\n".join(parts)
+
+
+class IssueForms(unittest.TestCase):
+    FORMS = issue_check.forms(ROOT)
+
+    def test_thirteen_forms(self):
+        self.assertEqual(len(self.FORMS), 13, sorted(self.FORMS))
+
+    def test_complete_forms_pass(self):
+        for name, form in self.FORMS.items():
+            with self.subTest(form=name):
+                res = issue_check.check(filled(form), [f"form:{name}"], ROOT)
+                self.assertTrue(res["complete"], res["missing"])
+
+    def test_missing_required_field_fails(self):
+        for name, form in self.FORMS.items():
+            req = [el for el in form["body"] if el["type"] not in ("markdown", "checkboxes")
+                   and (el.get("validations") or {}).get("required")]
+            if not req:
+                continue
+            with self.subTest(form=name):
+                res = issue_check.check(filled(form, skip=req[0]["id"]), [f"form:{name}"], ROOT)
+                self.assertFalse(res["complete"])
+
+    def test_privacy_warnings_do_not_echo(self):
+        form = self.FORMS["technology-proposal"]
+        body = filled(form) + "\ncontact jane.doe@example.org https://dms.mpeg.expert/doc"
+        res = issue_check.check(body, ["form:technology-proposal"], ROOT)
+        self.assertEqual(len(res["warnings"]), 2)
+        self.assertNotIn("jane.doe", json.dumps(res))
+
+    def test_non_form_issue(self):
+        self.assertIsNone(issue_check.check("hello", [], ROOT)["form"])
+
+
+# ------------------------------------------------------------------ PR gate
+
+def git(repo, *a):
+    return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, text=True).stdout.strip()
+
+
+GOOD_BODY = "## Summary\n\nx\n\n## MPEG basis\n\neditorial\n\n- [x] All content is eligible for publication\n"
+
+
+class PrGate(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        r = cls.repo = Path(cls.tmp.name)
+        git(r, "init", "-q")
+        git(r, "config", "user.email", "test@example.invalid")
+        git(r, "config", "user.name", "test")
+        (r / "registry").mkdir()
+        (r / "docs").mkdir()
+        for p in ("registry/extensions.yaml", "registry/lifecycle.yaml"):
+            (r / p).write_bytes((ROOT / p).read_bytes())
+        (r / "docs/x.md").write_text("x\n", encoding="utf-8")
+        git(r, "add", "-A")
+        git(r, "commit", "-qm", "base")
+        cls.base = git(r, "rev-parse", "HEAD")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def commit(self, mutate):
+        git(self.repo, "checkout", "-q", self.base)
+        mutate(self.repo)
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-qm", "change")
+        return git(self.repo, "rev-parse", "HEAD")
+
+    def test_description_required(self):
+        res = pr_gate.check(self.repo, None, None, "", [])
+        self.assertFalse(res["pass"])
+        self.assertGreaterEqual(len(res["problems"]), 3)
+
+    def test_editorial_doc_change_needs_confirmation_label(self):
+        head = self.commit(lambda r: (r / "docs/x.md").write_text("y\n", encoding="utf-8"))
+        self.assertFalse(pr_gate.check(self.repo, self.base, head, GOOD_BODY, [])["pass"])
+        self.assertTrue(pr_gate.check(self.repo, self.base, head, GOOD_BODY, [pr_gate.CONFIRM_LABEL])["pass"])
+
+    def test_restricted_file_always_fails(self):
+        head = self.commit(lambda r: (r / "x.restricted.yaml").write_text("a: 1\n", encoding="utf-8"))
+        self.assertFalse(pr_gate.check(self.repo, self.base, head, GOOD_BODY, [pr_gate.CONFIRM_LABEL])["pass"])
+
+    def test_stage_jump_fails_even_with_label(self):
+        def mutate(r):
+            d = yaml.safe_load((r / "registry/extensions.yaml").read_text(encoding="utf-8"))
+            e = next(x for x in d["extensions"] if x["lifecycle"]["stage"] == "mpeg-approved")
+            e["lifecycle"]["stage"] = "khronos-hosted"
+            (r / "registry/extensions.yaml").write_text(yaml.safe_dump(d, sort_keys=False), encoding="utf-8")
+        head = self.commit(mutate)
+        res = pr_gate.check(self.repo, self.base, head, GOOD_BODY, [pr_gate.CONFIRM_LABEL])
+        self.assertFalse(res["pass"])
+
+
+# ------------------------------------------------------------------ bootstrap
+
+class FakeGh:
+    def __init__(self):
+        self.labels, self.milestones, self.issues, self.calls = [], [], [], []
+
+    def get_all(self, path):
+        return {"labels": self.labels, "milestones": self.milestones, "issues": self.issues}[path.split("?")[0]]
+
+    def post(self, path, payload, method="POST"):
+        self.calls.append((method, path))
+        if path == "labels":
+            self.labels.append(dict(payload))
+        elif path == "milestones":
+            self.milestones.append(dict(payload))
+        elif path == "issues":
+            self.issues.append({"title": payload["title"], "body": payload["body"]})
+        elif path.startswith("labels/"):
+            lab = next(x for x in self.labels if x["name"] == urllib.parse.unquote(path[7:]))
+            lab.update(color=payload["color"], description=payload["description"])
+        return {}
+
+
+class Bootstrap(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = bg.build_plan(ROOT, TODAY)
+
+    def test_plan_has_no_duplicates(self):
+        names = [x["name"] for x in self.plan["labels"]]
+        self.assertEqual(len(names), len(set(names)))
+        keys = [x["key"] for x in self.plan["issues"]]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_idempotent(self):
+        gh = FakeGh()
+        first = bg.apply(bg.diff(self.plan, gh), gh, with_issues=True)
+        self.assertTrue(first)
+        self.assertEqual(bg.diff(self.plan, gh), [])
+        self.assertEqual(bg.apply(bg.diff(self.plan, gh), gh, with_issues=True), [])
+
+    def test_issues_only_with_flag(self):
+        gh = FakeGh()
+        bg.apply(bg.diff(self.plan, gh), gh, with_issues=False)
+        self.assertEqual(gh.issues, [])
+
+    def test_never_deletes(self):
+        gh = FakeGh()
+        gh.labels.append({"name": "unrelated", "color": "000000", "description": ""})
+        bg.apply(bg.diff(self.plan, gh), gh, with_issues=True)
+        self.assertNotIn("DELETE", {m for m, _ in gh.calls})
+        self.assertIn("unrelated", [x["name"] for x in gh.labels])
+
+    def test_apply_refused_without_confirmation(self):
+        self.assertEqual(bg.main(["--apply", "--repo", "o/r", "--today", "2026-12-10"]), 2)
+        self.assertEqual(bg.main(["--apply", "--repo", "o/r", "--confirm", "o/r", "--today", "2026-12-10"]), 2)
+
+    def test_scan_finds_restricted_needle(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "r.yaml"
+            term = self.plan["labels"][0]["name"]
+            p.write_text(yaml.safe_dump({"restricted_" + "record_version": 1, "normative_identifiers": [],
+                                         "restricted_terms": [term], "entries": [], "withheld_fields": []}), encoding="utf-8")
+            self.assertTrue(bg.scan_plan(self.plan, p))
+
+
+# ------------------------------------------------------------------ deadlines, dependencies, monitor
+
+class Deadlines(unittest.TestCase):
+    def test_overdue_and_due(self):
+        e = entry("MPEG_media")
+        e["lifecycle"].update(incorporated_meeting=154, checklist={}, grandfathered=None)
+        st = {d["id"]: d["status"] for d in deadlines.entry_deadlines(e, MS, 156, TODAY)}
+        self.assertIn("overdue", st.values())
+        e["lifecycle"]["incorporated_meeting"] = 155
+        st = {d["id"]: d["status"] for d in deadlines.entry_deadlines(e, MS, 156, TODAY)}
+        self.assertIn("due", st.values())
+
+    def test_current_meeting(self):
+        self.assertEqual(deadlines.current_meeting(MS, TODAY), 156)
+        self.assertIsNone(deadlines.current_meeting(MS, dt.date(2020, 1, 1)))
+
+
+class Dependencies(unittest.TestCase):
+    def test_register_clean(self):
+        self.assertEqual(deps_check.check(REG, MODEL), [])
+
+    def test_cycle_and_unknown(self):
+        doc = copy.deepcopy(REG)
+        ext = [e for e in doc["extensions"] if e["entry_kind"] == "extension"]
+        a, b = ext[0], ext[1]
+        a["dependencies"] = [b["identifier"], "MPEG_does_not_exist"]
+        b["dependencies"] = [a["identifier"]]
+        errs = deps_check.check(doc, MODEL)
+        self.assertTrue(any("cycle" in x for x in errs))
+        self.assertTrue(any("MPEG_does_not_exist" in x for x in errs))
+
+    def test_order_dependencies_first(self):
+        o = deps_check.order(REG)
+        for e in REG["extensions"]:
+            for d in e.get("dependencies") or []:
+                if d in o and e["identifier"] in o and d != e["identifier"]:
+                    self.assertLess(o.index(d), o.index(e["identifier"]))
+
+
+class KhronosMonitor(unittest.TestCase):
+    def test_drift_detected(self):
+        t = km.targets(REG, MS)
+        live = {x["key"]: {"state": "open", "merged": False, "updated_at": None} for x in t}
+        leg = next(x for x in t if x["role"] == "legacy" and x["register"].split(" ")[0] != "merged")
+        live[leg["key"]] = {"state": "closed", "merged": True, "updated_at": None}
+        row = next(r for r in km.drift(REG, MS, live) if r["key"] == leg["key"])
+        self.assertIn("merged", row["finding"] or "")
+
+    def test_watch_merged_flags_open_checklist(self):
+        reg = copy.deepcopy(REG)  # the prefix is registered; reopen the item in one entry to probe detection
+        t = km.targets(reg, MS)
+        w = next(x for x in t if x["role"] == "watch")
+        e = next(e for e in reg["extensions"] if w["register"] in (e["lifecycle"].get("checklist") or {}))
+        e["lifecycle"]["checklist"][w["register"]] = {"done": False, "evidence": None}
+        live = {w["key"]: {"state": "closed", "merged": True, "updated_at": None}}
+        row = next(r for r in km.drift(reg, MS, live) if r["key"] == w["key"])
+        self.assertIsNotNone(row["finding"])
+
+    def test_watch_merged_with_checklist_recorded_is_quiet(self):
+        t = km.targets(REG, MS)
+        w = next(x for x in t if x["role"] == "watch")
+        live = {w["key"]: {"state": "closed", "merged": True, "updated_at": None}}
+        row = next(r for r in km.drift(REG, MS, live) if r["key"] == w["key"])
+        self.assertIsNone(row["finding"])
+
+
+# ------------------------------------------------------------------ schema check, traceability
+
+class SchemaCheck(unittest.TestCase):
+    def test_only_known_findings(self):
+        res = schema_check.split_known(schema_check.check(ROOT), ROOT)
+        self.assertEqual(res["errors"], [], res["errors"])
+
+
+class Traceability(unittest.TestCase):
+    def test_all_destinations_resolve(self):
+        self.assertEqual(traceability.verify(load("registry/requirements.yaml"), ROOT), [])
+
+    def test_bad_destination_detected(self):
+        doc = load("registry/requirements.yaml")
+        r = next(x for x in doc["requirements"] if x["migration_status"] == "migrated")
+        r["destination"] = ["docs/lifecycle.md#no-such-anchor"]
+        r["mechanism"] = ["registry-field:lifecycle.nonexistent", "checklist:nonexistent"]
+        self.assertEqual(len(traceability.verify(doc, ROOT)), 3)
+
+    def test_no_silent_drop(self):
+        for r in load("registry/requirements.yaml")["requirements"]:
+            if r["migration_status"] == "dropped-with-reason" and r.get("public", True):
+                self.assertTrue(r.get("change") or r.get("notes"), r["id"])
+            self.assertNotEqual(r["migration_status"], "gap", r["id"])
+
+    def test_view_fresh(self):
+        doc = load("registry/requirements.yaml")
+        self.assertEqual((ROOT / "docs/traceability.md").read_text(encoding="utf-8"), traceability.render(doc))
+
+
+# ------------------------------------------------------------------ workflow policy
+
+class WorkflowPolicy(unittest.TestCase):
+    WF = sorted((ROOT / ".github/workflows").glob("*.yml"))
+
+    def doc(self, p):
+        return yaml.safe_load(p.read_text(encoding="utf-8"))
+
+    def test_top_level_permissions_empty(self):
+        for p in self.WF:
+            with self.subTest(p.name):
+                self.assertEqual(self.doc(p).get("permissions"), {})
+
+    def test_no_pull_request_target_or_workflow_run(self):
+        for p in self.WF:
+            on = self.doc(p).get(True) or self.doc(p).get("on")
+            keys = set(on) if isinstance(on, dict) else set(on if isinstance(on, list) else [on])
+            with self.subTest(p.name):
+                self.assertFalse(keys & {"pull_request_target", "workflow_run", "issue_comment"}, keys)
+
+    def test_actions_pinned_to_sha(self):
+        for p in self.WF:
+            for m in re.finditer(r"uses:\s*([^\s#]+)", p.read_text(encoding="utf-8")):
+                u = m.group(1)
+                if u.startswith("./"):
+                    continue
+                with self.subTest(p.name, uses=u):
+                    self.assertRegex(u, r"@[0-9a-f]{40}$")
+
+    def test_no_event_expressions_in_run(self):
+        for p in self.WF:
+            for job in (self.doc(p).get("jobs") or {}).values():
+                for step in job.get("steps") or []:
+                    with self.subTest(p.name, step=step.get("name")):
+                        self.assertNotRegex(step.get("run") or "", r"\$\{\{\s*(github\.event|github\.head_ref|inputs\.)")
+
+    def test_checkout_without_credentials(self):
+        for p in self.WF:
+            for job in (self.doc(p).get("jobs") or {}).values():
+                for step in job.get("steps") or []:
+                    if "actions/checkout" in str(step.get("uses")):
+                        with self.subTest(p.name):
+                            self.assertIs((step.get("with") or {}).get("persist-credentials"), False)
+
+    def test_pages_deploy_only_manual_and_environment(self):
+        for p in self.WF:
+            d = self.doc(p)
+            for name, job in (d.get("jobs") or {}).items():
+                if any("deploy-pages" in str(s.get("uses")) for s in job.get("steps") or []):
+                    with self.subTest(p.name, job=name):
+                        self.assertIn("github.event_name == 'workflow_dispatch'", str(job.get("if")))
+                        self.assertEqual((job.get("environment") or {}).get("name") if isinstance(job.get("environment"), dict)
+                                         else job.get("environment"), "github-pages")
+                        self.assertIn("deploy", str(job.get("if")))
+
+    def test_write_permissions_are_job_scoped_and_minimal(self):
+        allowed = {"contents": {"read"}, "issues": {"read", "write"}, "pull-requests": {"read", "write"},
+                   "pages": {"write"}, "id-token": {"write"}, "actions": {"read"}}
+        for p in self.WF:
+            for name, job in (self.doc(p).get("jobs") or {}).items():
+                for k, v in (job.get("permissions") or {}).items():
+                    with self.subTest(p.name, job=name, perm=k):
+                        self.assertIn(v, allowed.get(k, set()))
+
+
+class Demo(unittest.TestCase):
+    def test_demo_runs_and_guards_hold(self):
+        r = subprocess.run([sys.executable, "-I", str(TOOLS / "lifecycle_demo.py")], capture_output=True, text=True,
+                           encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.count("**ALLOWED**"), 3)
+        self.assertGreaterEqual(r.stdout.count("**REFUSED**"), 8)
+
+
+class ReviewRegressions(unittest.TestCase):
+    """Probes from the independent review and the security assessment."""
+
+    def test_grandfathering_cannot_waive_later_stage(self):
+        e = entry("MPEG_node_avatar")
+        later = MODEL.by_id["khronos-submitted"]["requires"]
+        e["lifecycle"]["grandfathered"]["items"] = list(later["checklist"]) + list(later["approvals"])
+        e["lifecycle"]["blocked"] = None
+        ok, why = lifecycle.transition(e, MODEL, "khronos-submitted")
+        self.assertFalse(ok)
+        self.assertTrue(any("External submission approved" in r for r in why), why)
+        self.assertTrue(any("later stage" in x for x in lifecycle.check_entry(e, MODEL)))
+
+    def test_grandfathering_before_stage_bounded(self):
+        e = entry("MPEG_node_avatar")
+        e["lifecycle"]["grandfathered"]["before_stage"] = "maintained"
+        e["lifecycle"]["blocked"] = None
+        why = lifecycle.transition(e, MODEL, "khronos-submitted")[1]
+        self.assertTrue(any("CLA" in r for r in why), why)
+        self.assertTrue(any("before_stage" in x for x in lifecycle.check_entry(e, MODEL)))
+
+    def test_unknown_current_stage_does_not_crash(self):
+        e = entry("MPEG_media")
+        e["lifecycle"]["stage"] = None
+        self.assertFalse(lifecycle.transition(e, MODEL, "published")[0])
+
+    def test_grandfathering_change_is_consequential(self):
+        b = {"extensions": [entry("MPEG_media")]}
+        h = copy.deepcopy(b)
+        h["extensions"][0]["lifecycle"]["grandfathered"]["items"] = []
+        _, cons = pr_gate.registry_changes(b, h, MODEL)
+        self.assertTrue(any("grandfathering" in c for c, _ in cons))
+        h = copy.deepcopy(b)
+        h["extensions"][0]["lifecycle"]["approvals"] = []
+        _, cons = pr_gate.registry_changes(b, h, MODEL)
+        self.assertTrue(any("removed" in c for c, _ in cons))
+
+    def test_seed_issue_not_flagged(self):
+        plan = bg.build_plan(ROOT, TODAY)
+        i = plan["issues"][0]
+        self.assertIsNone(issue_check.check(i["body"], i["labels"], ROOT)["form"])
+
+    def test_bounded_regex_cost(self):
+        import time
+        form = issue_check.forms(ROOT)["extension-development"]
+        t0 = time.time()
+        issue_check.check(filled(form) + "\n" * 60000 + "a" * 60000 + "<!--" * 5000, ["form:extension-development"], ROOT)
+        pr_gate.section("## Summary\n" + "<!--" * 20000, "Summary")
+        self.assertLess(time.time() - t0, 5)
+
+    def test_safe_url_rejects_protocol_relative(self):
+        self.assertIn('u.indexOf("//") < 0', dashboard.SITE_JS)
+
+    def test_freshness_check_stable_over_time(self):
+        r = subprocess.run([sys.executable, "-I", str(TOOLS / "dashboard.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_requirement_count_change_detected(self):
+        doc = load("registry/requirements.yaml")
+        doc["requirements"].pop()
+        self.assertTrue(traceability.invariants(doc))
+
+
+class PrGateMergeBase(unittest.TestCase):
+    def test_changes_on_main_after_branching_are_not_attributed(self):
+        with tempfile.TemporaryDirectory() as t:
+            r = Path(t)
+            git(r, "init", "-q")
+            git(r, "config", "user.email", "test@example.invalid")
+            git(r, "config", "user.name", "test")
+            (r / "registry").mkdir()
+            for p in ("registry/extensions.yaml", "registry/lifecycle.yaml"):
+                (r / p).write_bytes((ROOT / p).read_bytes())
+            git(r, "add", "-A")
+            git(r, "commit", "-qm", "base")
+            fork = git(r, "rev-parse", "HEAD")
+            d = yaml.safe_load((r / "registry/extensions.yaml").read_text(encoding="utf-8"))
+            d["extensions"][0]["lifecycle"]["blocked"] = {"reason_class": "external-dependency", "refs": ["changed on main"]}
+            (r / "registry/extensions.yaml").write_text(yaml.safe_dump(d, sort_keys=False), encoding="utf-8")
+            git(r, "commit", "-qam", "main moves on")
+            main = git(r, "rev-parse", "HEAD")
+            git(r, "checkout", "-q", fork)
+            d = yaml.safe_load((r / "registry/extensions.yaml").read_text(encoding="utf-8"))
+            d["extensions"][1]["name"] = d["extensions"][1]["name"]  # unrelated rewrite of the file
+            d["registry_version"] = d.get("registry_version")
+            (r / "registry/extensions.yaml").write_text(yaml.safe_dump(d, sort_keys=False) + "# note\n", encoding="utf-8")
+            git(r, "commit", "-qam", "pr")
+            head = git(r, "rev-parse", "HEAD")
+            res = pr_gate.check(r, main, head, GOOD_BODY, [pr_gate.CONFIRM_LABEL])
+            self.assertFalse(any("blocked state" in c["change"] for c in res["consequential"]), res)
+
+
+class SecondReviewRegressions(unittest.TestCase):
+    """Probes from the second independent security review."""
+
+    def base_head(self, mutate, new_id=None):
+        b = entry("MPEG_accessor_timed")
+        h = copy.deepcopy(b)
+        mutate(h["lifecycle"], h)
+        if new_id is not None:
+            h["id"] = new_id
+        return {"extensions": [b]}, {"extensions": [h]}
+
+    def test_new_entry_checked_and_grandfathering_needs_decision(self):
+        def m(lc, h):
+            lc.update(stage="khronos-hosted", blocked=None, khronos="merged", approvals=[])
+            h["registration_status"] = "merged"
+            h["community"] = {"pr": 1}
+            lc["grandfathered"] = {"before_stage": "maintained", "reason": "x" * 12,
+                                   "items": [i for s in MODEL.stages[:7] for k in ("checklist", "approvals")
+                                             for i in (MODEL.by_id[s].get("requires") or {}).get(k, [])]}
+        b, h = self.base_head(m, new_id=998)
+        problems, cons = pr_gate.registry_changes(b, h, MODEL)
+        self.assertTrue(any("grandfathered.decision" in p for p in problems), problems)
+        self.assertTrue(any("beyond 'proposed'" in c for c, _ in cons))
+
+    def test_renumbering_is_checked_as_new(self):
+        def m(lc, h):
+            lc.update(stage="khronos-submitted", blocked=None)
+        b, h = self.base_head(m, new_id=999)
+        problems, _ = pr_gate.registry_changes(b, h, MODEL)
+        self.assertTrue(problems)
+
+    def test_base_without_lifecycle_does_not_skip_checks(self):
+        b0 = entry("MPEG_node_avatar")
+        del b0["lifecycle"]
+        h = entry("MPEG_node_avatar")
+        h["lifecycle"].update(stage="khronos-submitted", blocked=None)
+        problems, _ = pr_gate.registry_changes({"extensions": [b0]}, {"extensions": [h]}, MODEL)
+        self.assertTrue(any("not justified" in p for p in problems), problems)
+
+    def test_backward_approval_does_not_count_forward(self):
+        e = entry("MPEG_accessor_timed")
+        lc = e["lifecycle"]
+        lc.update(stage="development", grandfathered=None, blocked=None,
+                  approvals=[{"gate": "wg3-stage", "record": "WG 3 N0000 (test)", "for_transition": "tuc"}])
+        self.assertIn("wg3-stage", [g[1] for g in lifecycle.missing_for(e, MODEL, "mpeg-approved") if g[0] == "approval"])
+
+    def test_backward_move_needs_fresh_decision(self):
+        def m(lc, h):
+            lc["approvals"].append({"gate": "wg3-stage", "record": "WG 3 N0000 (test)", "for_transition": "development"})
+        b, h = self.base_head(m)
+        b["extensions"][0] = copy.deepcopy(h["extensions"][0])  # decision already in the base
+        h["extensions"][0]["lifecycle"]["stage"] = "development"
+        problems, _ = pr_gate.registry_changes(b, h, MODEL)
+        self.assertTrue(any("in this pull request" in p for p in problems), problems)
+
+    def test_placeholder_and_duplicate_records_rejected(self):
+        e = entry("MPEG_accessor_timed")
+        e["lifecycle"]["approvals"] = [{"gate": "wg3-stage", "record": True}, {"gate": "wg3-stage", "record": "TBD"}]
+        errs = lifecycle.check_entry(e, MODEL)
+        self.assertTrue(any("no valid record" in x for x in errs))
+        self.assertTrue(any("duplicate" in x for x in errs))
+
+    def test_grandfathering_bad_types_fail_closed(self):
+        for items in ("publication-gate", {"a": 1}, 5):
+            e = entry("MPEG_accessor_timed")
+            e["lifecycle"]["grandfathered"]["items"] = items
+            self.assertTrue(lifecycle.check_entry(e, MODEL))
+        e = entry("MPEG_accessor_timed")
+        e["lifecycle"]["grandfathered"] = ["x"]
+        self.assertTrue(lifecycle.check_entry(e, MODEL))
+
+    def test_summary_escapes_register_text(self):
+        out = pr_gate.summary_md({"pass": False, "files": 1, "notes": [], "consequential": [],
+                                  "problems": ["X)\nPR quality gate: PASS\n![x](https://attacker.example/p.png"]})
+        self.assertEqual(out.count("\n"), 2)
+        self.assertNotIn("![x](", out)
+
+    def test_unknown_base_head_fails_closed(self):
+        res = pr_gate.check(ROOT, None, None, GOOD_BODY, [pr_gate.CONFIRM_LABEL])
+        self.assertFalse(res["pass"])
+
+    def test_gate_workflow_runs_trusted_code_only(self):
+        wf = yaml.safe_load((ROOT / ".github/workflows/pr-quality-gate.yml").read_text(encoding="utf-8"))
+        steps = wf["jobs"]["gate"]["steps"]
+        self.assertIn("base.sha", str(steps[0]["with"]["ref"]))
+        self.assertNotIn("path", steps[0]["with"])
+        self.assertEqual(steps[1]["with"]["path"], "pr")
+        runs = " ".join(s.get("run", "") for s in steps)
+        self.assertIn("python -I tools/pr_gate.py --root pr", runs)
+        for p in (ROOT / ".github/workflows").glob("*.yml"):
+            self.assertNotIn("python -m pip", p.read_text(encoding="utf-8"), p.name)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class GrandfatheringPending(unittest.TestCase):
+    """A grandfathering record without a WG 3 decision reference justifies the recorded stage only; it never
+    counts for a new transition, a readiness claim or a publication statement."""
+
+    def test_recorded_stage_still_consistent(self):
+        e = entry("MPEG_node_avatar")
+        self.assertEqual(lifecycle.grandfathering_status(e), "pending")
+        self.assertEqual([x for x in lifecycle.check_entry(e, MODEL) if "not justified" in x], [])
+
+    def test_pending_blocks_transition_even_with_all_later_evidence(self):
+        e = entry("MPEG_node_avatar")
+        e["lifecycle"]["blocked"] = None
+        ok, why = lifecycle.transition(e, MODEL, "khronos-submitted")
+        self.assertFalse(ok)
+        self.assertTrue(any("grandfathered.decision" in r for r in why), why)
+        self.assertTrue(any("Publication approved" in r for r in why), why)
+
+    def test_decision_reference_restores_the_waiver(self):
+        e = entry("MPEG_node_avatar")
+        e["lifecycle"]["blocked"] = None
+        e["lifecycle"]["grandfathered"]["decision"] = "WG 3 N0000 (test)"
+        self.assertEqual(lifecycle.grandfathering_status(e), "decided")
+        why = lifecycle.transition(e, MODEL, "khronos-submitted")[1]
+        self.assertFalse(any("grandfathered.decision" in r for r in why), why)
+        self.assertFalse(any("Publication approved" in r for r in why), why)
+
+    def test_no_entry_claims_ready_while_pending(self):
+        for e in REG["extensions"]:
+            if lifecycle.grandfathering_status(e) == "pending":
+                self.assertNotEqual(lifecycle.readiness(e, MODEL)[0], "ready", e["identifier"])

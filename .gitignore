@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# Restricted record and internal views: never commit (docs/publication.md)
+restricted/
+*.restricted.yaml

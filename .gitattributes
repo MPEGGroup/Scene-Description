@@ -1,0 +1,13 @@
+# Files of the procedures proposal use LF line endings on every platform.
+# Pre-existing extension folders are not affected.
+/.github/** text eol=lf
+/docs/** text eol=lf
+/migration/** text eol=lf
+/registry/** text eol=lf
+/templates/** text eol=lf
+/tools/** text eol=lf
+/LICENSES/** text eol=lf
+/*.md text eol=lf
+/REUSE.toml text eol=lf
+/.gitattributes text eol=lf
+/.gitignore text eol=lf

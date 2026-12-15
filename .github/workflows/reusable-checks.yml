@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+#
+# Reusable validation workflow (docs/automation.md#workflows).
+# Read-only: no secrets, no write permission, no write-back, no publication.
+name: Reusable checks
+on:
+  workflow_call:
+    inputs:
+      base:
+        description: Baseline commit of the change (empty = skip format and licence-metadata checks)
+        type: string
+        required: false
+        default: ""
+permissions: {}
+jobs:
+  checks:
+    name: Register, lifecycle, schemas, publication, licence metadata, generated views
+    concurrency:
+      group: checks-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      BASE: ${{ inputs.base }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0  # format and licence checks compare with the baseline
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Install pinned dependencies
+        run: python -I -m pip install --disable-pip-version-check --no-input -r tools/requirements.txt
+      - name: Unit tests
+        run: python -I -m unittest discover -s tools/tests
+      - name: Registry validation (schema, model, publication eligibility)
+        run: python -I tools/registry_report.py --check
+      - name: Lifecycle status consistency (stages justified by checklist, evidence and approvals)
+        run: python -I tools/lifecycle.py check
+      - name: Dependency checks
+        run: python -I tools/deps_check.py
+      - name: Schema and example validation
+        run: python -I tools/schema_check.py
+      - name: Publication eligibility (public rules; the restricted record is never available to CI)
+        run: python -I tools/publication_check.py
+      - name: Licence metadata (REUSE; files of the change)
+        if: env.BASE != ''
+        run: python -I tools/check_reuse.py --base "$BASE"
+      - name: Text format (LF, no trailing whitespace; files of the change)
+        if: env.BASE != ''
+        run: python -I tools/check_format.py --base "$BASE"
+      - name: Generated views are up to date (status pages, dashboard, traceability, extension views)
+        run: |
+          python -I tools/registry_report.py --out "$RUNNER_TEMP/status"
+          for f in "$RUNNER_TEMP"/status/*.md; do
+            diff <(grep -v '^Generated [0-9]' "$f") <(grep -v '^Generated [0-9]' "docs/status/$(basename "$f")") \
+              || { echo "::error::docs/status/$(basename "$f") is stale; run tools/registry_report.py"; exit 1; }
+          done
+          python -I tools/dashboard.py --check
+          python -I tools/traceability.py --check
+          python -I tools/environment.py --check
+          python -I tools/contributors.py --check
