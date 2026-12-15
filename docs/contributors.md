@@ -26,24 +26,24 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 | Group | Extensions | Legacy PR | Prepared | Validation (PASS / FAIL / NOT RUN) | Blockers | Issue |
 | --- | --- | --- | --- | --- | --- | --- |
-| [MPEG_haptic and MPEG_haptic_material](#haptic) | `MPEG_haptic`, `MPEG_haptic_material` | [KhronosGroup/glTF#2502](https://github.com/KhronosGroup/glTF/pull/2502) | yes | 86 / 1 / 3 | Licensing / copyright metadata, Normative decision | to be opened |
-| [MPEG_scene_interactivity and MPEG_node_interactivity](#interactivity) | `MPEG_scene_interactivity`, `MPEG_node_interactivity` | [KhronosGroup/glTF#2503](https://github.com/KhronosGroup/glTF/pull/2503) | yes | 90 / 8 / 2 | Licensing / copyright metadata, Normative decision, Publication restriction | to be opened |
-| [MPEG_primitive_V3C](#v3c) | `MPEG_primitive_V3C` | [KhronosGroup/glTF#2535](https://github.com/KhronosGroup/glTF/pull/2535) | yes | 60 / 1 / 2 | Licensing / copyright metadata, Normative decision | to be opened |
-| [MPEG_sampler_YCbCr](#ycbcr) | `MPEG_sampler_YCbCr` | [KhronosGroup/glTF#2536](https://github.com/KhronosGroup/glTF/pull/2536) | yes | 45 / 1 / 2 | Licensing / copyright metadata, Normative decision | to be opened |
-| [MPEG_material_stereo](#material-stereo) | `MPEG_material_stereo` | [KhronosGroup/glTF#2554](https://github.com/KhronosGroup/glTF/pull/2554) | yes | 45 / 0 / 2 | Licensing / copyright metadata, Normative decision, Publication restriction | to be opened |
-| [MPEG_gaussian_splatting_transport](#gaussian-splatting-transport) | `MPEG_gaussian_splatting_transport` | [KhronosGroup/glTF#2573](https://github.com/KhronosGroup/glTF/pull/2573) | yes | 74 / 0 / 2 | Licensing / copyright metadata, Normative decision, Publication restriction | to be opened |
-| [MPEG_node_avatar](#node-avatar) | `MPEG_node_avatar` | [KhronosGroup/glTF#2574](https://github.com/KhronosGroup/glTF/pull/2574) | yes | 50 / 0 / 2 | Licensing / copyright metadata | to be opened |
-| [MPEG_anchor](#anchor) | `MPEG_anchor` | [KhronosGroup/glTF#2575](https://github.com/KhronosGroup/glTF/pull/2575) | yes | 94 / 4 / 2 | Licensing / copyright metadata, Normative decision, Publication restriction | to be opened |
-| [MPEG_lights_texture_based and MPEG_lights_punctual](#lighting) | `MPEG_lights_texture_based`, `MPEG_lights_punctual` | [KhronosGroup/glTF#2576](https://github.com/KhronosGroup/glTF/pull/2576) | yes | 79 / 0 / 3 | Licensing / copyright metadata, Normative decision, Publication restriction | to be opened |
-| [MPEG_node_mapping](#node-mapping) | `MPEG_node_mapping` | none | no | — | Licensing / copyright metadata, Publication restriction | to be opened |
-| [MPEG_audio_spatial (2nd-edition update)](#audio-spatial-ed2) | `MPEG_audio_spatial` | none | no | — | Licensing / copyright metadata | to be opened |
-| [MPEG_media (2nd-edition update)](#media-ed2) | `MPEG_media` | none | no | — | Licensing / copyright metadata | to be opened |
+| [MPEG_haptic and MPEG_haptic_material](#haptic) | `MPEG_haptic`, `MPEG_haptic_material` | [KhronosGroup/glTF#2502](https://github.com/KhronosGroup/glTF/pull/2502) | yes | 86 / 1 / 3 | Licensing / copyright metadata, Normative decision | [#28](https://github.com/MPEGGroup/Scene-Description/issues/28) |
+| [MPEG_scene_interactivity and MPEG_node_interactivity](#interactivity) | `MPEG_scene_interactivity`, `MPEG_node_interactivity` | [KhronosGroup/glTF#2503](https://github.com/KhronosGroup/glTF/pull/2503) | yes | 90 / 8 / 2 | Licensing / copyright metadata, Normative decision, Publication restriction | [#29](https://github.com/MPEGGroup/Scene-Description/issues/29) |
+| [MPEG_primitive_V3C](#v3c) | `MPEG_primitive_V3C` | [KhronosGroup/glTF#2535](https://github.com/KhronosGroup/glTF/pull/2535) | yes | 60 / 1 / 2 | Licensing / copyright metadata, Normative decision | [#30](https://github.com/MPEGGroup/Scene-Description/issues/30) |
+| [MPEG_sampler_YCbCr](#ycbcr) | `MPEG_sampler_YCbCr` | [KhronosGroup/glTF#2536](https://github.com/KhronosGroup/glTF/pull/2536) | yes | 45 / 1 / 2 | Licensing / copyright metadata, Normative decision | [#31](https://github.com/MPEGGroup/Scene-Description/issues/31) |
+| [MPEG_material_stereo](#material-stereo) | `MPEG_material_stereo` | [KhronosGroup/glTF#2554](https://github.com/KhronosGroup/glTF/pull/2554) | yes | 45 / 0 / 2 | Licensing / copyright metadata, Normative decision, Publication restriction | [#32](https://github.com/MPEGGroup/Scene-Description/issues/32) |
+| [MPEG_gaussian_splatting_transport](#gaussian-splatting-transport) | `MPEG_gaussian_splatting_transport` | [KhronosGroup/glTF#2573](https://github.com/KhronosGroup/glTF/pull/2573) | yes | 74 / 0 / 2 | Licensing / copyright metadata, Normative decision, Publication restriction | [#33](https://github.com/MPEGGroup/Scene-Description/issues/33) |
+| [MPEG_node_avatar](#node-avatar) | `MPEG_node_avatar` | [KhronosGroup/glTF#2574](https://github.com/KhronosGroup/glTF/pull/2574) | yes | 50 / 0 / 2 | Licensing / copyright metadata | [#34](https://github.com/MPEGGroup/Scene-Description/issues/34) |
+| [MPEG_anchor](#anchor) | `MPEG_anchor` | [KhronosGroup/glTF#2575](https://github.com/KhronosGroup/glTF/pull/2575) | yes | 94 / 4 / 2 | Licensing / copyright metadata, Normative decision, Publication restriction | [#35](https://github.com/MPEGGroup/Scene-Description/issues/35) |
+| [MPEG_lights_texture_based and MPEG_lights_punctual](#lighting) | `MPEG_lights_texture_based`, `MPEG_lights_punctual` | [KhronosGroup/glTF#2576](https://github.com/KhronosGroup/glTF/pull/2576) | yes | 79 / 0 / 3 | Licensing / copyright metadata, Normative decision, Publication restriction | [#36](https://github.com/MPEGGroup/Scene-Description/issues/36) |
+| [MPEG_node_mapping](#node-mapping) | `MPEG_node_mapping` | none | no | — | Licensing / copyright metadata, Publication restriction | [#37](https://github.com/MPEGGroup/Scene-Description/issues/37) |
+| [MPEG_audio_spatial (2nd-edition update)](#audio-spatial-ed2) | `MPEG_audio_spatial` | none | no | — | Licensing / copyright metadata | [#38](https://github.com/MPEGGroup/Scene-Description/issues/38) |
+| [MPEG_media (2nd-edition update)](#media-ed2) | `MPEG_media` | none | no | — | Licensing / copyright metadata | [#39](https://github.com/MPEGGroup/Scene-Description/issues/39) |
 
 <a id="haptic"></a>
 
 ## MPEG_haptic and MPEG_haptic_material
 
-- **Extensions:** `MPEG_haptic`, `MPEG_haptic_material` (register 10, 11); legacy pull request [KhronosGroup/glTF#2502](https://github.com/KhronosGroup/glTF/pull/2502); issue to be opened.
+- **Extensions:** `MPEG_haptic`, `MPEG_haptic_material` (register 10, 11); legacy pull request [KhronosGroup/glTF#2502](https://github.com/KhronosGroup/glTF/pull/2502); issue [#28](https://github.com/MPEGGroup/Scene-Description/issues/28).
 - **Specification baseline:** ISO/IEC 23090-14:2025 (2nd edition, published 2025-11-07): MPEG_haptic G.3.1-G.3.2, Tables 71-73, schema A.12; MPEG_haptic_material G.3.3, Tables 74-78 (G.3.4 Table 79: processing examples).
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `0a36d34` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 86 PASS, 1 FAIL, 3 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
@@ -70,7 +70,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_scene_interactivity and MPEG_node_interactivity
 
-- **Extensions:** `MPEG_scene_interactivity`, `MPEG_node_interactivity` (register 12, 25); legacy pull request [KhronosGroup/glTF#2503](https://github.com/KhronosGroup/glTF/pull/2503); issue to be opened.
+- **Extensions:** `MPEG_scene_interactivity`, `MPEG_node_interactivity` (register 12, 25); legacy pull request [KhronosGroup/glTF#2503](https://github.com/KhronosGroup/glTF/pull/2503); issue [#29](https://github.com/MPEGGroup/Scene-Description/issues/29).
 - **Specification baseline:** ISO/IEC 23090-14:2025 (2nd edition): MPEG_scene_interactivity 8.2.2.1, Tables 32-50; MPEG_node_interactivity 8.2.2.2, Tables 51-52; 8.2.3; schema A.13. ISO/IEC 23090-14:2025/Amd 1 (accepted; under publication, ISO stage 60.00; amendment pointers withheld until publication).
 - **What am I responsible for?** Extension coordinator (proposed; not confirmed at AHG 2026-12-14).
 - **What has already been prepared?** Migration candidate `6130e02` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 90 PASS, 8 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
@@ -100,7 +100,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_primitive_V3C
 
-- **Extensions:** `MPEG_primitive_V3C` (register 15); legacy pull request [KhronosGroup/glTF#2535](https://github.com/KhronosGroup/glTF/pull/2535); issue to be opened.
+- **Extensions:** `MPEG_primitive_V3C` (register 15); legacy pull request [KhronosGroup/glTF#2535](https://github.com/KhronosGroup/glTF/pull/2535); issue [#30](https://github.com/MPEGGroup/Scene-Description/issues/30).
 - **Specification baseline:** ISO/IEC 23090-14:2025 (2nd edition, published 2025-11-07): G.1, Tables 60-69; electronic insert ed-2 MPEG_primitive_V3C (4 schema files).
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `89f1be7` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 60 PASS, 1 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
@@ -129,7 +129,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_sampler_YCbCr
 
-- **Extensions:** `MPEG_sampler_YCbCr` (register 16); legacy pull request [KhronosGroup/glTF#2536](https://github.com/KhronosGroup/glTF/pull/2536); issue to be opened.
+- **Extensions:** `MPEG_sampler_YCbCr` (register 16); legacy pull request [KhronosGroup/glTF#2536](https://github.com/KhronosGroup/glTF/pull/2536); issue [#31](https://github.com/MPEGGroup/Scene-Description/issues/31).
 - **Specification baseline:** ISO/IEC 23090-14:2025 (2nd edition, published 2025-11-07): G.2, Table 70; electronic insert ed-2 MPEG_sampler_YCbCr.
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `5ead5d2` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 45 PASS, 1 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
@@ -158,7 +158,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_material_stereo
 
-- **Extensions:** `MPEG_material_stereo` (register 18); legacy pull request [KhronosGroup/glTF#2554](https://github.com/KhronosGroup/glTF/pull/2554); issue to be opened.
+- **Extensions:** `MPEG_material_stereo` (register 18); legacy pull request [KhronosGroup/glTF#2554](https://github.com/KhronosGroup/glTF/pull/2554); issue [#32](https://github.com/MPEGGroup/Scene-Description/issues/32).
 - **Specification baseline:** ISO/IEC 23090-14:2025/Amd 1 (accepted; under publication); details held in the MPEG document system pending publication.
 - **What am I responsible for?** Extension coordinator (proposed; not confirmed at AHG 2026-12-14).
 - **What has already been prepared?** Migration candidate `90d6aa3` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 45 PASS, 0 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
@@ -185,7 +185,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_gaussian_splatting_transport
 
-- **Extensions:** `MPEG_gaussian_splatting_transport` (register 17); legacy pull request [KhronosGroup/glTF#2573](https://github.com/KhronosGroup/glTF/pull/2573); issue to be opened.
+- **Extensions:** `MPEG_gaussian_splatting_transport` (register 17); legacy pull request [KhronosGroup/glTF#2573](https://github.com/KhronosGroup/glTF/pull/2573); issue [#33](https://github.com/MPEGGroup/Scene-Description/issues/33).
 - **Specification baseline:** ISO/IEC 23090-14:2025/Amd 1 (accepted; under publication, ISO stage 60.00; amendment pointers withheld until publication). Public basis of the identifier: KhronosGroup/glTF#2573.
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `714af29` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 74 PASS, 0 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
@@ -212,7 +212,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_node_avatar
 
-- **Extensions:** `MPEG_node_avatar` (register 14); legacy pull request [KhronosGroup/glTF#2574](https://github.com/KhronosGroup/glTF/pull/2574); issue to be opened.
+- **Extensions:** `MPEG_node_avatar` (register 14); legacy pull request [KhronosGroup/glTF#2574](https://github.com/KhronosGroup/glTF/pull/2574); issue [#34](https://github.com/MPEGGroup/Scene-Description/issues/34).
 - **Specification baseline:** ISO/IEC 23090-14:2025 (2nd edition, published 2025-11-07): 8.3, Tables 53-54.
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `e1ee110` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 50 PASS, 0 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
@@ -237,7 +237,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_anchor
 
-- **Extensions:** `MPEG_anchor` (register 9); legacy pull request [KhronosGroup/glTF#2575](https://github.com/KhronosGroup/glTF/pull/2575); issue to be opened.
+- **Extensions:** `MPEG_anchor` (register 9); legacy pull request [KhronosGroup/glTF#2575](https://github.com/KhronosGroup/glTF/pull/2575); issue [#35](https://github.com/MPEGGroup/Scene-Description/issues/35).
 - **Specification baseline:** ISO/IEC 23090-14:2025 (2nd edition): 8.1, Tables 27-31; schema A.11. ISO/IEC 23090-14:2025/Amd 1 (accepted; under publication, ISO stage 60.00; amendment pointers withheld until publication).
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `077e7af` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 94 PASS, 4 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
@@ -267,7 +267,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_lights_texture_based and MPEG_lights_punctual
 
-- **Extensions:** `MPEG_lights_texture_based`, `MPEG_lights_punctual` (register 13, 26); legacy pull request [KhronosGroup/glTF#2576](https://github.com/KhronosGroup/glTF/pull/2576); issue to be opened.
+- **Extensions:** `MPEG_lights_texture_based`, `MPEG_lights_punctual` (register 13, 26); legacy pull request [KhronosGroup/glTF#2576](https://github.com/KhronosGroup/glTF/pull/2576); issue [#36](https://github.com/MPEGGroup/Scene-Description/issues/36).
 - **Specification baseline:** ISO/IEC 23090-14:2025 (2nd edition): MPEG_lights_texture_based 8.4.2.1, Tables 55-57, 8.4.3, schema A.15; MPEG_lights_punctual 8.4.2.2, Table 58, 8.4.3. For MPEG_lights_punctual also ISO/IEC 23090-14:2025/Amd 1 (accepted; under publication, ISO stage 60.00; amendment pointers withheld until publication).
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `d111d33` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 79 PASS, 0 FAIL, 3 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
@@ -297,7 +297,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_node_mapping
 
-- **Extensions:** `MPEG_node_mapping` (register 21); legacy pull request none; issue to be opened.
+- **Extensions:** `MPEG_node_mapping` (register 21); legacy pull request none; issue [#37](https://github.com/MPEGGroup/Scene-Description/issues/37).
 - **Specification baseline:** ISO/IEC 23090-14:2025/Amd 1 (accepted; under publication); details held in the MPEG document system pending publication.
 - **What am I responsible for?** WG 3 (extension coordinator not yet assigned).
 - **What has already been prepared?** Nothing yet.
@@ -323,7 +323,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_audio_spatial (2nd-edition update)
 
-- **Extensions:** `MPEG_audio_spatial` (register 23); legacy pull request none; issue to be opened.
+- **Extensions:** `MPEG_audio_spatial` (register 23); legacy pull request none; issue [#38](https://github.com/MPEGGroup/Scene-Description/issues/38).
 - **Specification baseline:** ISO/IEC 23090-14:2025 (2nd edition, published 2025-11-07): 5.4.1, Tables 13-18.
 - **What am I responsible for?** WG 3 (extension coordinator not yet assigned).
 - **What has already been prepared?** Nothing yet.
@@ -348,7 +348,7 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 
 ## MPEG_media (2nd-edition update)
 
-- **Extensions:** `MPEG_media` (register 24); legacy pull request none; issue to be opened.
+- **Extensions:** `MPEG_media` (register 24); legacy pull request none; issue [#39](https://github.com/MPEGGroup/Scene-Description/issues/39).
 - **Specification baseline:** ISO/IEC 23090-14:2025 (2nd edition, published 2025-11-07): 5.2.1, Tables 3-6.
 - **What am I responsible for?** WG 3 (extension coordinator not yet assigned).
 - **What has already been prepared?** Nothing yet.
