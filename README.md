@@ -91,7 +91,7 @@ Status values:
   1st-edition asset snapshot.
 
 <!-- BEGIN GENERATED REGISTER (tools/environment.py; do not edit) -->
-Generated 2026-12-13 from the public register and [registry/implementations.yaml](registry/implementations.yaml). Each name opens the extension view. Full lifecycle dashboard: [docs/dashboard.md](docs/dashboard.md); interactive view: [site/](site/index.html).
+Generated 2026-12-15 from the public register and [registry/implementations.yaml](registry/implementations.yaml). Each name opens the extension view. Full lifecycle dashboard: [docs/dashboard.md](docs/dashboard.md); interactive view: [site/](site/index.html).
 
 | Extension | Edition | ISO stage | Khronos | Example | Reference SW | Validator | Test assets | External impl. |
 |---|---|---|---|---|---|---|---|---|
@@ -137,7 +137,7 @@ Generated 2026-12-13 from the public register and [registry/implementations.yaml
 How the external resources relate to this repository: [docs/ecosystem.md](docs/ecosystem.md).
 
 <!-- BEGIN GENERATED IMPLEMENTATIONS (tools/environment.py; do not edit) -->
-Generated 2026-12-13. Per-extension details: [docs/implementations.md](docs/implementations.md). Only ISO/IEC deliverables are MPEG deliverables; an MPEG repository pull request is work in review, and external experience is never reference software or proof of conformance. For reference software and validator, *verified* means that handling of the identifier was seen in the code of the public snapshot (read, not executed). Validator unit tests and the processing of the agreed test scenario are not assessed; the public validator snapshot 1.1.1 contains no unit tests.
+Generated 2026-12-15. Per-extension details: [docs/implementations.md](docs/implementations.md). Only ISO/IEC deliverables are MPEG deliverables; an MPEG repository pull request is work in review, and external experience is never reference software or proof of conformance. For reference software and validator, *verified* means that handling of the identifier was seen in the code of the public snapshot (read, not executed). Validator unit tests and the processing of the agreed test scenario are not assessed; the public validator snapshot 1.1.1 contains no unit tests.
 
 | Kind | Provider | Implementation or resource | Version | Status | Extensions |
 |---|---|---|---|---|---|
@@ -147,7 +147,7 @@ Generated 2026-12-13. Per-extension details: [docs/implementations.md](docs/impl
 | MPEG deliverable (ISO/IEC) | ISO/IEC | [ISO/IEC 23090-24 Amd 1 assets](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/) | assets-1.0 | verified | 5 |
 | MPEG deliverable (ISO/IEC) | ISO/IEC | [ISO/IEC 23090-24 Amd 1 glTF validator](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/) | 1.1.1 | verified | 11 |
 | MPEG deliverable (ISO/IEC) | ISO/IEC | [ISO/IEC 23090-24 Amd 1 reference software (pympegsd)](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/) | reference-v3.0 | verified | 14 |
-| MPEG repository (in review) | MPEGGroup GitHub | [MPEGGroup/glTF-Validator pull request 1](https://github.com/MPEGGroup/glTF-Validator/pull/1) | e779804 | in review | 6 |
+| MPEG repository (in review) | MPEGGroup GitHub | [MPEGGroup/glTF-Validator pull request 1](https://github.com/MPEGGroup/glTF-Validator/pull/1) | b1f6230 | in review | 6 |
 | External experience | 5G-MAG | [5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)](https://github.com/5G-MAG/glTF-Validator/tree/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/) | c7a14ca | in review | 6 |
 | External experience | 5G-MAG | [rt-xr-blender-exporter](https://github.com/5G-MAG/rt-xr-blender-exporter/tree/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/) | 8c55d75 (main; latest release v1.1.0) | verified | 6 |
 | External experience | 5G-MAG | [rt-xr-content](https://github.com/5G-MAG/rt-xr-content/tree/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/) | 6c04a78 (main) | verified | 10 |
@@ -261,7 +261,7 @@ rules and unit tests with positive and negative sample files (WG 3 N1771 clause 
 ## 10 Repository locations and responsibilities
 
 <!-- BEGIN GENERATED REPOSITORIES (tools/environment.py; do not edit) -->
-Generated 2026-12-13 from [registry/repositories.yaml](registry/repositories.yaml); details and audit methods: [docs/repositories.md](docs/repositories.md).
+Generated 2026-12-15 from [registry/repositories.yaml](registry/repositories.yaml); details and audit methods: [docs/repositories.md](docs/repositories.md).
 
 **MPEGGroup on GitHub (public)**
 
@@ -269,7 +269,7 @@ Generated 2026-12-13 from [registry/repositories.yaml](registry/repositories.yam
 |---|---|---|---|---|
 | [MPEGGroup/Scene-Description](https://github.com/MPEGGroup/Scene-Description) | 23090-14, 23090-24 | Public entry point; extension packages, register, contributor workflow and navigation (this repository). | Scene Description BoG chair; register maintainers (docs/governance.md) | verified (2026-12-11) |
 | [MPEGGroup/glTF](https://github.com/MPEGGroup/glTF) | 23090-14 | Fork of KhronosGroup/glTF holding draft extension packages on dev/* and rel/* branches. | Extension coordinators | verified (2026-12-11) |
-| [MPEGGroup/glTF-Validator](https://github.com/MPEGGroup/glTF-Validator) | 23090-24 | Public fork of KhronosGroup/glTF-Validator for an upstream validator contribution (WG 3 N1771 clause 6.1.2). | Validator contributors; Part 24 editors | verified (2026-12-11) |
+| [MPEGGroup/glTF-Validator](https://github.com/MPEGGroup/glTF-Validator) | 23090-24 | Public fork of KhronosGroup/glTF-Validator for an upstream validator contribution (WG 3 N1771 clause 6.1.2). | Validator contributors; Part 24 editors | verified (2026-12-15) |
 | [MPEGGroup/AhG-Scene-Description](https://github.com/MPEGGroup/AhG-Scene-Description) | 23090-14 | Legacy AHG repository (last activity 2020); two open example requests. | Scene Description BoG chair | verified (2026-12-11) |
 
 **MPEG GitLab (MPEG account required)**

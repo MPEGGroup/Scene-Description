@@ -5,7 +5,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # Extension catalogue
 
-Generated 2026-12-13 by `tools/environment.py` from the public register. Each name opens the extension page: specification, schema, Khronos registration, ISO/IEC 23090-24 deliverables, implementations and known gaps.
+Generated 2026-12-15 by `tools/environment.py` from the public register. Each name opens the extension page: specification, schema, Khronos registration, ISO/IEC 23090-24 deliverables, implementations and known gaps.
 
 Related views: [missing deliverables](../gaps.md) · [Khronos registration and discussions](../khronos-status.md) · [implementations, tools and demonstrations](../implementations.md)
 

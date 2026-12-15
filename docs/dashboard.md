@@ -12,7 +12,7 @@ required MPEG deliverables; this page carries the full lifecycle view (stage, re
 
 ## Extension dashboard
 
-Generated 2026-12-13 from the public register (proposed; not yet approved by WG 3). Interactive view with filters: [site/index.html](../site/index.html) (GitHub Pages). Stages and readiness: [docs/lifecycle.md](../docs/lifecycle.md).
+Generated 2026-12-15 from the public register (proposed; not yet approved by WG 3). Interactive view with filters: [site/index.html](../site/index.html) (GitHub Pages). Stages and readiness: [docs/lifecycle.md](../docs/lifecycle.md).
 
 ### Overview by edition and lifecycle stage
 

@@ -7,7 +7,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # MPEG glTF extension status
 
-Generated 2026-12-13. Proposed register. One `extension` row per normative identifier, plus `update` rows for later normative revisions submitted as update pull requests. Feature groups are labels only; legacy pull requests may be shared between identifiers.
+Generated 2026-12-15. Proposed register. One `extension` row per normative identifier, plus `update` rows for later normative revisions submitted as update pull requests. Feature groups are labels only; legacy pull requests may be shared between identifiers.
 
 Legend: (h) = reported by the historical spreadsheet only, (?) = unresolved; unmarked = verified against a primary source (see registry provenance).
 

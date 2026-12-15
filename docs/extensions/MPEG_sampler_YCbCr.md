@@ -5,7 +5,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # MPEG_sampler_YCbCr
 
-Generated 2026-12-13 by `tools/environment.py` from the public register (proposed; not yet approved by WG 3). The ISO/IEC text is authoritative for normative content.
+Generated 2026-12-15 by `tools/environment.py` from the public register (proposed; not yet approved by WG 3). The ISO/IEC text is authoritative for normative content.
 
 Adds YCbCr sampler conversion information for textures.
 
@@ -43,7 +43,7 @@ For reference software and validator, *verified* means that handling of the iden
 |---|---|---|---|
 | Example content | within one MPEG meeting (N1771 3.1) | verified | [Example in the ISO/IEC 23090-14:2025 electronic insert ed-2](https://standards.iso.org/iso-iec/23090/-14/ed-2/en/) |
 | Reference software | within two MPEG meetings (N1771 3.1) | verified | [ISO/IEC 23090-24 Amd 1 reference software (pympegsd) reference-v3.0](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/) |
-| Validator rules | within two MPEG meetings (conformance software, N1771 3.1) | in review | [MPEGGroup/glTF-Validator pull request 1 e779804](https://github.com/MPEGGroup/glTF-Validator/pull/1) |
+| Validator rules | within two MPEG meetings (conformance software, N1771 3.1) | in review | [MPEGGroup/glTF-Validator pull request 1 b1f6230](https://github.com/MPEGGroup/glTF-Validator/pull/1) |
 | Test assets / conformance content | with the validator unit tests (N1771 2.8) | not found | — |
 
 ### MPEG reference software and conformance evidence
@@ -52,7 +52,7 @@ For reference software and validator, *verified* means that handling of the iden
 |---|---|---|---|---|---|---|---|
 | Reference software | ISO/IEC | [ISO/IEC 23090-24 Amd 1 reference software (pympegsd)](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/) | reference-v3.0 | verified | ISO/IEC 23090-14 as implemented in reference-v3.0 | identifier handled in pympegsd/exchange/gltf/ycbcr_sampler.py — Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited. | 2026-12-11 |
 | Validator | ISO/IEC | [ISO/IEC 23090-24 Amd 1 glTF validator](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/) | 1.1.1 | not found | ISO/IEC 23090-14 as implemented in validator 1.1.1 | rules present but registered under a misspelt identifier; mpeg_extensions/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart — Extension registered under the misspelt name 'MPEG_sampler_YCbrCr'; documents using MPEG_sampler_YCbCr are not matched (see docs/known-discrepancies.md). | 2026-12-11 |
-| Validator | MPEGGroup GitHub | [MPEGGroup/glTF-Validator pull request 1](https://github.com/MPEGGroup/glTF-Validator/pull/1) | e779804 | in review | ISO/IEC 23090-14 (not stated) | PR files: implementation and unit test for the identifier — Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable. | 2026-12-11 |
+| Validator | MPEGGroup GitHub | [MPEGGroup/glTF-Validator pull request 1](https://github.com/MPEGGroup/glTF-Validator/pull/1) | b1f6230 | in review | ISO/IEC 23090-14 (not stated) | PR files: implementation and unit test for the identifier — Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable. Head b1f6230 includes the 5G-MAG review fixes. No CI run yet; licensing of the sources (derived from the ISO/IEC 23090-24 Amd 1 validator 1.1.1, BSD-3-Clause) pending a decision. Not verified conformance. | 2026-12-15 |
 | Test assets | ISO/IEC | [ISO/IEC 23090-24 test assets (public snapshots)](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/) | assets-main (ed-1); assets-1.0 (Amd 1) | not found | n/a | no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0 — The live MPEG GitLab asset repositories were not audited and may contain later work. | 2026-12-11 |
 
 ## External implementation experience
@@ -66,7 +66,7 @@ Independent implementations, content, authoring tools and demonstrations. They a
 | Reference scenes / content | 5G-MAG | [rt-xr-content](https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene_ycbcr.gltf) | 6c04a78 (main) | verified | ISO/IEC 23090-14:2024(E) (PRs #41, #47) | TV/scene_ycbcr.gltf, TV/scene_ycbcr_44k.gltf — 2 scene(s) on main list it in extensionsUsed. Added by PR #47. | 2026-12-11 |
 | Implementation | 5G-MAG | [rt-xr-maf-native](https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/subprojects/avpipeline/src/Decoder.cpp) | e21d046 (main; release tag '7' = 28c0125) | verified | ISO/IEC 23090-14:2024 (code comments); README links edition 1 | subprojects/avpipeline/src/Decoder.cpp — Decoder keeps YCbCr planes; conversion left to renderer per MPEG_sampler_YCbCr. | 2026-12-11 |
 | Validator (external) | 5G-MAG | [mpegi-sd-validator (closed PR rt-xr-content#45)](https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py) | ad15edb (PR #45 head; closed unmerged) | not found | undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2); schemas MPEGGroup/Scene-Description@5e39101 | tools/mpegi-sd-validator: known name only (no schema in MPEG repo) — Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged on 2026-10-24 with changes requested. | 2026-12-11 |
-| Validator (external) | 5G-MAG | [5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)](https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart) | c7a14ca | in review | undated ISO/IEC 23090-14 (clause numbers per commit) | lib/src/ext/MPEG_sampler_ycbcr/ — Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Directory lower-case; identifier 'MPEG_sampler_YCbCr'. | 2026-12-11 |
+| Validator (external) | 5G-MAG | [5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)](https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart) | c7a14ca | in review | undated ISO/IEC 23090-14 (clause numbers per commit) | lib/src/ext/MPEG_sampler_ycbcr/ — Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; same tree as MPEGGroup/glTF-Validator#1 head b1f6230 since 2026-12-14; absent from fork branches main/development. Directory lower-case; identifier 'MPEG_sampler_YCbCr'. | 2026-12-11 |
 
 ## Known gaps and issues
 

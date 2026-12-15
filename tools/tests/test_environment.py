@@ -356,3 +356,15 @@ class PublicSiteBuild(unittest.TestCase):
             out = Path(tmp) / "site"
             self.assertEqual(preview.main(["--out", str(out), "--branch", "x"]), 0)
             self.assertIn("Local preview", (out / "index.html").read_text(encoding="utf-8"))
+
+    def test_publish_dashboard_notice_and_back_link(self):
+        import tempfile
+        import preview
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            self.assertEqual(preview.main(["--out", str(out), "--publish", "--commit", self.COMMIT]), 0)
+            page = (out / "site/index.html").read_text(encoding="utf-8")
+            self.assertIn('<div class="site-notice" role="note">Public entry point', page)
+            self.assertIn('<a href="../index.html">Back to the public entry point</a>', page)
+            self.assertIn(".site-notice{", (out / "site/dashboard.css").read_text(encoding="utf-8"))
+            self.assertNotIn("site-notice", (preview.ROOT / "site/dashboard.css").read_text(encoding="utf-8"))

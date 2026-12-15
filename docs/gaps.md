@@ -5,7 +5,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # Missing deliverables
 
-Generated 2026-12-13 by `tools/environment.py` from [registry/implementations.yaml](../registry/implementations.yaml).
+Generated 2026-12-15 by `tools/environment.py` from [registry/implementations.yaml](../registry/implementations.yaml).
 
 WG 3 N1771 (clause 3.1) expects example content within one MPEG meeting and a reference implementation within two meetings of a technology being added; conformance software needs validation rules with unit tests (clause 2.8). This page lists where public evidence of those deliverables is missing. *not found* means the public ISO/IEC snapshot was checked and has nothing for the extension; *unknown* means no public source was available (the live MPEG GitLab may contain later work); *claimed* means stated but not verified.
 

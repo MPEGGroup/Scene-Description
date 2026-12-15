@@ -5,7 +5,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # MPEG_mesh_linking
 
-Generated 2026-12-13 by `tools/environment.py` from the public register (proposed; not yet approved by WG 3). The ISO/IEC text is authoritative for normative content.
+Generated 2026-12-15 by `tools/environment.py` from the public register (proposed; not yet approved by WG 3). The ISO/IEC text is authoritative for normative content.
 
 Links a dependent mesh to a shadow mesh so that it can be transformed and animated through it.
 

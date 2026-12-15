@@ -246,6 +246,20 @@ def main(argv=None):
             return 2
         idx.write_text(page.replace(tag, '<script src="dashboard-data.js"></script>\n' + tag), encoding="utf-8", newline="\n")
         (out / "VIEWING.txt").write_text(VIEWING, encoding="utf-8", newline="\n")
+    if a.publish:
+        # The dashboard has its own strict CSP (no inline styles): the notice is styled from dashboard.css.
+        idx = out / "site/index.html"
+        page = idx.read_text(encoding="utf-8")
+        if "<body>" not in page:
+            print("ERROR site/index.html has no <body> tag; cannot add the site notice")
+            return 2
+        notice = ('<div class="site-notice" role="note">' + banner +
+                  ' <a href="../index.html">Back to the public entry point</a></div>')
+        idx.write_text(page.replace("<body>", "<body>\n" + notice, 1), encoding="utf-8", newline="\n")
+        with (out / "site/dashboard.css").open("a", encoding="utf-8", newline="\n") as css:
+            css.write("\n/* Public site notice (added by tools/preview.py --publish) */\n"
+                      ".site-notice{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 16px;"
+                      "font-size:13px;color:#24292f}\n.site-notice a{color:#0969da}\n")
     for rel in sorted(copied):
         if rel.startswith("site/"):
             continue

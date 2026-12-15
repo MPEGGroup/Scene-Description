@@ -5,7 +5,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # Repository locations and responsibilities
 
-Generated 2026-12-13 by `tools/environment.py` from [registry/repositories.yaml](../registry/repositories.yaml).
+Generated 2026-12-15 by `tools/environment.py` from [registry/repositories.yaml](../registry/repositories.yaml).
 
 Each location keeps its own authoritative content; this page only says where things are and who is responsible. *not-audited* means the location was not accessible to the maintainers of the inventory; *partial* means facts were verified from a public ISO/IEC snapshot, not from the live repository.
 
@@ -15,7 +15,7 @@ Each location keeps its own authoritative content; this page only says where thi
 |---|---|---|---|---|
 | [MPEGGroup/Scene-Description](https://github.com/MPEGGroup/Scene-Description) | 23090-14, 23090-24 | Public entry point; extension packages, register, contributor workflow and navigation (this repository). | Scene Description BoG chair; register maintainers (docs/governance.md) | verified (2026-12-11) |
 | [MPEGGroup/glTF](https://github.com/MPEGGroup/glTF) | 23090-14 | Fork of KhronosGroup/glTF holding draft extension packages on dev/* and rel/* branches. | Extension coordinators | verified (2026-12-11) |
-| [MPEGGroup/glTF-Validator](https://github.com/MPEGGroup/glTF-Validator) | 23090-24 | Public fork of KhronosGroup/glTF-Validator for an upstream validator contribution (WG 3 N1771 clause 6.1.2). | Validator contributors; Part 24 editors | verified (2026-12-11) |
+| [MPEGGroup/glTF-Validator](https://github.com/MPEGGroup/glTF-Validator) | 23090-24 | Public fork of KhronosGroup/glTF-Validator for an upstream validator contribution (WG 3 N1771 clause 6.1.2). | Validator contributors; Part 24 editors | verified (2026-12-15) |
 | [MPEGGroup/AhG-Scene-Description](https://github.com/MPEGGroup/AhG-Scene-Description) | 23090-14 | Legacy AHG repository (last activity 2020); two open example requests. | Scene Description BoG chair | verified (2026-12-11) |
 
 **MPEG GitLab (MPEG account required)**
@@ -69,7 +69,7 @@ Each location keeps its own authoritative content; this page only says where thi
 | 3RScan and 3DSSG to glTF conversion tool | no MPEG GitLab credential available to the audit |
 | MPEGGroup/Scene-Description | GitHub API; default branch main; open PR 21 (light extensions), open issues 6, 12, 25; Pages legacy build from main:/docs |
 | MPEGGroup/glTF | GitHub API; branches dev/ and rel/ for MPEG_GS, MPEG_anchor, MPEG_haptic, MPEG_interactivity, MPEG_lighting, MPEG_material_stereo, MPEG_node_avatar, MPEG_primitive_V3C, MPEG_sampler_ycbcr |
-| MPEGGroup/glTF-Validator | GitHub API; PR 1 "First set of MPEG extensions integrated in gltf-validator tool" open, head e779804, six extensions (MPEG_media, MPEG_accessor_timed, MPEG_buffer_circular, MPEG_texture_video, MPEG_primitive_V3C, MPEG_sampler_YCbCr), no review |
+| MPEGGroup/glTF-Validator | GitHub API; PR 1 "First set of MPEG extensions integrated in gltf-validator tool" open, head b1f6230 (includes the 5G-MAG review fixes), six extensions (MPEG_media, MPEG_accessor_timed, MPEG_buffer_circular, MPEG_texture_video, MPEG_primitive_V3C, MPEG_sampler_YCbCr), one review, no CI run |
 | MPEGGroup/AhG-Scene-Description | GitHub API; last push 2020-01-23; open issues 1 and 2 |
 | ISO/IEC 23090-14 electronic inserts | directory listing of ed-2/en and ed-2/en/amd/1 |
 | ISO/IEC 23090-24 electronic inserts | directory listing of ed-1/en and ed-1/en/amd/1; archives read, not executed |

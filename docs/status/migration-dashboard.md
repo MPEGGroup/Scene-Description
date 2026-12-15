@@ -7,7 +7,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # glTF-Community migration readiness
 
-Generated 2026-12-13. Technical readiness only; submission additionally requires prefix registration, the Community Hosting CLA through the official account and WG 3 approval.
+Generated 2026-12-15. Technical readiness only; submission additionally requires prefix registration, the Community Hosting CLA through the official account and WG 3 approval.
 
 | Readiness | Entries |
 |---|---|

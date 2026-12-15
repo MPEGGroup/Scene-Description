@@ -7,7 +7,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # Khronos glTF-Community submission checklists
 
-Generated 2026-12-13. Items marked [x] are recorded in the registry; the PR-time checks (pre-commit, reuse lint) must be re-run on the final branch.
+Generated 2026-12-15. Items marked [x] are recorded in the registry; the PR-time checks (pre-commit, reuse lint) must be re-run on the final branch.
 
 ## Batch `edition1-migration` (9 entries)
 

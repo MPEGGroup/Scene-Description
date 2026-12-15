@@ -5,7 +5,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # Khronos registration and technical discussions
 
-Generated 2026-12-13 by `tools/environment.py` from the public register.
+Generated 2026-12-15 by `tools/environment.py` from the public register.
 
 MPEG extensions are glTF vendor extensions with the `MPEG_` prefix. The register follows each extension from the earlier pull requests to KhronosGroup/glTF to hosting in KhronosGroup/glTF-Community. The procedure is in [khronos-submission.md](khronos-submission.md).
 

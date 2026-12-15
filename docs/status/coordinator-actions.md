@@ -7,7 +7,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # Coordinator action lists
 
-Generated 2026-12-13.
+Generated 2026-12-15.
 
 ## UNASSIGNED
 

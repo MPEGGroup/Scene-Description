@@ -5,7 +5,7 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # MPEG_media
 
-Generated 2026-12-13 by `tools/environment.py` from the public register (proposed; not yet approved by WG 3). The ISO/IEC text is authoritative for normative content.
+Generated 2026-12-15 by `tools/environment.py` from the public register (proposed; not yet approved by WG 3). The ISO/IEC text is authoritative for normative content.
 
 Lists the media items, alternatives and tracks that other MPEG extensions reference.
 
@@ -45,7 +45,7 @@ For reference software and validator, *verified* means that handling of the iden
 |---|---|---|---|
 | Example content | within one MPEG meeting (N1771 3.1) | verified | [Example in the ISO/IEC 23090-14:2025 electronic insert ed-2](https://standards.iso.org/iso-iec/23090/-14/ed-2/en/) |
 | Reference software | within two MPEG meetings (N1771 3.1) | verified | [ISO/IEC 23090-24 Amd 1 reference software (pympegsd) reference-v3.0](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/) |
-| Validator rules | within two MPEG meetings (conformance software, N1771 3.1) | verified | [ISO/IEC 23090-24 Amd 1 glTF validator 1.1.1](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/); [MPEGGroup/glTF-Validator pull request 1 e779804](https://github.com/MPEGGroup/glTF-Validator/pull/1) |
+| Validator rules | within two MPEG meetings (conformance software, N1771 3.1) | verified | [ISO/IEC 23090-24 Amd 1 glTF validator 1.1.1](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/); [MPEGGroup/glTF-Validator pull request 1 b1f6230](https://github.com/MPEGGroup/glTF-Validator/pull/1) |
 | Test assets / conformance content | with the validator unit tests (N1771 2.8) | not found | — |
 
 ### MPEG reference software and conformance evidence
@@ -54,7 +54,7 @@ For reference software and validator, *verified* means that handling of the iden
 |---|---|---|---|---|---|---|---|
 | Reference software | ISO/IEC | [ISO/IEC 23090-24 Amd 1 reference software (pympegsd)](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/) | reference-v3.0 | verified | ISO/IEC 23090-14 as implemented in reference-v3.0 | identifier handled in pympegsd/exchange/__init__.py — Public snapshot of the MPEG GitLab reference software; the live GitLab state was not audited. | 2026-12-11 |
 | Validator | ISO/IEC | [ISO/IEC 23090-24 Amd 1 glTF validator](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/amd/1/) | 1.1.1 | verified | ISO/IEC 23090-14 as implemented in validator 1.1.1 | identifier handled in mpeg_data_access/mpeg_resource_loader.dart | 2026-12-11 |
-| Validator | MPEGGroup GitHub | [MPEGGroup/glTF-Validator pull request 1](https://github.com/MPEGGroup/glTF-Validator/pull/1) | e779804 | in review | ISO/IEC 23090-14 (not stated) | PR files: implementation and unit test for the identifier — Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable. | 2026-12-11 |
+| Validator | MPEGGroup GitHub | [MPEGGroup/glTF-Validator pull request 1](https://github.com/MPEGGroup/glTF-Validator/pull/1) | b1f6230 | in review | ISO/IEC 23090-14 (not stated) | PR files: implementation and unit test for the identifier — Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable. Head b1f6230 includes the 5G-MAG review fixes. No CI run yet; licensing of the sources (derived from the ISO/IEC 23090-24 Amd 1 validator 1.1.1, BSD-3-Clause) pending a decision. Not verified conformance. | 2026-12-15 |
 | Test assets | ISO/IEC | [ISO/IEC 23090-24 test assets (public snapshots)](https://standards.iso.org/iso-iec/23090/-24/ed-1/en/) | assets-main (ed-1); assets-1.0 (Amd 1) | not found | n/a | no test asset for the identifier in the public snapshots: ed-1 assets-main (interactivity only) and Amd 1 assets-1.0 — The live MPEG GitLab asset repositories were not audited and may contain later work. | 2026-12-11 |
 
 ## External implementation experience
@@ -68,7 +68,7 @@ Independent implementations, content, authoring tools and demonstrations. They a
 | Authoring tool | 5G-MAG | [rt-xr-blender-exporter](https://github.com/5G-MAG/rt-xr-blender-exporter/blob/8c55d7528f505c79c481ed3e084024bde68f5537/addons/io_scene_gltf2_mpeg/exp/mpeg_media.py) | 8c55d75 (main; latest release v1.1.0) | verified | undated ISO/IEC 23090-14 | exp/mpeg_media.py — Writes MPEG_media with buffer/accessor chain; required=True. | 2026-12-11 |
 | Reference scenes / content | 5G-MAG | [rt-xr-content](https://github.com/5G-MAG/rt-xr-content/blob/6c04a78a14b66f2ba544d78f3e02d81cd912a6b2/TV/scene.gltf) | 6c04a78 (main) | verified | ISO/IEC 23090-14:2024(E) (PRs #41, #47) | TV/scene.gltf, studio_apartment/studio_apartment.gltf, video/* — 22 scene(s) on main list it in extensionsUsed. | 2026-12-11 |
 | Validator (external) | 5G-MAG | [mpegi-sd-validator (closed PR rt-xr-content#45)](https://github.com/5G-MAG/rt-xr-content/blob/ad15edb8f505e91b941b3268b7535daa556fbc93/tools/mpegi-sd-validator/src/mpegi_sd_validator/extensions.py) | ad15edb (PR #45 head; closed unmerged) | not found | undated 'ISO/IEC 23090-14'; governs-table built on 'the PDF' dated 2024-04 (= 23090-14:2024(E) draft of ed. 2); schemas MPEGGroup/Scene-Description@5e39101 | tools/mpegi-sd-validator: EXT-003, MEDIA-001..004, SCHEMA — Not found on any branch; the code was seen only at the head of pull request 45, closed unmerged on 2026-10-24 with changes requested. PDF governs per tool table. | 2026-12-11 |
-| Validator (external) | 5G-MAG | [5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)](https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_media/mpeg_media.dart) | c7a14ca | in review | undated ISO/IEC 23090-14 (clause numbers per commit) | lib/src/ext/MPEG_media/ — Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Root-only placement and autoplayGroup integer fixes. | 2026-12-11 |
+| Validator (external) | 5G-MAG | [5G-MAG/glTF-Validator fork (PR #9, branch feature/scene-validator)](https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_media/mpeg_media.dart) | c7a14ca | in review | undated ISO/IEC 23090-14 (clause numbers per commit) | lib/src/ext/MPEG_media/ — Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; same tree as MPEGGroup/glTF-Validator#1 head b1f6230 since 2026-12-14; absent from fork branches main/development. Root-only placement and autoplayGroup integer fixes. | 2026-12-11 |
 | Implementation | 5G-MAG | [rt-xr-maf-native](https://github.com/5G-MAG/rt-xr-maf-native/blob/e21d04603e682475c53fba0247e80860f0d90e51/README.md) | e21d046 | claimed, not verified | ISO/IEC 23090-14:2024 (code comments); README links edition 1 | README.md — README states the MAF serves MPEG_media/MPEG_buffer_circular/MPEG_accessor_timed; no identifier string in C++ sources for MPEG_media. | 2026-12-11 |
 
 ## Known gaps and issues

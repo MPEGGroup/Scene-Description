@@ -55,12 +55,12 @@ entries:
     provider: mpeg-github
     status: in-review
     name: MPEGGroup/glTF-Validator pull request 1
-    version: e779804
+    version: b1f6230
     edition: ISO/IEC 23090-14 (not stated)
     url: https://github.com/MPEGGroup/glTF-Validator/pull/1
     source: 'PR files: implementation and unit test for the identifier'
-    verified: '2026-12-11'
-    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+    verified: '2026-12-15'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable. Head b1f6230 includes the 5G-MAG review fixes. No CI run yet; licensing of the sources (derived from the ISO/IEC 23090-24 Amd 1 validator 1.1.1, BSD-3-Clause) pending a decision. Not verified conformance.
   - category: external-implementation
     provider: 5g-mag
     status: verified
@@ -123,7 +123,7 @@ entries:
     url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_accessor_timed/mpeg_accessor_timed.dart
     source: lib/src/ext/MPEG_accessor_timed/
     verified: '2026-12-11'
-    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Buffer/header/immutable
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; same tree as MPEGGroup/glTF-Validator#1 head b1f6230 since 2026-12-14; absent from fork branches main/development. Buffer/header/immutable
       checks.'
   - category: external-implementation
     provider: 5g-mag
@@ -378,12 +378,12 @@ entries:
     provider: mpeg-github
     status: in-review
     name: MPEGGroup/glTF-Validator pull request 1
-    version: e779804
+    version: b1f6230
     edition: ISO/IEC 23090-14 (not stated)
     url: https://github.com/MPEGGroup/glTF-Validator/pull/1
     source: 'PR files: implementation and unit test for the identifier'
-    verified: '2026-12-11'
-    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+    verified: '2026-12-15'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable. Head b1f6230 includes the 5G-MAG review fixes. No CI run yet; licensing of the sources (derived from the ISO/IEC 23090-24 Amd 1 validator 1.1.1, BSD-3-Clause) pending a decision. Not verified conformance.
   - category: external-implementation
     provider: 5g-mag
     status: verified
@@ -446,7 +446,7 @@ entries:
     url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_buffer_circular/mpeg_buffer_circular.dart
     source: lib/src/ext/MPEG_buffer_circular/
     verified: '2026-12-11'
-    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. uri/tracks/size
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; same tree as MPEGGroup/glTF-Validator#1 head b1f6230 since 2026-12-14; absent from fork branches main/development. uri/tracks/size
       checks.'
   - category: conformance-assets
     provider: iso
@@ -503,12 +503,12 @@ entries:
     provider: mpeg-github
     status: in-review
     name: MPEGGroup/glTF-Validator pull request 1
-    version: e779804
+    version: b1f6230
     edition: ISO/IEC 23090-14 (not stated)
     url: https://github.com/MPEGGroup/glTF-Validator/pull/1
     source: 'PR files: implementation and unit test for the identifier'
-    verified: '2026-12-11'
-    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+    verified: '2026-12-15'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable. Head b1f6230 includes the 5G-MAG review fixes. No CI run yet; licensing of the sources (derived from the ISO/IEC 23090-24 Amd 1 validator 1.1.1, BSD-3-Clause) pending a decision. Not verified conformance.
   - category: external-implementation
     provider: 5g-mag
     status: verified
@@ -571,7 +571,7 @@ entries:
     url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_media/mpeg_media.dart
     source: lib/src/ext/MPEG_media/
     verified: '2026-12-11'
-    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Root-only
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; same tree as MPEGGroup/glTF-Validator#1 head b1f6230 since 2026-12-14; absent from fork branches main/development. Root-only
       placement and autoplayGroup integer fixes.'
   - category: external-implementation
     provider: 5g-mag
@@ -806,12 +806,12 @@ entries:
     provider: mpeg-github
     status: in-review
     name: MPEGGroup/glTF-Validator pull request 1
-    version: e779804
+    version: b1f6230
     edition: ISO/IEC 23090-14 (not stated)
     url: https://github.com/MPEGGroup/glTF-Validator/pull/1
     source: 'PR files: implementation and unit test for the identifier'
-    verified: '2026-12-11'
-    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+    verified: '2026-12-15'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable. Head b1f6230 includes the 5G-MAG review fixes. No CI run yet; licensing of the sources (derived from the ISO/IEC 23090-24 Amd 1 validator 1.1.1, BSD-3-Clause) pending a decision. Not verified conformance.
   - category: external-implementation
     provider: 5g-mag
     status: verified
@@ -874,7 +874,7 @@ entries:
     url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_texture_video/mpeg_texture_video.dart
     source: lib/src/ext/MPEG_texture_video/
     verified: '2026-12-11'
-    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Accessor
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; same tree as MPEGGroup/glTF-Validator#1 head b1f6230 since 2026-12-14; absent from fork branches main/development. Accessor
       must be timed; format/type match.'
   - category: external-implementation
     provider: 5g-mag
@@ -1603,12 +1603,12 @@ entries:
     provider: mpeg-github
     status: in-review
     name: MPEGGroup/glTF-Validator pull request 1
-    version: e779804
+    version: b1f6230
     edition: ISO/IEC 23090-14 (not stated)
     url: https://github.com/MPEGGroup/glTF-Validator/pull/1
     source: 'PR files: implementation and unit test for the identifier'
-    verified: '2026-12-11'
-    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+    verified: '2026-12-15'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable. Head b1f6230 includes the 5G-MAG review fixes. No CI run yet; licensing of the sources (derived from the ISO/IEC 23090-24 Amd 1 validator 1.1.1, BSD-3-Clause) pending a decision. Not verified conformance.
   - category: external-implementation
     provider: 5g-mag
     status: verified
@@ -1650,7 +1650,7 @@ entries:
     url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_primitive_v3c/mpeg_primitive_v3c.dart
     source: lib/src/ext/MPEG_primitive_v3c/
     verified: '2026-12-11'
-    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Directory/file
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; same tree as MPEGGroup/glTF-Validator#1 head b1f6230 since 2026-12-14; absent from fork branches main/development. Directory/file
       lower-case ''v3c''; identifier string ''MPEG_primitive_V3C''.'
   - category: conformance-assets
     provider: iso
@@ -1710,12 +1710,12 @@ entries:
     provider: mpeg-github
     status: in-review
     name: MPEGGroup/glTF-Validator pull request 1
-    version: e779804
+    version: b1f6230
     edition: ISO/IEC 23090-14 (not stated)
     url: https://github.com/MPEGGroup/glTF-Validator/pull/1
     source: 'PR files: implementation and unit test for the identifier'
-    verified: '2026-12-11'
-    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable.
+    verified: '2026-12-15'
+    notes: Public contribution towards KhronosGroup/glTF-Validator (WG 3 N1771 clause 6.1.2); not an ISO/IEC deliverable. Head b1f6230 includes the 5G-MAG review fixes. No CI run yet; licensing of the sources (derived from the ISO/IEC 23090-24 Amd 1 validator 1.1.1, BSD-3-Clause) pending a decision. Not verified conformance.
   - category: external-implementation
     provider: 5g-mag
     status: verified
@@ -1778,7 +1778,7 @@ entries:
     url: https://github.com/5G-MAG/glTF-Validator/blob/c7a14ca8cfc14d6e6c2d04a8e33c04bcdbcfaafc/lib/src/ext/MPEG_sampler_ycbcr/mpeg_sampler_ycbcr.dart
     source: lib/src/ext/MPEG_sampler_ycbcr/
     verified: '2026-12-11'
-    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; absent from fork branches main/development. Directory
+    notes: 'Open PR #9 on top of unmerged MPEGGroup/glTF-Validator#1; same tree as MPEGGroup/glTF-Validator#1 head b1f6230 since 2026-12-14; absent from fork branches main/development. Directory
       lower-case; identifier ''MPEG_sampler_YCbCr''.'
   - category: conformance-assets
     provider: iso

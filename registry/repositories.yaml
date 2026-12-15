@@ -205,10 +205,10 @@ repositories:
   source: WG 3 N1771 clause 6.1.2; WG 3 N1896 editor's draft clause 4.11.2
   audit:
     status: verified
-    date: '2026-12-11'
-    method: GitHub API; PR 1 "First set of MPEG extensions integrated in gltf-validator tool" open, head e779804, six
-      extensions (MPEG_media, MPEG_accessor_timed, MPEG_buffer_circular, MPEG_texture_video, MPEG_primitive_V3C,
-      MPEG_sampler_YCbCr), no review
+    date: '2026-12-15'
+    method: GitHub API; PR 1 "First set of MPEG extensions integrated in gltf-validator tool" open, head b1f6230
+      (includes the 5G-MAG review fixes), six extensions (MPEG_media, MPEG_accessor_timed, MPEG_buffer_circular,
+      MPEG_texture_video, MPEG_primitive_V3C, MPEG_sampler_YCbCr), one review, no CI run
 - id: github-ahg-legacy
   name: MPEGGroup/AhG-Scene-Description
   host: github
