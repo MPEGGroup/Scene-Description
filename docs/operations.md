@@ -132,14 +132,18 @@ with the extension filled in. Classification is controlled:
 | stage, blocked, gate, role and approval labels; milestone (meeting cycle) | a maintainer at triage | the label set and `registry/milestones.yaml` |
 | project fields Area, Extension, Stage, Readiness | `tools/project_sync.py --apply` | form label, register and `tools/lifecycle.py` |
 
-The organization project (fields and views in
+The organization project [MPEG Scene Description operations](https://github.com/orgs/MPEGGroup/projects/2)
+(public, number 2; fields and views in
 [.github/project.yml](../.github/project.yml)) has views per extension, for
 migration, validator, conformance and implementations, and for the meeting
-cycle. Views are created once by hand: GitHub has no API for them.
+cycle. It is a coordination and planning tool: it never records an approval
+or a WG 3 decision. Views were created with the GraphQL mutations
+`createProjectV2View` and `updateProjectV2View` (layout, filter, visible
+fields); grouping is set once by hand in the web interface.
 
 ```
-python -I tools/project_sync.py --repo MPEGGroup/Scene-Description --project <number>        # plan (read only)
-python -I tools/project_sync.py --repo MPEGGroup/Scene-Description --project <number> \
+python -I tools/project_sync.py --repo MPEGGroup/Scene-Description --project 2               # plan (read only)
+python -I tools/project_sync.py --repo MPEGGroup/Scene-Description --project 2 \
     --apply --confirm MPEGGroup/Scene-Description                                       # labels, items, fields
 ```
 

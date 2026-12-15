@@ -111,6 +111,23 @@ class FormsAndLabels(unittest.TestCase):
         self.assertIn("validator", FORMS)
         self.assertIn("feedback", FORMS)
 
+    def test_forms_respect_github_form_syntax(self):
+        # GitHub rejects a whole form (it falls back to a blank issue and leaves it out of the chooser) when a
+        # dropdown option is the reserved word "None" in any case, or when options or ids repeat. Seen live on
+        # 2026-12-15 for forms 07 and 08 (option "none").
+        for p in sorted(TEMPLATES.glob("[0-9]*.yml")):
+            body = template(p.name)["body"]
+            ids = [el["id"] for el in body if "id" in el]
+            with self.subTest(form=p.name):
+                self.assertEqual(len(ids), len(set(ids)), "ids are unique")
+            for el in body:
+                if el.get("type") != "dropdown":
+                    continue
+                options = [str(o) for o in el["attributes"]["options"]]
+                with self.subTest(form=p.name, field=el.get("id")):
+                    self.assertNotIn("none", [o.strip().casefold() for o in options], "'None' is reserved")
+                    self.assertEqual(len(options), len(set(options)), "options are unique")
+
 
 def issue(number, form=None, ext="", labels=(), state="OPEN", body=None):
     labs = [{"name": f"form:{form}"}] if form else []

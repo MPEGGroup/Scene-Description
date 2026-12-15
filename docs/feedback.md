@@ -37,7 +37,7 @@ input contributions at [MPEG meetings](https://www.mpeg.org/meetings/); an issue
 | See what is already open | [Open issues](https://github.com/MPEGGroup/Scene-Description/issues?q=is%3Aissue%20is%3Aopen) |
 | Follow the migration of an extension to Khronos | [Extension owners](contributors.md) (one issue per extension group) |
 | Report how glTF-Validator handles an MPEG extension | [Validator issue or contribution](https://github.com/MPEGGroup/Scene-Description/issues/new?template=14-validator.yml) |
-| See the work across extensions, migration, validator, conformance and meetings | [MPEGGroup projects](https://github.com/orgs/MPEGGroup/projects?query=is%3Aopen) |
+| See the work across extensions, migration, validator, conformance and meetings | [MPEG Scene Description operations project](https://github.com/orgs/MPEGGroup/projects/2) |
 
 ## Which form
 
@@ -70,7 +70,7 @@ completeness check comments if required information is missing (label `needs-inf
    extension (`ext:<identifier>`, only identifiers in the public register), the lifecycle stage
    and, where relevant, the meeting milestone (for example `MPEG#157`). The form already set
    `form:` and `type:`.
-3. **Project.** Classified issues are added to the MPEGGroup project with views per extension,
+3. **Project.** Classified issues are added to the [MPEGGroup project](https://github.com/orgs/MPEGGroup/projects/2) with views per extension,
    migration, validator, conformance and meeting cycle
    ([operations](operations.md#issue-classification-and-the-project)).
 4. **Discussion and decision.** Issues are discussed in the issue and, where a decision is
