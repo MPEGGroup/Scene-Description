@@ -43,6 +43,9 @@ from pathlib import Path
 import jsonschema
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import issue_links  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO_URL = "https://github.com/MPEGGroup/Scene-Description"
 LEGACY_PR = "https://github.com/KhronosGroup/glTF/pull/{}"
@@ -348,12 +351,19 @@ def extension_view(e, imp, today, root=ROOT):
             f"| Basis of the recorded stage | {stage_basis(lc)} |",
             f"| Khronos state | {cell(lc.get('khronos'))} |",
             f"| Blocked by | {cell((blocked or {}).get('reason_class')) if blocked else 'not blocked'} |"]
-    out += ["", "## Help close the gaps", "",
-            f"- Report implementation or conformance evidence: [implementation evidence form]({ISSUE_NEW.format('12-implementation-evidence.yml')})",
-            f"- Propose a test scenario: [test scenario form]({ISSUE_NEW.format('11-test-scenario.yml')})",
-            f"- Report a discrepancy between the standard, a schema and this repository: [normative discrepancy form]({ISSUE_NEW.format('04-normative-discrepancy.yml')})",
-            "- Contribution workflow: [docs/contributor-workflow.md](../contributor-workflow.md)", ""]
+    out += [""] + issue_links.extension_section(e["identifier"], migration_issues(root).get(e["id"]))
+    out += ["Contribution workflow: [docs/contributor-workflow.md](../contributor-workflow.md)", ""]
     return "\n".join(out)
+
+
+def migration_issues(root):
+    """{register entry id: migration issue number} from registry/contributors.yaml (empty if absent)."""
+    p = root / "registry/contributors.yaml"
+    if not p.exists():
+        return {}
+    doc = load(p) or {}
+    return {n: pkg["issue"] for pkg in doc.get("packages", []) if pkg.get("issue")
+            for n in pkg.get("register_entries", [])}
 
 
 def schema_link(imp):

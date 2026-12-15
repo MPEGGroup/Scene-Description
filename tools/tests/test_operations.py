@@ -206,8 +206,8 @@ def filled(form, skip=None):
 class IssueForms(unittest.TestCase):
     FORMS = issue_check.forms(ROOT)
 
-    def test_thirteen_forms(self):
-        self.assertEqual(len(self.FORMS), 13, sorted(self.FORMS))
+    def test_fifteen_forms(self):
+        self.assertEqual(len(self.FORMS), 15, sorted(self.FORMS))
 
     def test_complete_forms_pass(self):
         for name, form in self.FORMS.items():

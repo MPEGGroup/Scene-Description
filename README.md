@@ -21,6 +21,7 @@ and reference software for Scene Description). Both are developed by ISO/IEC JTC
 
 | I want to | Go to |
 | --- | --- |
+| Ask a question, give feedback or report an issue | [Issues and feedback](docs/feedback.md): the right form for each case; every extension page has its own links |
 | Understand what MPEG-I Scene Description is | [Introduction](#1-introduction) |
 | Find an extension: what it does, its specification and schema | [Extension catalogue](docs/extensions/README.md), then the extension's own page |
 | Find software, validators, examples, test content and demonstrations | [Implementations, tools and demonstrations](#implementations-tools-and-demonstrations) |

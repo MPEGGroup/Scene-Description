@@ -11,9 +11,15 @@ title: MPEG Scene Description operations (proposed)
 owner: MPEGGroup
 visibility: public
 readme: >-
-  Operational board for MPEG glTF extensions. The register (registry/extensions.yaml)
-  is authoritative; project fields mirror it for planning and are refreshed by humans.
+  Operational board for MPEG glTF extensions: extensions, Khronos migration, validator,
+  conformance and the MPEG meeting cycle. The register (registry/extensions.yaml) is
+  authoritative; Area, Extension, Stage and Readiness are set by tools/project_sync.py
+  (controlled classification, run by a maintainer); the meeting cycle is the issue milestone.
 fields:
+  - name: Area
+    type: single_select
+    options: [extension, migration, validator, conformance, implementation, defect, feedback, procedure, publication]
+    source: tools/project_sync.py (form label)
   - name: Stage
     type: single_select
     options: [proposed, tuc, development, mpeg-approved, published, khronos-submitted, khronos-hosted, maintained, superseded, withdrawn]
@@ -33,6 +39,7 @@ fields:
     options: [extension-coordinator, editor, register-maintainer, bog-chair, gate-approver, liaison-officer, wg3]
   - name: Extension
     type: text
+    source: tools/project_sync.py (register identifiers named in the form or as ext labels)
   - name: Register entry
     type: number
   - name: Due meeting
@@ -44,6 +51,29 @@ fields:
     type: single_select
     options: [none, publication, submission, wg3-decision]
 views:
+  - name: Extensions
+    layout: table
+    group_by: Extension
+    filter: "is:open"
+    fields: [Area, Stage, Readiness, Milestone]
+  - name: Migration
+    layout: board
+    group_by: Status
+    filter: "Area:migration"
+    fields: [Extension, Stage, Readiness, Milestone]
+  - name: Validator
+    layout: table
+    filter: "is:open Area:validator"
+    fields: [Extension, Status, Milestone]
+  - name: Conformance and implementations
+    layout: table
+    filter: "is:open Area:conformance,implementation"
+    fields: [Extension, Area, Status, Milestone]
+  - name: Meeting cycle
+    layout: table
+    group_by: Milestone
+    filter: "is:open"
+    fields: [Extension, Area, Stage, Responsible role]
   - name: Lifecycle board
     layout: board
     group_by: Stage

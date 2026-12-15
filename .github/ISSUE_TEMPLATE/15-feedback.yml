@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+# SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+name: Question or feedback
+description: Ask a question or give feedback on an MPEG extension, the documentation or this website.
+title: '[Feedback] '
+labels:
+- form:feedback
+- type:feedback
+body:
+- type: markdown
+  attributes:
+    value: 'Status: PROPOSED procedure ([PROCEDURES.md](../blob/main/PROCEDURES.md)). An issue does not replace an MPEG input contribution or a WG 3 decision.
+
+
+      **This repository is public.** Post only information that is eligible for publication ([docs/publication.md](../blob/main/docs/publication.md)): no identifiers, clause pointers or text of unpublished
+      working drafts or amendments, no members-only documents, no personal e-mail addresses, no private correspondence. Cite MPEG documents by number.'
+- type: checkboxes
+  id: publication
+  attributes:
+    label: Publication eligibility
+    options:
+    - label: This issue contains only information that is eligible for publication.
+      required: true
+- type: input
+  id: extension
+  attributes:
+    label: Extension identifier(s)
+    description: If the question or feedback concerns specific extensions.
+    placeholder: MPEG_
+  validations:
+    required: false
+- type: dropdown
+  id: topic
+  attributes:
+    label: Topic
+    options:
+    - Question about using an extension
+    - Suggestion for an extension
+    - Documentation or website
+    - Contribution process
+    - Other
+  validations:
+    required: true
+- type: textarea
+  id: feedback
+  attributes:
+    label: Question or feedback
+  validations:
+    required: true
+- type: input
+  id: page
+  attributes:
+    label: Page
+    description: The page of the website or repository this is about, if any.
+  validations:
+    required: false
