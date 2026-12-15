@@ -311,9 +311,9 @@ repositories:
     date: '2026-12-11'
     method: three public pages read; no outgoing links
 - id: site-5gmag-xr
-  name: 5G-MAG XR Media Integration (Reference Tools)
+  name: 5G-MAG XR Media & 3D Scenes (Reference Tools)
   host: external
-  url: https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/
+  url: https://www.5g-mag.com/tech/xr/
   parts: ['14']
   role: Open-source authoring, content, media access, parsing and playback tools implementing MPEG-I Scene Description;
     external implementation experience, not MPEG reference or conformance software.
@@ -323,5 +323,5 @@ repositories:
   source: 5G-MAG documentation and repositories
   audit:
     status: verified
-    date: '2026-12-11'
+    date: '2026-12-15'
     method: public documentation and GitHub API (see docs/implementations.md)
