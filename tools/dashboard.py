@@ -97,6 +97,8 @@ def project(e, model, ms, meeting, today, issues):
         "stage_title": STAGE_TITLES.get(lc["stage"], lc["stage"]),
         "stage_index": (model.index(lc["stage"]) if model.index(lc["stage"]) is not None else 99),
         "readiness": state,
+        "stage_basis": ("grandfathered; WG 3 decision reference pending (not a publication approval)"
+                        if lifecycle.grandfathering_status(e) == "pending" else ""),
         "next_stage": nxt or "",
         "next_gaps": [g[2] for g in gaps],
         "blocked": ({"reason": lc["blocked"]["reason_class"], "refs": lc["blocked"]["refs"]} if lc.get("blocked") else None),
@@ -255,6 +257,7 @@ SITE_JS = r"""// SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
       add("Edition", r.edition + (r.amendment ? " (" + r.amendment + ")" : ""));
       add("ISO/IEC document", r.iso_document);
       add("Coordinator", r.coordinator || "not published");
+      add("Stage basis", r.stage_basis);
       add("MPEG approval", r.mpeg_approval);
       add("Publication", r.publication);
       add("Khronos", r.khronos);

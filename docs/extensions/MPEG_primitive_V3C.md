@@ -79,6 +79,7 @@ How far the extension has progressed through the proposed procedure ([lifecycle]
 | Item | Value |
 |---|---|
 | Lifecycle stage | mpeg-approved |
+| Basis of the recorded stage | grandfathered (approved by WG 3 before these procedures; the ISO/IEC publication or ISO stage is the recorded basis). WG 3 decision reference pending (MPEG 157). Not a publication-gate approval; it does not establish eligibility for publication or for Khronos submission |
 | Khronos state | legacy-open |
 | Blocked by | decision-pending |
 

@@ -245,6 +245,20 @@ EV_HEAD = ["| Kind | Provider | Evidence | Version | Status | Specification basi
            "|---|---|---|---|---|---|---|---|"]
 
 
+STAGE_BASIS_PENDING = ("grandfathered (approved by WG 3 before these procedures; the ISO/IEC publication or ISO stage is the recorded basis). WG 3 decision reference pending (MPEG 157). Not a publication-gate approval; it does not establish eligibility for publication or for Khronos submission")
+
+
+def stage_basis(lc):
+    """How the recorded stage is justified. A grandfathering record without a WG 3 decision reference is shown as
+    pending: it never reads as an approval (tools/lifecycle.py treats it as provisional)."""
+    g = lc.get("grandfathered") or {}
+    if g.get("reason") and not g.get("decision"):
+        return STAGE_BASIS_PENDING
+    if g.get("reason"):
+        return f"grandfathered ({cell(g.get('decision'))})"
+    return "requirements recorded in the register"
+
+
 def extension_view(e, imp, today, root=ROOT):
     lc = e.get("lifecycle") or {}
     kl = e.get("khronos_legacy") or {}
@@ -331,6 +345,7 @@ def extension_view(e, imp, today, root=ROOT):
             "How far the extension has progressed through the proposed procedure ([lifecycle](../lifecycle.md)).", "",
             "| Item | Value |", "|---|---|",
             f"| Lifecycle stage | {cell(lc.get('stage'))} |",
+            f"| Basis of the recorded stage | {stage_basis(lc)} |",
             f"| Khronos state | {cell(lc.get('khronos'))} |",
             f"| Blocked by | {cell((blocked or {}).get('reason_class')) if blocked else 'not blocked'} |"]
     out += ["", "## Help close the gaps", "",

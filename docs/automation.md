@@ -89,6 +89,13 @@ check on the result. Links to folders and to files under `.github/`, which a
 static host does not serve, point to the deployed commit on GitHub. The site
 header names the deployed commit.
 
+- Eligibility: deploying the site is informational publication of public
+  register data. It is separate from the eligibility of an extension for
+  publication or Khronos submission, which needs the publication and
+  submission gates. A stage justified only by a grandfathering record
+  without a WG 3 decision reference is shown as such, and
+  `tools/lifecycle.py` never counts it for a new transition or a readiness
+  claim.
 - Address: the default GitHub Pages address of this repository. Whether the
   environment is also offered at mpeg-sd.org is open.
 - Rollback: re-run the deploy job of an earlier successful run (its artifact

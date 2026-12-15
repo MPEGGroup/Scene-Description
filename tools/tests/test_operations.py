@@ -721,3 +721,35 @@ class SecondReviewRegressions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GrandfatheringPending(unittest.TestCase):
+    """A grandfathering record without a WG 3 decision reference justifies the recorded stage only; it never
+    counts for a new transition, a readiness claim or a publication statement."""
+
+    def test_recorded_stage_still_consistent(self):
+        e = entry("MPEG_node_avatar")
+        self.assertEqual(lifecycle.grandfathering_status(e), "pending")
+        self.assertEqual([x for x in lifecycle.check_entry(e, MODEL) if "not justified" in x], [])
+
+    def test_pending_blocks_transition_even_with_all_later_evidence(self):
+        e = entry("MPEG_node_avatar")
+        e["lifecycle"]["blocked"] = None
+        ok, why = lifecycle.transition(e, MODEL, "khronos-submitted")
+        self.assertFalse(ok)
+        self.assertTrue(any("grandfathered.decision" in r for r in why), why)
+        self.assertTrue(any("Publication approved" in r for r in why), why)
+
+    def test_decision_reference_restores_the_waiver(self):
+        e = entry("MPEG_node_avatar")
+        e["lifecycle"]["blocked"] = None
+        e["lifecycle"]["grandfathered"]["decision"] = "WG 3 N0000 (test)"
+        self.assertEqual(lifecycle.grandfathering_status(e), "decided")
+        why = lifecycle.transition(e, MODEL, "khronos-submitted")[1]
+        self.assertFalse(any("grandfathered.decision" in r for r in why), why)
+        self.assertFalse(any("Publication approved" in r for r in why), why)
+
+    def test_no_entry_claims_ready_while_pending(self):
+        for e in REG["extensions"]:
+            if lifecycle.grandfathering_status(e) == "pending":
+                self.assertNotEqual(lifecycle.readiness(e, MODEL)[0], "ready", e["identifier"])

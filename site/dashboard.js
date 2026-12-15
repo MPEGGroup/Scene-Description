@@ -42,6 +42,7 @@
       add("Edition", r.edition + (r.amendment ? " (" + r.amendment + ")" : ""));
       add("ISO/IEC document", r.iso_document);
       add("Coordinator", r.coordinator || "not published");
+      add("Stage basis", r.stage_basis);
       add("MPEG approval", r.mpeg_approval);
       add("Publication", r.publication);
       add("Khronos", r.khronos);

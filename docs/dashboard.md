@@ -26,15 +26,15 @@ Generated 2026-12-15 from the public register (proposed; not yet approved by WG 
 
 | # | Identifier | Edition | Stage | Readiness | MPEG approval | Khronos | Implementation | Conformance | Next step |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | [MPEG_accessor_timed](../MPEG_accessor_timed/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 2 open item(s) |
-| 1 | [MPEG_animation_timing](../MPEG_animation_timing/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 2 open item(s) |
-| 2 | [MPEG_audio_spatial](../MPEG_audio_spatial/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 2 open item(s) |
-| 3 | [MPEG_buffer_circular](../MPEG_buffer_circular/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 2 open item(s) |
-| 4 | [MPEG_media](../MPEG_media/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 2 open item(s) |
-| 5 | [MPEG_mesh_linking](../MPEG_mesh_linking/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 2 open item(s) |
-| 6 | [MPEG_scene_dynamic](../MPEG_scene_dynamic/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 2 open item(s) |
-| 7 | [MPEG_texture_video](../MPEG_texture_video/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 2 open item(s) |
-| 8 | [MPEG_viewport_recommended](../MPEG_viewport_recommended/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 2 open item(s) |
+| 0 | [MPEG_accessor_timed](../MPEG_accessor_timed/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 15 open item(s) |
+| 1 | [MPEG_animation_timing](../MPEG_animation_timing/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 15 open item(s) |
+| 2 | [MPEG_audio_spatial](../MPEG_audio_spatial/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 15 open item(s) |
+| 3 | [MPEG_buffer_circular](../MPEG_buffer_circular/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 15 open item(s) |
+| 4 | [MPEG_media](../MPEG_media/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 15 open item(s) |
+| 5 | [MPEG_mesh_linking](../MPEG_mesh_linking/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 15 open item(s) |
+| 6 | [MPEG_scene_dynamic](../MPEG_scene_dynamic/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 15 open item(s) |
+| 7 | [MPEG_texture_video](../MPEG_texture_video/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 15 open item(s) |
+| 8 | [MPEG_viewport_recommended](../MPEG_viewport_recommended/) | 1st edition | khronos-submitted | in-progress | published | submitted | available | published | khronos-hosted: 15 open item(s) |
 | 9 | [MPEG_anchor](../MPEG_anchor/) | 2nd edition + Amd 1 | published | blocked | fdis | legacy-open | not evidenced | not evidenced | blocked: decision-pending |
 | 10 | [MPEG_haptic](../MPEG_haptic/) | 2nd edition | published | blocked | published | legacy-open | tracking | in-progress | blocked: decision-pending |
 | 11 | [MPEG_haptic_material](../MPEG_haptic_material/) | 2nd edition | published | blocked | published | legacy-open | tracking | in-progress | blocked: normative-discrepancy |

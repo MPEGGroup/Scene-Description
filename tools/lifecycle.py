@@ -110,21 +110,41 @@ def _dotted(d, path):
     return d
 
 
-def missing_for(entry, model, target):
+GRANDFATHERING_PENDING = ("grandfathering of earlier requirements has no WG 3 decision reference "
+                          "(grandfathered.decision); the waived requirements do not count as approved")
+
+
+def grandfathering_status(entry):
+    """None (no grandfathering), 'decided' (WG 3 decision reference recorded) or 'pending'."""
+    g = (entry.get("lifecycle") or {}).get("grandfathered")
+    if not isinstance(g, dict) or not g.get("reason"):
+        return None
+    return "decided" if g.get("decision") else "pending"
+
+
+def missing_for(entry, model, target, provisional_ok=False):
     """Requirements of `target` (cumulative over earlier stages) that the entry does not meet.
-    Returns a list of (kind, key, text) tuples."""
+    Returns a list of (kind, key, text) tuples.
+
+    A grandfathering record without a WG 3 decision reference is provisional: it justifies the stage the
+    register records (provisional_ok=True, used by the consistency check), but it never satisfies the
+    requirements of a new transition or a readiness claim. There the waived requirements are reported as
+    missing, together with a 'governance' gap."""
     lc = entry.get("lifecycle") or {}
     out = []
+    pending = grandfathering_status(entry) == "pending" and not provisional_ok
     if target in model.terminal:
         stages = [model.by_id[target]]
     else:
         stages = [model.by_id[s] for s in model.stages[: model.index(target) + 1]]
     done = {k for k, v in (lc.get("checklist") or {}).items() if isinstance(v, dict) and v.get("done") is True}
-    explicit = _grandfathered_items(lc, model)
+    explicit = set() if pending else _grandfathered_items(lc, model)
+    if pending:
+        out.append(("governance", "grandfathering-decision", GRANDFATHERING_PENDING))
     for st in stages:
         gates = _gates_for(lc, st["id"])
         req = st.get("requires") or {}
-        legacy = _grandfathered(lc, model, st["id"])
+        legacy = False if pending else _grandfathered(lc, model, st["id"])
         for item in req.get("checklist", []):
             if item not in done and item not in explicit and not legacy:
                 out.append(("checklist", item, model.checklist[item]["text"]))
@@ -254,7 +274,8 @@ def check_entry(entry, model, normative_doc=None):
         if not b.get("refs"):
             errs.append(f"{tag}: blocked without references")
     # the recorded stage must be justified by the recorded checklist, evidence and approvals
-    errs += [f"{tag}: stage {stage!r} not justified: {g_[2]}" for g_ in missing_for(entry, model, stage)]
+    errs += [f"{tag}: stage {stage!r} not justified: {g_[2]}"
+             for g_ in missing_for(entry, model, stage, provisional_ok=True)]
     # cross-field consistency with the pre-existing register fields
     iso_stage = str((entry.get("iso") or {}).get("stage") or "")
     if (lc.get("mpeg_approval") == "published") != iso_stage.startswith("published"):

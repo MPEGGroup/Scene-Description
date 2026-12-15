@@ -55,7 +55,10 @@ def give(e, model, target, kinds=("checklist", "approval", "dimension", "field")
     for kind, key, _ in lifecycle.missing_for(e, model, target):
         if kind not in kinds:
             continue
-        if kind == "checklist":
+        if kind == "governance":
+            lc["grandfathered"]["decision"] = SIM
+            out(f"  - {note}: WG 3 decision reference for the grandfathering recorded ({SIM})")
+        elif kind == "checklist":
             lc.setdefault("checklist", {})[key] = {"done": True, "evidence": f"{note}: evidence for {key}"}
             out(f"  - {note}: checklist `{key}` done with evidence")
         elif kind == "approval":
@@ -104,7 +107,10 @@ def main():
         "The guards still refuse, because the submission evidence is missing:")
     b["lifecycle"]["blocked"] = None
     show_try(b, model, "khronos-submitted")
-    out("\nStep 2 (SIMULATED): checklist evidence and recorded fields are added, but no approval yet:")
+    out("\nStep 2 (SIMULATED): WG 3 records the decision reference for the grandfathering of the earlier "
+        "requirements (without it the waived requirements never count as approved); then checklist evidence and "
+        "recorded fields are added, but no approval yet:")
+    give(b, model, "khronos-submitted", kinds=("governance",))
     give(b, model, "khronos-submitted", kinds=("checklist", "dimension", "field"))
     state(b, model)
     show_try(b, model, "khronos-submitted")
@@ -116,7 +122,9 @@ def main():
     c = copy.deepcopy(by_id[11])
     out("\n## Case C: blocked by a normative discrepancy (MPEG_haptic_material)\n")
     state(c, model)
-    out("\nEven with every checklist item, field and approval recorded (SIMULATED), the blocker refuses the move:")
+    out("\nEven with the grandfathering decision and every checklist item, field and approval recorded (SIMULATED), "
+        "the blocker refuses the move:")
+    give(c, model, "khronos-submitted", kinds=("governance",), note="SIMULATED")
     give(c, model, "khronos-submitted", note="SIMULATED")
     show_try(c, model, "khronos-submitted")
     out("\nThe blocker is cleared only by the documented resolution (normative-discrepancy issue, "

@@ -12,7 +12,9 @@ and reference software for Scene Description). Both are developed by ISO/IEC JTC
 > - for test scenarios and reference software, WG 3 N1771.
 >
 > The ISO/IEC text is always authoritative for normative content. Status entries marked *claimed*, *unknown* or
-> *in review* are not verified. This repository links to MPEG GitLab, ISO/IEC, Khronos and external locations; it
+> *in review* are not verified. This website is informational: an extension listed here, or the stage shown for it,
+> does not make it eligible for publication or for Khronos submission. That is decided by WG 3 and recorded through
+> the publication and submission gates. Stages recorded as *grandfathered* wait for a WG 3 decision reference. This repository links to MPEG GitLab, ISO/IEC, Khronos and external locations; it
 > does not copy their content.
 
 ## Start here
