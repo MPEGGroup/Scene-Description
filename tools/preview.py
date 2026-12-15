@@ -16,31 +16,45 @@ link to (YAML, JSON). External links are kept as they are. The output has no ext
 --publish builds the public GitHub Pages site. The header states the deployment status and the commit. Links to
 folders, and to files under dot-folders such as .github/ (which a static host does not serve), point to that commit
 on GitHub instead of being copied.
+
+Presentation is kept apart from content: the page layout, the shared components (header, navigation, notice,
+footer), the landing portal, the stylesheet, the table script and the MPEG logo live in theme/ (theme/README.md).
+This tool only assembles them; it never changes the text of a page.
 """
 import argparse
 import html
+import json
 import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
+THEME = ROOT / "theme"
 MARKER = ".mpeg-sd-preview"  # written into every output folder; only such folders are ever emptied
-CSS = """body{font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;margin:0}
-main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
-.banner{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 32px;font-size:13px}
-.crumbs{font-size:13px;margin-bottom:12px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
-h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em} h1{font-size:2em} h2{font-size:1.5em;margin-top:1.6em}
-table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0} th,td{border:1px solid #d1d9e0;padding:5px 10px;vertical-align:top}
-th{background:#f6f8fa} tr:nth-child(2n) td{background:#fbfcfd}
-code{background:#eff1f3;border-radius:4px;padding:.1em .35em;font-size:85%} pre{background:#f6f8fa;padding:14px;overflow:auto;border-radius:6px}
-pre code{background:none;padding:0} blockquote{margin:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
-nav.top{background:#24292f;padding:0 32px;display:flex;flex-wrap:wrap;gap:2px}
-nav.top a{color:#f6f8fa;padding:10px 10px;font-size:14px;display:inline-block}
-nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
-nav.top a.feedback{background:#1f6feb;font-weight:600}nav.top a.feedback:hover,nav.top a.feedback.here{background:#388bfd}
-.filter{margin:12px 0 0;padding:6px 10px;width:320px;max-width:100%;border:1px solid #d1d9e0;border-radius:6px;font:inherit}
-"""
+SITE_NAME = "MPEG-I Scene Description"
+
+
+def strip_comments(text):
+    return re.sub(r"<!--.*?-->", "", text, flags=re.S)
+
+
+def theme_text(name):
+    return (THEME / name).read_text(encoding="utf-8")
+
+
+def components(text):
+    """'== name ==' sections of theme/components.html, comments removed."""
+    parts = re.split(r"^== ([a-z]+) ==\n", strip_comments(text), flags=re.M)
+    return {parts[i]: parts[i + 1].strip("\n") for i in range(1, len(parts) - 1, 2)}
+
+
+CSS = theme_text("site.css")          # shared stylesheet, written to assets/site.css
+PREVIEW_JS = theme_text("site.js")    # table filter, written to assets/preview.js
+COMPONENTS = components(theme_text("components.html"))
+THEME_ASSETS = {"site.css": "site.css", "mpeg-logo.png": "mpeg-logo.png",
+                "mpeg-logo-inverted.png": "mpeg-logo-inverted.png", "site.js": "preview.js"}  # theme/ -> assets/
 # Navigation for the contributor journeys (page path, label). Maintainer pages stay reachable from the landing page.
 NAV = [("index.html", "Home"), ("docs/feedback.html", "Issues & feedback"), ("index.html#1-introduction", "Learn"),
        ("docs/extensions/index.html", "Extensions"), ("docs/implementations.html", "Implementations"),
@@ -49,6 +63,7 @@ NAV = [("index.html", "Home"), ("docs/feedback.html", "Issues & feedback"), ("in
        ("docs/contributor-workflow.html", "Contribute"), ("docs/part24.html", "Part 24"),
        ("docs/repositories.html", "Repositories"), ("site/index.html", "Dashboard")]
 FEEDBACK_PAGE = "docs/feedback.html"  # highlighted in the navigation of every page
+QUICK_LINKS = (FEEDBACK_PAGE, "docs/extensions/index.html")  # stay visible beside the collapsed mobile menu
 
 
 def nav_class(target, here):
@@ -56,20 +71,12 @@ def nav_class(target, here):
     return ' class="{}"'.format(" ".join(classes)) if classes else ""
 
 
-# Adds a row filter above long tables. Served from the output folder (CSP script-src 'self').
-PREVIEW_JS = """document.querySelectorAll("table").forEach(function (t) {
-  var rows = Array.prototype.slice.call(t.querySelectorAll("tbody tr"));
-  if (rows.length < 15) { return; }
-  var box = document.createElement("input");
-  box.type = "search"; box.className = "filter"; box.placeholder = "Filter these " + rows.length + " rows";
-  box.setAttribute("aria-label", "Filter table rows");
-  box.addEventListener("input", function () {
-    var q = box.value.toLowerCase();
-    rows.forEach(function (r) { r.style.display = r.textContent.toLowerCase().indexOf(q) < 0 ? "none" : ""; });
-  });
-  t.parentNode.insertBefore(box, t);
-});
-"""
+def nav_links(up, here):
+    return "".join('<a href="{}{}"{}{}{}>{}</a>'.format(up, t, " data-quick" if t in QUICK_LINKS else "",
+                                                       ' aria-current="page"' if t == here else "",
+                                                       nav_class(t, here), html.escape(lbl)) for t, lbl in NAV)
+
+
 VIEWING = """MPEG-I Scene Description contributor environment: local preview
 =================================================================
 
@@ -89,15 +96,106 @@ Main pages:
   site/index.html                     interactive dashboard
 """
 
-PAGE = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><style>{css}</style></head>
-<body><nav class="top">{nav}</nav><div class="banner">{banner}</div>
-<main><div class="crumbs"><a href="{home}">MPEGGroup/Scene-Description</a> / {path}</div>
-{body}
-</main><script src="{up}assets/preview.js"></script></body></html>
-"""
+PAGE = strip_comments(theme_text("layout.html")).lstrip("\n")
+# Presentation of the controlled status vocabulary in table columns headed "Status" or "State": the text stays as it
+# is; a class adds colour (theme/README.md). Only exact values are decorated; anything else is left unchanged.
+STATUS_CLASSES = {
+    "verified": "ok", "migrated": "ok", "resolved": "ok", "published": "ok",
+    "migrated-with-change": "info", "staged-new": "info", "submitted": "info", "historical-record": "info",
+    "claimed, not verified": "pending", "in review": "pending", "under review": "pending",
+    "under discussion": "pending", "pending-n1896": "pending", "pending with khronos": "pending",
+    "decision-needed": "pending", "in-development": "pending", "not-started": "pending", "todo": "pending",
+    "not found": "gap",
+    "dropped-with-reason": "muted", "withheld-restricted": "muted",
+}
+EXTENSIONS_PAGE = "docs/extensions/index.html"
+
+
+def plain(fragment):
+    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+
+
+def decorate_tables(body):
+    """Wrap each table in a keyboard-scrollable region named after the preceding heading; mark status values."""
+    out, pos, heading = [], 0, "Table"
+    for m in re.finditer(r"<h[1-6][^>]*>(.*?)</h[1-6]>|<table>.*?</table>", body, flags=re.S):
+        if m.group(0).startswith("<h"):
+            heading = plain(m.group(1)) or heading
+            continue
+        table = m.group(0)
+        head = re.search(r"<thead>(.*?)</thead>", table, flags=re.S)
+        cols = [i for i, th in enumerate(re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), flags=re.S))
+                if plain(th).lower() in ("status", "state")] if head else []
+
+        def row(rm):
+            n = -1
+
+            def cell(cm):
+                nonlocal n
+                n += 1
+                cls = STATUS_CLASSES.get(plain(cm.group(2)).lower()) if n in cols and "<" not in cm.group(2) else None
+                if not cls:
+                    return cm.group(0)
+                return f'<td{cm.group(1)}><span class="pill pill-{cls}">{cm.group(2).strip()}</span></td>'
+            return re.sub(r"<td([^>]*)>(.*?)</td>", cell, rm.group(0), flags=re.S)
+        if cols:
+            table = re.sub(r"<tr>.*?</tr>", row, table, flags=re.S)
+        out.append(body[pos:m.start()])
+        out.append('<div class="table-scroll" role="region" tabindex="0" aria-label="{}">{}</div>'.format(
+            html.escape(heading + " (table)"), table))
+        pos = m.end()
+    out.append(body[pos:])
+    return "".join(out)
+
+
+def crumbs(rel, title, up):
+    """Breadcrumb trail: Home, the section (extension pages), the page."""
+    here = target_html(rel)
+    if here == "index.html":
+        return ""
+    items = [f'<a href="{up}index.html">Home</a>']
+    if (rel.startswith("docs/extensions/") and here != EXTENSIONS_PAGE) or rel.startswith("MPEG_"):
+        items.append(f'<a href="{up}{EXTENSIONS_PAGE}">Extensions</a>')  # extension pages and packages
+    items.append(f'<span aria-current="page">{html.escape(title)}</span>')
+    return ('<nav class="crumbs" aria-label="Breadcrumb"><ol>' + "".join(f"<li>{i}</li>" for i in items) +
+            "</ol></nav>\n")
+
+
+def glance(data):
+    """Counts by lifecycle stage from site/dashboard.json (same data as the dashboard); informational only."""
+    entries = data.get("entries", [])
+    items = [f"<li><strong>{len(entries)}</strong><span>register entries</span></li>"]
+    for s in data.get("stages", []):
+        n = sum(1 for e in entries if e.get("stage") == s.get("id"))
+        if n:
+            items.append(f"<li><strong>{n}</strong><span>{html.escape(s.get('title', s.get('id', '')))}</span></li>")
+    return ('<section class="glance" aria-labelledby="register-at-a-glance">'
+            '<h2 id="register-at-a-glance">The register at a glance</h2><ul>' + "".join(items) + "</ul>"
+            f"<p>Entries by lifecycle stage in the public register (generated {html.escape(str(data.get('generated', '')))}). "
+            "A stage is informational: it does not make an extension eligible for publication or for Khronos "
+            'submission. <a href="site/index.html">Open the dashboard</a> &#183; '
+            '<a href="docs/lifecycle.md">How the lifecycle works</a></p></section>')
+
+
+def chrome(up, here, banner, summary, repo_url):
+    """Header, main navigation and deployment notice of a page (theme/components.html)."""
+    return (COMPONENTS["header"].format(up=up, nav=nav_links(up, here), repo=html.escape(repo_url)) + "\n" +
+            COMPONENTS["banner"].format(banner=banner, summary=summary))
+
+
+def home_portal():
+    fragment = strip_comments(theme_text("home.html")).strip("\n")
+    data = json.loads((ROOT / "site/dashboard.json").read_text(encoding="utf-8"))
+    return fragment.replace('<div data-slot="glance"></div>', glance(data))
+
+
+# One-line summaries of the notice; the full text above stays available in the expandable detail.
+PUBLIC_SUMMARY = ('<strong>Public entry point</strong><span class="notice-long"> (agreed by the ad hoc group, '
+                  '14 December 2026)</span> <span class="sep">&#183;</span> WG 3 procedures: '
+                  '<strong>proposed</strong> <span class="sep">&#183;</span> Normative: <strong>the ISO/IEC text '
+                  'is authoritative</strong> <span class="notice-more">Details</span>')
+LOCAL_SUMMARY = ('<strong>Local preview</strong> <span class="sep">&#183;</span> not published '
+                 '<span class="notice-more">Details</span>')
 LOCAL_BANNER = ("Local preview of the MPEGGroup/Scene-Description contributor environment (branch {branch}). "
                 "Not published.")
 PUBLIC_BANNER = ("Public entry point for ISO/IEC 23090-14 and 23090-24, deployed following the agreement of the MPEG-I "
@@ -112,10 +210,6 @@ def slugify(value, separator="-"):
     v = re.sub(r"<[^>]+>", "", value).strip().lower()
     v = re.sub(r"[^\w\- ]", "", v, flags=re.UNICODE)
     return v.replace(" ", separator)
-
-
-def strip_comments(text):
-    return re.sub(r"<!--.*?-->", "", text, flags=re.S)
 
 
 def target_html(rel_md):
@@ -202,6 +296,7 @@ def main(argv=None):
     github = f"{a.repo_url}/{{kind}}/{a.commit}/" if a.publish else None
     banner = (PUBLIC_BANNER.format(repo=html.escape(a.repo_url), commit=a.commit, short=a.commit[:7]) if a.publish
               else LOCAL_BANNER.format(branch=html.escape(a.branch)))
+    summary = PUBLIC_SUMMARY if a.publish else LOCAL_SUMMARY
     try:
         import markdown
     except ImportError:
@@ -228,21 +323,48 @@ def main(argv=None):
         body = md.convert(text)
         for m2 in re.finditer(r'href="#([^"]+)"', body):
             anchors.append((rel, '#' + m2.group(1), target_html(rel), html.unescape(m2.group(1))))
-        body = rewrite_links(body, rel, set(pages), copied, missing, anchors, github)
-        ids[target_html(rel)] = set(re.findall(r'id="([^"]+)"', body))
         m = re.search(r"<h1[^>]*>(.*?)</h1>", body)
-        title = re.sub(r"<[^>]+>", "", m.group(1)) if m else rel
-        dest = out / target_html(rel)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        up = "../" * len(Path(target_html(rel)).parent.parts)
-        home = up + "index.html"
+        title = plain(m.group(1)) if m else rel
         here = target_html(rel)
-        nav = "".join('<a href="{}{}"{}>{}</a>'.format(up, t, nav_class(t, here), html.escape(lbl)) for t, lbl in NAV)
-        dest.write_text(PAGE.format(title=html.escape(title), css=CSS, banner=banner, home=home,
-                                    path=html.escape(rel), body=body, nav=nav, up=up), encoding="utf-8", newline="\n")
+        if here == "index.html":
+            # Landing portal above the complete README; the portal's h1 carries the README title and its anchor.
+            body = (home_portal() + '\n<div class="reference"><p class="reference-label">Overview and reference</p>\n' +
+                    body.replace(m.group(0), "", 1) + "\n</div>") if m else body
+        body = rewrite_links(body, rel, set(pages), copied, missing, anchors, github)
+        body = decorate_tables(body)
+        ids[here] = set(re.findall(r'id="([^"]+)"', body))
+        dest = out / here
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        up = "../" * len(Path(here).parent.parts)
+        source = ('<p class="page-source">Generated from <a href="{}">{}</a> in the repository.</p>'.format(
+            html.escape(f"{a.repo_url}/blob/{a.commit if a.publish else 'main'}/{quote(rel)}"), html.escape(rel)))
+        dest.write_text(PAGE.format(
+            title=html.escape(title if title == SITE_NAME else f"{title} · {SITE_NAME}"),
+            body_class="home" if here == "index.html" else "page", up=up, body=body, source=source,
+            header=chrome(up, here, banner, summary, a.repo_url), crumbs=crumbs(rel, title, up),
+            footer=COMPONENTS["footer"].format(up=up, repo=html.escape(a.repo_url))),
+            encoding="utf-8", newline="\n")
     shutil.copytree(ROOT / "site", out / "site")
     (out / "assets").mkdir(exist_ok=True)
-    (out / "assets/preview.js").write_text(PREVIEW_JS, encoding="utf-8", newline="\n")
+    for src, dst in THEME_ASSETS.items():
+        shutil.copyfile(THEME / src, out / "assets" / dst)
+    # The dashboard is generated by tools/dashboard.py; it receives the same header, navigation and footer here.
+    # Its own strict CSP (no inline styles) allows the shared stylesheet and the logo (same origin).
+    idx = out / "site/index.html"
+    page = idx.read_text(encoding="utf-8")
+    link = '<link rel="stylesheet" href="dashboard.css">'
+    if "<body>" not in page or "</body>" not in page or link not in page:
+        print("ERROR site/index.html lacks <body>, </body> or the dashboard.css link; cannot apply the site layout")
+        return 2
+    page = page.replace(link, link + '\n<link rel="stylesheet" href="../assets/site.css">', 1)
+    # Public build: the deployment notice follows the navigation (styled from dashboard.css, see below).
+    notice = ('\n<div class="site-notice" role="note"><details class="notice"><summary>' + summary + '</summary>\n<p>' +
+              banner + ' <a href="../index.html">Back to the public entry point</a></p></details></div>') if a.publish else ""
+    page = page.replace("<body>", '<body class="dashboard">\n' + COMPONENTS["header"].format(
+        up="../", nav=nav_links("../", "site/index.html"), repo=html.escape(a.repo_url)) + notice, 1)
+    page = page.replace("</body>", COMPONENTS["footer"].format(up="../", repo=html.escape(a.repo_url)) +
+                        '\n<script src="../assets/preview.js"></script>\n</body>', 1)  # mobile menu (same origin)
+    idx.write_text(page, encoding="utf-8", newline="\n")
     if a.portable:
         data = (ROOT / "site/dashboard.json").read_text(encoding="utf-8")
         (out / "site/dashboard-data.js").write_text("window.MPEG_SD_DASHBOARD = " + data.strip() + ";\n",
@@ -257,14 +379,6 @@ def main(argv=None):
         (out / "VIEWING.txt").write_text(VIEWING, encoding="utf-8", newline="\n")
     if a.publish:
         # The dashboard has its own strict CSP (no inline styles): the notice is styled from dashboard.css.
-        idx = out / "site/index.html"
-        page = idx.read_text(encoding="utf-8")
-        if "<body>" not in page:
-            print("ERROR site/index.html has no <body> tag; cannot add the site notice")
-            return 2
-        notice = ('<div class="site-notice" role="note">' + banner +
-                  ' <a href="../index.html">Back to the public entry point</a></div>')
-        idx.write_text(page.replace("<body>", "<body>\n" + notice, 1), encoding="utf-8", newline="\n")
         with (out / "site/dashboard.css").open("a", encoding="utf-8", newline="\n") as css:
             css.write("\n/* Public site notice (added by tools/preview.py --publish) */\n"
                       ".site-notice{background:#fff8c5;border-bottom:1px solid #d4a72c;padding:8px 16px;"

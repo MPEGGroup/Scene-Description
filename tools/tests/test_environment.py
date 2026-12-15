@@ -364,7 +364,8 @@ class PublicSiteBuild(unittest.TestCase):
             out = Path(tmp) / "site"
             self.assertEqual(preview.main(["--out", str(out), "--publish", "--commit", self.COMMIT]), 0)
             page = (out / "site/index.html").read_text(encoding="utf-8")
-            self.assertIn('<div class="site-notice" role="note">Public entry point', page)
+            self.assertIn('<div class="site-notice" role="note"><details class="notice">', page)
+            self.assertIn("Public entry point for ISO/IEC 23090-14 and 23090-24", page)  # full text in the detail
             self.assertIn('<a href="../index.html">Back to the public entry point</a>', page)
             self.assertIn(".site-notice{", (out / "site/dashboard.css").read_text(encoding="utf-8"))
             self.assertNotIn("site-notice", (preview.ROOT / "site/dashboard.css").read_text(encoding="utf-8"))
