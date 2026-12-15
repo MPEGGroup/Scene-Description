@@ -63,11 +63,11 @@ jobs:
               repository(owner: $owner, name: $name) { pullRequest(number: $number) {
                 reviews(first: $per, after: $endCursor) {
                   pageInfo { hasNextPage endCursor }
-                  nodes { databaseId state body submittedAt commit { oid } editor { login }
+                  nodes { databaseId state body submittedAt lastEditedAt commit { oid } editor { login }
                           author { login ... on User { databaseId } } } } } } }' \
             --jq '.data.repository.pullRequest.reviews.nodes[] | {id: .databaseId, login: .author.login,
               user_id: .author.databaseId, commit_id: .commit.oid, state: .state, body: .body,
-              submitted_at: .submittedAt, editor: .editor.login}' > "$RUNNER_TEMP/reviews.jsonl"
+              submitted_at: .submittedAt, editor: .editor.login, edited_at: .lastEditedAt}' > "$RUNNER_TEMP/reviews.jsonl"
       - name: Quality gate (description, lifecycle transitions, consequential changes, human approval label)
         # 'shell: bash' runs bash -eo pipefail: the gate's exit status, not tee's, decides the check.
         # Reviews and state are passed in PR_GATE_REVIEWS and PR_GATE_LIVE, not as options: a trusted-base tool from before the

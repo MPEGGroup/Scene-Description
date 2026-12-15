@@ -256,7 +256,8 @@ def review(commit_id, login="maint", user_id=MAINT, state="COMMENTED",
     """A review as the workflow writes it (GitHub review metadata); ids and times increase with each call."""
     i = next(_REVIEW_IDS)
     return {"id": i, "login": login, "user_id": user_id, "commit_id": commit_id, "state": state, "body": body,
-            "submitted_at": at or f"2026-12-15T12:{(i // 60) % 60:02d}:{i % 60:02d}Z", "editor": editor}
+            "submitted_at": at or f"2026-12-15T12:{(i // 60) % 60:02d}:{i % 60:02d}Z", "editor": editor,
+            "edited_at": "2026-12-15T13:00:00Z" if editor else None}
 
 
 def live(head, labels=("human-approval:confirmed",), author_id=AUTHOR):
@@ -404,6 +405,8 @@ class PrGate(unittest.TestCase):
         self.assertFalse(self.gate(head, reviews=[review(head, editor="other-maintainer")])["pass"])
         self.assertTrue(self.gate(head, reviews=[review(head, editor="MAINT")])["pass"], "edited by its author")
         self.assertFalse(self.gate(head, reviews=[{**review(head), "body": "edited: withdrawn", "editor": "maint"}])["pass"])
+        # edited, but the editor is unknown (for example a deleted account): does not count
+        self.assertFalse(self.gate(head, reviews=[{**review(head), "edited_at": "2026-12-15T13:00:00Z"}])["pass"])
 
     def test_self_confirmation_only_if_the_trusted_list_allows_it(self):
         head = self.doc_change("own pull request\n")
@@ -411,13 +414,16 @@ class PrGate(unittest.TestCase):
         self.assertFalse(self.gate(head, reviews=[review(head)], state=mine)["pass"])
         allowed = {**APPROVERS, "self_confirmation": True}
         self.assertTrue(self.gate(head, reviews=[review(head)], approvers=allowed, state=mine)["pass"])
+        # unknown author: fails closed unless self-confirmation is allowed
+        self.assertEqual(pr_gate.binding_reviews([review(head)], head, APPROVERS, None), set())
+        self.assertEqual(pr_gate.binding_reviews([review(head)], head, allowed, None), {"maint"})
 
     def test_binding_needs_the_full_head_sha(self):
         head = self.doc_change("full sha\n")
         self.assertEqual(pr_gate.binding_reviews([review(head)], head[:12], APPROVERS), set())
         self.assertEqual(pr_gate.binding_reviews([review(head[:12])], head, APPROVERS), set())
         self.assertEqual(pr_gate.binding_reviews([review(head.upper())], head, APPROVERS), set())
-        self.assertEqual(pr_gate.binding_reviews([review(head)], head, APPROVERS), {"maint"})
+        self.assertEqual(pr_gate.binding_reviews([review(head)], head, APPROVERS, AUTHOR), {"maint"})
 
     def test_missing_data_fails_closed(self):
         head = self.doc_change("no data\n")

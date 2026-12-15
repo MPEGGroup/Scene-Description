@@ -169,7 +169,7 @@ def load_approvers(path=TRUSTED_APPROVERS):
     return {"ids": ids, "self_confirmation": doc.get("self_confirmation") is True}
 
 
-REVIEW_KEYS = {"id", "login", "user_id", "commit_id", "state", "body", "submitted_at", "editor"}
+REVIEW_KEYS = {"id", "login", "user_id", "commit_id", "state", "body", "submitted_at", "editor", "edited_at"}
 
 
 def parse_reviews(text):
@@ -203,10 +203,11 @@ def binding_reviews(reviews, head, approvers, author_id=None):
 
     Per approver (matched by account id), only the latest submitted review counts (GitHub's submitted_at, then
     id). It confirms if its state is COMMENTED or APPROVED, it is on the full head SHA, its text has the
-    confirmation line, and nobody but its author edited it. Any later review by the same approver supersedes it:
+    confirmation line, and nobody but its author edited it (an edited review whose editor is unknown, for example
+    a deleted account, does not count). Any later review by the same approver supersedes it:
     a changes request, a plain comment or a dismissed review (so dismissing a changes request does not revive an
     earlier confirmation). The author of the pull request cannot confirm it unless the trusted list allows
-    self-confirmation."""
+    self-confirmation; if the author is unknown, only self-confirmation lets a review count (fails closed)."""
     if not head or len(head) != 40:
         return set()
     latest = {}
@@ -216,9 +217,11 @@ def binding_reviews(reviews, head, approvers, author_id=None):
     found = set()
     for uid, r in latest.items():
         editor = r.get("editor")
+        unedited = editor is None and not r.get("edited_at")
+        own_edit = editor is not None and str(editor).lower() == str(r.get("login") or "").lower()
         if (r.get("state") in BINDING_STATES and r.get("commit_id") == head and confirms(r.get("body"))
-                and (editor is None or str(editor).lower() == str(r.get("login") or "").lower())
-                and (approvers["self_confirmation"] or author_id is None or uid != author_id)):
+                and (unedited or own_edit)
+                and (approvers["self_confirmation"] or (author_id is not None and uid != author_id))):
             found.add(approvers["ids"][uid])
     return found
 
