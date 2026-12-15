@@ -12,7 +12,10 @@ Checks:
    (tools/lifecycle.py rules evaluated on the head version of the entry).
 3. Consequential changes are listed with the role that must approve them: stage changes,
    new approval records, publication eligibility changes, procedure and lifecycle-model
-   changes, automation changes. If there are any, the label 'human-approval:confirmed'
+   changes, automation changes. A change of procedure pages that the diff shows to be only external
+   link targets, spelling or (informative pages) wording is in the editorial class: the approver role is
+   the register maintainer, not WG 3 (docs/automation.md#editorial-changes); mixed changes stay strict.
+   If there are any, the label 'human-approval:confirmed'
    must be set (read from the API when the gate runs) AND the latest review of an approver listed
    in .github/approvers.yml (read from the trusted base; matched by account id) must be on the
    full head SHA under test, contain the line 'human-approval:confirmed', and not be edited by
@@ -24,6 +27,7 @@ Checks:
 The gate never approves, merges or labels anything itself.
 """
 import argparse
+import difflib
 import json
 import os
 import re
@@ -61,6 +65,124 @@ GENERATED_BY = {"docs/status/": "registry_report.py", "site/": "dashboard.py", "
                 "docs/contributors.md": "contributors.py", "docs/extensions/": "environment.py",
                 "docs/gaps.md": "environment.py", "docs/implementations.md": "environment.py",
                 "docs/khronos-status.md": "environment.py", "docs/repositories.md": "environment.py"}
+# Editorial class (docs/automation.md#editorial-changes). A change of a procedure page is editorial only if the
+# gate itself finds, in the diff, that every changed line was edited in place and changes nothing but
+# (a) the target of an external link, (b) spelling (word for word, at most two letters per word) or, on the
+# informative pages listed here only, (c) the wording of link text and descriptions. A protected word on
+# either side of any change, an added or removed line, a new, deleted, renamed or binary file, a changed
+# relative or repository-internal link, or any file the rule cannot read keeps the strict class. Editorial
+# changes still need the label and the exact-head confirmation of an approver; what changes is the role
+# (maintainer review instead of a WG 3 decision via the BoG chair).
+EDITORIAL_MARKDOWN = ("docs/", "CONTRIBUTING.md", "PROCEDURES.md")  # .md files only; forms and registry/ stay strict
+INFORMATIVE_PAGES = ("docs/ecosystem.md", "docs/liaison-history.md")  # describe external parties; no procedure
+EDITORIAL_MAX_LINES = 10  # changed lines per file
+EDITORIAL_MAX_TOKENS = 16  # changed words per line (wording rule)
+EDITORIAL_ROLE = "register-maintainer (maintainer review; no WG 3 decision needed)"
+PROTECTED = re.compile(
+    r"^(must|shall|should|may|might|can|cannot|could|would|will|need|needs|required?|requires|requirements?|mandatory|"
+    r"optional|recommended|not|no|none|never|only|except|unless|all|any|every|each|always|forbidden|prohibited|"
+    r"allow|allowed|allows|permitted|approv\w*|decid\w*|decision\w*|normative\w*|informative|authoritative|"
+    r"conformance|conforming|reference|wg|wg3|sc|jtc|iso|iec|mpeg|khronos|n\d+|m\d+|stage\w*|proposed|adopted|"
+    r"draft\w*|published|publication|publish\w*|eligib\w*|withdrawn|deprecated|obsolete|grandfather\w*|"
+    r"restricted|confidential|licen[cs]\w*|copyright\w*|cla|spdx|patent\w*|ipr|status|blocked|gate\w*|"
+    r"label\w*|confirm\w*|human-approval|merge\w*|owner\w*|coordinator\w*|chair\w*|maintainer\w*|role\w*|"
+    r"(mpeg|khr|ext|ext_)_\w*|\d+(\.\d+)+)$", re.I)
+URL = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)|<(https?://[^>\s]+)>|(https?://[^\s)\]>|]+)")
+INTERNAL_HOSTS = re.compile(r"^https?://(www\.)?(github\.com/mpeggroup|mpeggroup\.github\.io|github\.com/khronosgroup)", re.I)
+TOKEN = re.compile(r"\w[\w'-]*|[^\w\s]")
+
+
+def edit_distance(a, b, cap=3):
+    """Levenshtein distance, stopping at `cap`."""
+    if abs(len(a) - len(b)) >= cap:
+        return cap
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+        if min(cur) >= cap:
+            return cap
+        prev = cur
+    return min(prev[-1], cap)
+
+
+def split_urls(line):
+    """(text with each link target replaced by a placeholder, [targets])."""
+    targets = []
+
+    def keep(m):
+        targets.append(next(g for g in m.groups() if g))
+        return m.group(0).replace(targets[-1], "\x00", 1)
+    return URL.sub(keep, line), targets
+
+
+def editorial_line(old, new, informative):
+    """None if `old` -> `new` is an editorial edit, else the reason it is not."""
+    t_old, u_old = split_urls(old)
+    t_new, u_new = split_urls(new)
+    if len(u_old) != len(u_new):
+        return "a link was added or removed"
+    for a, b in zip(u_old, u_new):
+        if a != b and not all(re.match(r"https?://", x, re.I) and not INTERNAL_HOSTS.match(x) for x in (a, b)):
+            return f"a relative or repository-internal link target changed ({a[:60]})"
+    wa, wb = TOKEN.findall(t_old), TOKEN.findall(t_new)
+    changed = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, wa, wb, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        rem, add = wa[i1:i2], wb[j1:j2]
+        for w in rem + add:
+            if PROTECTED.match(w):
+                return f"protected word changed: {w[:40]!r}"
+        spelling = (op == "replace" and len(rem) == len(add)
+                    and all(not re.search(r"\d", x + y) and len(x) >= 3 and edit_distance(x.lower(), y.lower()) <= 2
+                            for x, y in zip(rem, add)))
+        if not spelling and not informative:
+            return "wording changed beyond spelling (only allowed on the informative pages)"
+        changed += rem + add
+    if len(changed) > 2 * EDITORIAL_MAX_TOKENS:
+        return "too many words changed in one line"
+    return None
+
+
+def editorial_file(root, base, head, path):
+    """None if every change of `path` between the merge base and `head` is editorial, else the reason."""
+    if not (path.endswith(".md") and path.startswith(EDITORIAL_MARKDOWN)):
+        return "not a Markdown page covered by the editorial rule"
+    try:
+        status = git(root, "diff", "--no-renames", "--name-status", f"{base}...{head}", "--", path).split()
+        diff = git(root, "diff", "--no-renames", "--no-color", "--no-ext-diff", "-U0", f"{base}...{head}", "--", path)
+    except (subprocess.CalledProcessError, UnicodeDecodeError):
+        return "the diff could not be read"
+    if status[:1] != ["M"]:
+        return "file added, deleted or renamed"
+    if "Binary files" in diff or "\nold mode" in diff or "\nnew mode" in diff:
+        return "binary or mode change"
+    informative = path in INFORMATIVE_PAGES
+    hunks, cur = [], None
+    for line in diff.splitlines():
+        if line.startswith("@@"):
+            cur = ([], [])
+            hunks.append(cur)
+        elif cur is not None and line.startswith("-") and not line.startswith("---"):
+            cur[0].append(line[1:])
+        elif cur is not None and line.startswith("+") and not line.startswith("+++"):
+            cur[1].append(line[1:])
+    if not hunks:
+        return "no textual change found"
+    total = 0
+    for rem, add in hunks:
+        if len(rem) != len(add):
+            return "lines added or removed (only in-place edits are editorial)"
+        total += len(rem)
+        for a, b in zip(rem, add):
+            why = editorial_line(a.rstrip("\r"), b.rstrip("\r"), informative)
+            if why:
+                return why
+    if total > EDITORIAL_MAX_LINES:
+        return f"more than {EDITORIAL_MAX_LINES} changed lines"
+    return None
 
 
 def git(root, *args):
@@ -263,8 +385,18 @@ def check(root, base, head, body, labels, reviews=None, approvers=None, live=Non
     for f in files:
         if f.endswith((".restricted.yaml", ".restricted.json")) or "/restricted/" in f"/{f}":
             problems.append(f"{f}: restricted record files must never be committed")
-    if any(f.startswith(PROCEDURE_PATHS) and not f.startswith(GENERATED) for f in files):
-        cons.append(("procedure, lifecycle model, register schema or form change", "wg3 (via the BoG chair)"))
+    procedure = [f for f in files if f.startswith(PROCEDURE_PATHS) and not f.startswith(GENERATED)]
+    if procedure:
+        strict = {f: editorial_file(root, base, head, f) for f in procedure}
+        strict = {f: why for f, why in strict.items() if why}
+        if strict:
+            cons.append(("procedure, lifecycle model, register schema or form change", "wg3 (via the BoG chair)"))
+            if len(strict) < len(procedure):
+                notes.append("mixed change: the editorial parts do not lower the class of the others")
+            notes += [f"not editorial: {f}: {why}" for f, why in sorted(strict.items())[:10]]
+        else:
+            cons.append((f"editorial change of {len(procedure)} page(s) (external links, spelling, informative "
+                         "wording): " + ", ".join(sorted(procedure)[:10]), EDITORIAL_ROLE))
     if any(f.startswith(AUTOMATION_PATHS) for f in files):
         cons.append(("automation or tool change: security review (docs/automation.md#security)", "register-maintainer"))
     other = sorted({f.split("/")[0] for f in files if f.split("/")[0] not in KNOWN_TOP and not f.startswith("MPEG_")})
@@ -303,12 +435,14 @@ def check(root, base, head, body, labels, reviews=None, approvers=None, live=Non
                             f"review of an approver must contain the line '{CONFIRM_LABEL}' and be on this commit (a "
                             "review on an earlier commit, a later review, an edit by someone else or, unless allowed, "
                             "a confirmation of one's own pull request does not count)")
+    klass = ("none" if not cons else "editorial" if all(r == EDITORIAL_ROLE for _c, r in cons) else "consequential")
     return {"problems": problems, "consequential": [{"change": c, "approver": r} for c, r in cons],
-            "files": len(files), "notes": notes, "pass": not problems}
+            "class": klass, "files": len(files), "notes": notes, "pass": not problems}
 
 
 def summary_md(res):
-    out = [f"PR quality gate: {'PASS' if res['pass'] else 'FAIL'} ({res['files']} changed files)"]
+    out = [f"PR quality gate: {'PASS' if res['pass'] else 'FAIL'} ({res['files']} changed files; class: "
+           f"{res.get('class', 'none')})"]
     out += [f"- problem: {md_safe(p)}" for p in res["problems"]]
     if res["consequential"]:
         out.append("Human approvals required before merge:")

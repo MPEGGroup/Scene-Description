@@ -72,6 +72,47 @@ Rules of the confirming review:
 - **Adding an approver** is an automation change and is itself confirmed in
   this way.
 
+### Editorial changes
+
+A change of procedure pages (`docs/`, `CONTRIBUTING.md`, `PROCEDURES.md`) is
+in the **editorial class** only if the gate itself finds this in the diff;
+what the description says does not count. Every changed line must be edited
+in place (no added or removed lines, at most 10 lines per file), in an
+existing Markdown file, and change nothing but:
+
+- the target of an external link (`http`/`https`, not this repository, its
+  site or a Khronos repository);
+- spelling, word for word, at most two letters per word, no digits; or
+- on the informative pages `docs/ecosystem.md` and `docs/liaison-history.md`
+  only, the wording of link text and descriptions (at most 16 words per
+  line).
+
+A protected word on either side of a change keeps the strict class. The list
+is in `tools/pr_gate.py` (`PROTECTED`). It covers normative and modal words
+(*must, shall, may, not, only* and others), approval, decision, stage,
+status, publication, licensing and role vocabulary, extension identifiers
+and document numbers. Issue forms, `registry/` files, workflows and tools
+are never editorial. A pull request that mixes editorial and other changes
+keeps the strict class of the other changes.
+
+Editorial changes still need the label and the exact-head confirmation by an
+approver, as above. The difference is the role: a maintainer's review
+(register maintainer) replaces a WG 3 decision via the BoG chair. The gate
+reports the class (`editorial`, `consequential` or `none`) in its summary.
+Changes to the rule or to the list of informative pages are automation
+changes.
+
+### Runs of the gate per pull request
+
+The gate runs for each pull-request event (push, label, description) and
+for each review event. GitHub keeps one result per event context.
+Branch protection needs the latest run of **both** contexts to pass on the
+head commit. A run from before the confirmation was complete therefore stays
+red until it is re-run; it fails closed. Each run reads the labels, head
+and reviews when it starts, so a re-run gives the current result.
+`concurrency` groups runs by pull request **and** event, so a review event
+does not cancel a label-event run (a cancelled run also blocks).
+
 ### Temporary limitations (single-maintainer configuration)
 
 Two limitations are accepted only while the repository has a single
