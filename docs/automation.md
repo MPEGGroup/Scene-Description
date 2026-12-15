@@ -80,38 +80,60 @@ what the description says does not count. Every changed line must be edited
 in place (no added or removed lines, at most 10 lines per file), in an
 existing Markdown file, and change nothing but:
 
-- the target of an external link (`http`/`https`, not this repository, its
-  site or a Khronos repository);
-- spelling, word for word, at most two letters per word, no digits; or
+- the target of an external link: `http` or `https`, plain URL characters
+  only, and not a GitHub address of the MPEG or Khronos organisations (or
+  their sites);
+- spelling, word for word: one letter, or one swap of two neighbouring
+  letters, per word, in words of three or more letters, with no digits; or
 - on the informative pages `docs/ecosystem.md` and `docs/liaison-history.md`
   only, the wording of link text and descriptions (at most 16 words per
-  line).
+  line; numbers such as release dates may change).
 
-A protected word on either side of a change keeps the strict class. The list
-is in `tools/pr_gate.py` (`PROTECTED`). It covers normative and modal words
-(*must, shall, may, not, only* and others), approval, decision, stage,
-status, publication, licensing and role vocabulary, extension identifiers
-and document numbers. Issue forms, `registry/` files, workflows and tools
-are never editorial. A pull request that mixes editorial and other changes
-keeps the strict class of the other changes.
+These keep the strict class:
+- a protected word on either side of a change, also as part of a hyphenated
+  word or a contraction (*non-binding*, *isn't*);
+- a non-ASCII character in a changed word, which also rules out look-alike
+  letters;
+- a markup character (`` < > ` * _ ~ | \ [ ] ! # = ``);
+- a change of indentation or of spacing inside a line;
+- a line longer than 2,000 characters.
+
+The protected list is in `tools/pr_gate.py` (`PROTECTED`). It covers:
+- normative and modal words (*must, shall, may, not, only* and others);
+- words that invert or quantify (*valid, include, increase, more, first*,
+  number words);
+- approval, decision, stage, status, publication, licensing and role
+  vocabulary;
+- extension identifiers and document numbers.
+
+Issue forms, `registry/` files, workflows and tools are never editorial. A
+pull request that mixes editorial and other changes keeps the strict class
+of the other changes. A changed link target is not checked for what the new
+page says: the reviewer opens it.
 
 Editorial changes still need the label and the exact-head confirmation by an
-approver, as above. The difference is the role: a maintainer's review
-(register maintainer) replaces a WG 3 decision via the BoG chair. The gate
-reports the class (`editorial`, `consequential` or `none`) in its summary.
-Changes to the rule or to the list of informative pages are automation
-changes.
+approver, as above. The difference is the role the summary names: a
+maintainer's review (register maintainer) replaces a WG 3 decision via the
+BoG chair. The gate does not tie approvers to roles: any listed approver
+confirms either class. The gate reports the class (`editorial`,
+`consequential` or `none`) in its summary. Changes to the rule or to the
+list of informative pages are automation changes.
 
 ### Runs of the gate per pull request
 
 The gate runs for each pull-request event (push, label, description) and
 for each review event. GitHub keeps one result per event context.
-Branch protection needs the latest run of **both** contexts to pass on the
-head commit. A run from before the confirmation was complete therefore stays
-red until it is re-run; it fails closed. Each run reads the labels, head
-and reviews when it starts, so a re-run gives the current result.
-`concurrency` groups runs by pull request **and** event, so a review event
-does not cancel a label-event run (a cancelled run also blocks).
+Observed on this repository (PRs #42 to #49, December 2026): a red run of
+one context kept the pull request blocked while the other context was
+green. Branch protection therefore needs the latest run of **both** contexts
+to pass on the head commit. A run from before the confirmation was complete
+stays red until it is re-run; it fails closed. Each run reads the labels,
+head and reviews when it starts, so a re-run gives the current result.
+`concurrency` groups runs by pull request **and** event. A review event no
+longer cancels a label-event run (a cancelled run also blocks). A later run
+of the same event still replaces an earlier one. If a review-event run
+passes on state that a later label removal changes, the label-event run of
+that removal fails, and the pull request stays blocked.
 
 ### Temporary limitations (single-maintainer configuration)
 

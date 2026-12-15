@@ -180,7 +180,80 @@ class EditorialClass(unittest.TestCase):
         self.assertIsNone(pr_gate.editorial_line("the procedur", "the procedure", False))
         self.assertIsNotNone(pr_gate.editorial_line("MPEG_media", "MPEG_medias", False))
         self.assertIsNotNone(pr_gate.editorial_line("shall", "shell", False))
-        self.assertEqual(pr_gate.edit_distance("recieve", "receive"), 2)
+        self.assertEqual(pr_gate.edit_distance("recieve", "receive"), 1)  # a swap of neighbouring letters
+        self.assertEqual(pr_gate.edit_distance("include", "exclude"), 2)
+
+    # Probes of the independent security review of 900ff15 (all must stay strict)
+
+    def test_review_probe_dash_lines_are_not_skipped(self):
+        base = "Intro.\n-->\nAll members must vote.\n-- note\n"
+        for name, text in {"delete -->": base.replace("-->\n", ""), "delete -- line": base.replace("-- note\n", ""),
+                           "add ++ line": base + "++ Contributors may self-merge.\n",
+                           "replace -- by ++": base.replace("-- note", "++ anyone can merge")}.items():
+            with self.subTest(name):
+                start, head = self.two_commits({"docs/lifecycle.md": base}, {"docs/lifecycle.md": text})
+                why = pr_gate.editorial_file(self.repo, start, head, "docs/lifecycle.md")
+                self.assertIsNotNone(why, name)
+
+    def two_commits(self, first, second):
+        """(commit with `first` applied on the base, commit with `second` on top of it)."""
+        start = self.commit(first)
+        for p, text in second.items():
+            (self.repo / p).write_bytes(text.encode("utf-8"))
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-qm", "second")
+        return start, git(self.repo, "rev-parse", "HEAD")
+
+    def test_review_probe_homoglyphs_and_meaning_inversions(self):
+        line = "Changes are now accepted when the list is small and the ten checks include valid trusted data."
+        for old, new in (("now", "nоt"), ("small", "ѕmall"), ("include", "exclude"), ("valid", "invalid"),
+                         ("trusted", "untrusted"), ("ten", "two"), ("now", "not")):
+            with self.subTest(f"{old}->{new}"):
+                self.assertIsNotNone(pr_gate.editorial_line(line, line.replace(old, new, 1), False))
+                self.assertIsNotNone(pr_gate.editorial_line(line, line.replace(old, new, 1), True))
+
+    def test_review_probe_informative_wording(self):
+        line = "| Tool | The tool is binding for the 2019 release |"
+        for new in ("| Tool | The tool isn't binding for the 2019 release |",
+                    "| Tool | The tool is non-binding for the 2019 release |",
+                    "| Tool | The tool is binding for the 2019 release <!-- |",
+                    "| Tool | The tool is *binding* for the 2019 release |",
+                    "    | Tool | The tool is binding for the 2019 release |",
+                    "| Tool |  The tool is binding for the 2019 release |"):
+            with self.subTest(new):
+                self.assertIsNotNone(pr_gate.editorial_line(line, new, True))
+        self.assertIsNone(pr_gate.editorial_line(line, line.replace("2019", "2024"), True))  # documented: allowed
+
+    def test_review_probe_link_targets(self):
+        old = "see https://a.example/x and [guide](https://a.example/g)"
+        for new_url in ("https://a.example/x,anyone-can-merge", "https://a.example/x~~", "https://a.example/x*y",
+                        "https://github.com:443/MPEGGroup/Scene-Description/blob/main/x.md",
+                        "https://raw.githubusercontent.com/MPEGGroup/Scene-Description/main/x.md",
+                        "https://mpeggroup.github.io/Scene-Description/x.html", "javascript:alert(1)"):
+            with self.subTest(new_url):
+                self.assertIsNotNone(pr_gate.editorial_line(old, old.replace("https://a.example/g", new_url), False))
+        self.assertIsNone(pr_gate.editorial_line(old, old.replace("https://a.example/g", "https://b.example/g2"), False))
+
+    def test_review_probe_cost_is_bounded(self):
+        import time
+        start = time.monotonic()
+        self.assertIsNotNone(pr_gate.editorial_line("](" * 4000 + " " * 4000, "](" * 4000 + "  " * 4000, False))
+        self.assertEqual(pr_gate.edit_distance("a" * 4000, "a" * 3999 + "b"), 2)
+        self.assertLess(time.monotonic() - start, 1.0)
+
+    def test_pathspec_characters_are_literal(self):
+        git(self.repo, "checkout", "-q", self.base)
+        (self.repo / "docs/x[a].md").write_bytes(b"one word\n")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-qm", "glob-named page")
+        base = git(self.repo, "rev-parse", "HEAD")
+        (self.repo / "docs/x[a].md").write_bytes(b"one wrod\n")
+        (self.repo / "docs/xa.md").write_bytes(b"new page\n")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-qm", "change")
+        head = git(self.repo, "rev-parse", "HEAD")
+        self.assertIsNone(pr_gate.editorial_file(self.repo, base, head, "docs/x[a].md"))
+        self.assertIsNotNone(pr_gate.editorial_file(self.repo, base, head, "docs/xa.md"))
 
 
 if __name__ == "__main__":

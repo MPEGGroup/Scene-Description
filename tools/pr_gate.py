@@ -33,6 +33,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 from pathlib import Path
 
 import yaml
@@ -67,44 +68,67 @@ GENERATED_BY = {"docs/status/": "registry_report.py", "site/": "dashboard.py", "
                 "docs/khronos-status.md": "environment.py", "docs/repositories.md": "environment.py"}
 # Editorial class (docs/automation.md#editorial-changes). A change of a procedure page is editorial only if the
 # gate itself finds, in the diff, that every changed line was edited in place and changes nothing but
-# (a) the target of an external link, (b) spelling (word for word, at most two letters per word) or, on the
-# informative pages listed here only, (c) the wording of link text and descriptions. A protected word on
-# either side of any change, an added or removed line, a new, deleted, renamed or binary file, a changed
-# relative or repository-internal link, or any file the rule cannot read keeps the strict class. Editorial
-# changes still need the label and the exact-head confirmation of an approver; what changes is the role
-# (maintainer review instead of a WG 3 decision via the BoG chair).
+# (a) the target of an external link, (b) spelling (word for word, one letter or one swap of neighbouring
+# letters per word) or, on the informative pages listed here only, (c) the wording of link text and
+# descriptions. A protected word on either side of any change (also inside hyphenated words and
+# contractions), a non-ASCII or markup character in a change, a change of indentation, an added or removed
+# line, a new, deleted, renamed or binary file, a changed relative or repository-internal link, an over-long
+# line, or any file the rule cannot read keeps the strict class. Editorial changes still need the label and
+# the exact-head confirmation of an approver; what changes is the role the summary names (maintainer review
+# instead of a WG 3 decision via the BoG chair). The gate does not tie approvers to roles.
 EDITORIAL_MARKDOWN = ("docs/", "CONTRIBUTING.md", "PROCEDURES.md")  # .md files only; forms and registry/ stay strict
 INFORMATIVE_PAGES = ("docs/ecosystem.md", "docs/liaison-history.md")  # describe external parties; no procedure
 EDITORIAL_MAX_LINES = 10  # changed lines per file
 EDITORIAL_MAX_TOKENS = 16  # changed words per line (wording rule)
+EDITORIAL_MAX_LINE = 2000  # characters per changed line (bounds the cost of the rule)
+EDITORIAL_MAX_WORD = 64  # characters per word compared by the spelling rule
 EDITORIAL_ROLE = "register-maintainer (maintainer review; no WG 3 decision needed)"
 PROTECTED = re.compile(
     r"^(must|shall|should|may|might|can|cannot|could|would|will|need|needs|required?|requires|requirements?|mandatory|"
-    r"optional|recommended|not|no|none|never|only|except|unless|all|any|every|each|always|forbidden|prohibited|"
-    r"allow|allowed|allows|permitted|approv\w*|decid\w*|decision\w*|normative\w*|informative|authoritative|"
-    r"conformance|conforming|reference|wg|wg3|sc|jtc|iso|iec|mpeg|khronos|n\d+|m\d+|stage\w*|proposed|adopted|"
-    r"draft\w*|published|publication|publish\w*|eligib\w*|withdrawn|deprecated|obsolete|grandfather\w*|"
-    r"restricted|confidential|licen[cs]\w*|copyright\w*|cla|spdx|patent\w*|ipr|status|blocked|gate\w*|"
+    r"optional|recommended|not|no|non|none|never|neither|nor|only|except|unless|all|any|every|each|always|"
+    r"forbidden|prohibited|allow|allowed|allows|permitted|approv\w*|decid\w*|decision\w*|normative\w*|informative|"
+    r"authoritative|conformance|conforming|reference|wg|wg3|sc|jtc|iso|iec|mpeg|khronos|n\d+|m\d+|stage\w*|"
+    r"proposed|adopted|draft\w*|published|publication|publish\w*|eligib\w*|withdrawn|deprecated|obsolete|"
+    r"grandfather\w*|restricted|confidential|licen[cs]\w*|copyright\w*|cla|spdx|patent\w*|ipr|status|blocked|gate\w*|"
     r"label\w*|confirm\w*|human-approval|merge\w*|owner\w*|coordinator\w*|chair\w*|maintainer\w*|role\w*|"
+    r"valid|invalid|trusted|untrusted|true|false|yes|include\w*|exclude\w*|increase\w*|decrease\w*|"
+    r"more|less|most|least|fewer|few|many|several|before|after|earlier|later|first|last|minimum|maximum|"
+    r"majority|minority|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|"
+    r"hundred|thousand|once|twice|half|double|single|multiple|"
     r"(mpeg|khr|ext|ext_)_\w*|\d+(\.\d+)+)$", re.I)
 URL = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)|<(https?://[^>\s]+)>|(https?://[^\s)\]>|]+)")
-INTERNAL_HOSTS = re.compile(r"^https?://(www\.)?(github\.com/mpeggroup|mpeggroup\.github\.io|github\.com/khronosgroup)", re.I)
+SAFE_URL = re.compile(r"^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:[/?#][A-Za-z0-9._%/?#=&+:@-]*)?$")
+INTERNAL_HOSTS = {"github.com", "www.github.com", "api.github.com", "raw.githubusercontent.com", "codeload.github.com",
+                  "gist.github.com", "objects.githubusercontent.com"}
+INTERNAL_OWNERS = {"mpeggroup", "khronosgroup"}
+MARKUP = set("<>`*_~|\\[]!#=")
 TOKEN = re.compile(r"\w[\w'-]*|[^\w\s]")
 
 
-def edit_distance(a, b, cap=3):
-    """Levenshtein distance, stopping at `cap`."""
-    if abs(len(a) - len(b)) >= cap:
+def edit_distance(a, b, cap=2):
+    """Optimal string alignment distance (a swap of neighbouring letters counts as one edit), stopping at `cap`."""
+    if abs(len(a) - len(b)) >= cap or max(len(a), len(b)) > EDITORIAL_MAX_WORD:
         return cap
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        cur = [i] + [0] * len(b)
-        for j, cb in enumerate(b, 1):
-            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
-        if min(cur) >= cap:
-            return cap
-        prev = cur
-    return min(prev[-1], cap)
+    d = [list(range(len(b) + 1))]
+    for i in range(1, len(a) + 1):
+        d.append([i] + [0] * len(b))
+        for j in range(1, len(b) + 1):
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return min(d[-1][-1], cap)
+
+
+def internal_link(url):
+    """True for links into this repository, its site, or the MPEG and Khronos GitHub organisations."""
+    try:
+        parts = urllib.parse.urlsplit(url)
+        host = (parts.hostname or "").lower()
+    except ValueError:
+        return True
+    owner = parts.path.strip("/").split("/")[0].lower()
+    return host.endswith(".github.io") and host.split(".")[0] in INTERNAL_OWNERS or (
+        host in INTERNAL_HOSTS and owner in INTERNAL_OWNERS)
 
 
 def split_urls(line):
@@ -117,32 +141,51 @@ def split_urls(line):
     return URL.sub(keep, line), targets
 
 
+def protected(word):
+    """A protected word, also as a part of a hyphenated word or a contraction ("non-binding", "isn't")."""
+    if re.search(r"n['’]t$", word, re.I):
+        return True
+    return any(PROTECTED.match(p) for p in [word, *re.split(r"[-'’]", word)] if p)
+
+
 def editorial_line(old, new, informative):
     """None if `old` -> `new` is an editorial edit, else the reason it is not."""
+    if max(len(old), len(new)) > EDITORIAL_MAX_LINE:
+        return f"line longer than {EDITORIAL_MAX_LINE} characters"
+    if old[:len(old) - len(old.lstrip())] != new[:len(new) - len(new.lstrip())]:
+        return "indentation changed"
     t_old, u_old = split_urls(old)
     t_new, u_new = split_urls(new)
     if len(u_old) != len(u_new):
         return "a link was added or removed"
     for a, b in zip(u_old, u_new):
-        if a != b and not all(re.match(r"https?://", x, re.I) and not INTERNAL_HOSTS.match(x) for x in (a, b)):
-            return f"a relative or repository-internal link target changed ({a[:60]})"
+        if a == b:
+            continue
+        if not (re.match(r"https?://", a, re.I) and SAFE_URL.match(b)) or internal_link(a) or internal_link(b):
+            return f"a relative, repository-internal or unusual link target changed ({a[:60]})"
     wa, wb = TOKEN.findall(t_old), TOKEN.findall(t_new)
+    if wa == wb and t_old.rstrip() != t_new.rstrip():
+        return "whitespace inside the line changed"
     changed = []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, wa, wb, autojunk=False).get_opcodes():
         if op == "equal":
             continue
         rem, add = wa[i1:i2], wb[j1:j2]
         for w in rem + add:
-            if PROTECTED.match(w):
+            if not w.isascii():
+                return f"non-ASCII character in a changed word: {w[:40]!r}"
+            if protected(w):
                 return f"protected word changed: {w[:40]!r}"
+            if w in MARKUP or "\x00" in w:
+                return f"markup changed: {w!r}"
         spelling = (op == "replace" and len(rem) == len(add)
-                    and all(not re.search(r"\d", x + y) and len(x) >= 3 and edit_distance(x.lower(), y.lower()) <= 2
+                    and all(not re.search(r"\d", x + y) and len(x) >= 3 and edit_distance(x.lower(), y.lower()) <= 1
                             for x, y in zip(rem, add)))
         if not spelling and not informative:
             return "wording changed beyond spelling (only allowed on the informative pages)"
         changed += rem + add
-    if len(changed) > 2 * EDITORIAL_MAX_TOKENS:
-        return "too many words changed in one line"
+        if len(changed) > 2 * EDITORIAL_MAX_TOKENS:
+            return "too many words changed in one line"
     return None
 
 
@@ -150,38 +193,39 @@ def editorial_file(root, base, head, path):
     """None if every change of `path` between the merge base and `head` is editorial, else the reason."""
     if not (path.endswith(".md") and path.startswith(EDITORIAL_MARKDOWN)):
         return "not a Markdown page covered by the editorial rule"
+    opts = ["--literal-pathspecs", "-c", "core.quotePath=false", "diff", "--no-renames", "--no-ext-diff", "--no-textconv"]
     try:
-        status = git(root, "diff", "--no-renames", "--name-status", f"{base}...{head}", "--", path).split()
-        diff = git(root, "diff", "--no-renames", "--no-color", "--no-ext-diff", "-U0", f"{base}...{head}", "--", path)
+        status = git(root, *opts, "--name-status", f"{base}...{head}", "--", path).split("\t")[0].strip()
+        diff = git(root, *opts, "--no-color", "-U0", f"{base}...{head}", "--", path)
     except (subprocess.CalledProcessError, UnicodeDecodeError):
         return "the diff could not be read"
-    if status[:1] != ["M"]:
+    if status != "M":
         return "file added, deleted or renamed"
-    if "Binary files" in diff or "\nold mode" in diff or "\nnew mode" in diff:
-        return "binary or mode change"
-    informative = path in INFORMATIVE_PAGES
     hunks, cur = [], None
     for line in diff.splitlines():
         if line.startswith("@@"):
             cur = ([], [])
             hunks.append(cur)
-        elif cur is not None and line.startswith("-") and not line.startswith("---"):
+        elif cur is None:
+            if line.startswith(("Binary files", "old mode", "new mode", "GIT binary patch")):
+                return "binary or mode change"
+        elif line.startswith("-"):
             cur[0].append(line[1:])
-        elif cur is not None and line.startswith("+") and not line.startswith("+++"):
+        elif line.startswith("+"):
             cur[1].append(line[1:])
+        elif not line.startswith("\\"):  # "\ No newline at end of file"; anything else is not understood
+            return "unexpected line in the diff"
     if not hunks:
         return "no textual change found"
-    total = 0
+    if any(len(rem) != len(add) for rem, add in hunks):
+        return "lines added or removed (only in-place edits are editorial)"
+    if sum(len(rem) for rem, _add in hunks) > EDITORIAL_MAX_LINES:
+        return f"more than {EDITORIAL_MAX_LINES} changed lines"
     for rem, add in hunks:
-        if len(rem) != len(add):
-            return "lines added or removed (only in-place edits are editorial)"
-        total += len(rem)
         for a, b in zip(rem, add):
-            why = editorial_line(a.rstrip("\r"), b.rstrip("\r"), informative)
+            why = editorial_line(a.rstrip("\r"), b.rstrip("\r"), informative=path in INFORMATIVE_PAGES)
             if why:
                 return why
-    if total > EDITORIAL_MAX_LINES:
-        return f"more than {EDITORIAL_MAX_LINES} changed lines"
     return None
 
 
@@ -190,7 +234,8 @@ def git(root, *args):
 
 
 def changed_files(root, base, head):
-    return [p for p in git(root, "diff", "--name-only", f"{base}...{head}").splitlines() if p]
+    return [p for p in git(root, "-c", "core.quotePath=false", "diff", "--no-renames", "--name-only",
+                           f"{base}...{head}").splitlines() if p]
 
 
 def registry_at(root, rev):
