@@ -28,7 +28,8 @@ Linux and macOS:
 git clone https://github.com/<your-account>/Scene-Description.git
 cd Scene-Description
 git remote add upstream https://github.com/MPEGGroup/Scene-Description.git
-python3.13 -m venv .venv
+python3 --version            # 3.13 recommended; use the python3.x that your system provides
+python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r tools/requirements.txt
 ```
@@ -36,17 +37,22 @@ python -m pip install -r tools/requirements.txt
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/<your-account>/Scene-Description.git
+git clone -c core.autocrlf=false https://github.com/<your-account>/Scene-Description.git
 cd Scene-Description
 git remote add upstream https://github.com/MPEGGroup/Scene-Description.git
 py -3.13 -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass   # lets this window run Activate.ps1
 .venv\Scripts\Activate.ps1
 python -m pip install -r tools/requirements.txt
-git config core.autocrlf false
 ```
 
-The repository uses LF line endings. On Windows, `core.autocrlf false`
-before you edit keeps them, and editors should save with LF.
+The repository uses LF line endings. Git for Windows usually converts them to
+CRLF on checkout (`core.autocrlf true`), and an edited file would then be
+committed with every line changed. `-c core.autocrlf=false` on `git clone`
+keeps LF from the start. In an existing clone, run
+`git config core.autocrlf false` and then `git checkout -- .`, which
+re-checks-out the files and discards uncommitted changes. Editors should
+save with LF.
 
 Only if you change a file in `.github/workflows/`, also install the workflow
 linters (actionlint and zizmor, pinned):
@@ -64,15 +70,16 @@ python -I tools/check_format.py --help
 
 ## 2 Run the checks
 
-Commit your change first: the licence-metadata and format checks read
-committed files only. Then run all checks from the root of your clone:
+The licence-metadata and format checks look at the files that differ from
+the baseline, and git sees only tracked files: `git add` new files (or commit
+your change) first. Then run all checks from the root of your clone:
 
 ```sh
 git fetch upstream
 python -I tools/local_checks.py --base upstream/main
 ```
 
-`tools/local_checks.py` runs the same commands, in the same order, as the
+`tools/local_checks.py` runs the same commands as the
 required CI job (`.github/workflows/reusable-checks.yml`), and prints PASS or
 FAIL for each:
 

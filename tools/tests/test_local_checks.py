@@ -14,6 +14,16 @@ ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 
 import local_checks  # noqa: E402
+import yaml  # noqa: E402
+
+# Shell lines of the CI job that are not `python -I` commands: the status-page comparison, which
+# local_checks.status_pages_current() reproduces. A new kind of step must be added to local_checks first.
+KNOWN_SHELL = {
+    'for f in "$RUNNER_TEMP"/status/*.md; do',
+    """diff <(grep -v '^Generated [0-9]' "$f") <(grep -v '^Generated [0-9]' "docs/status/$(basename "$f")") \\""",
+    """|| { echo "::error::docs/status/$(basename "$f") is stale; run tools/registry_report.py"; exit 1; }""",
+    "done",
+}
 
 
 def ci_commands():
@@ -43,6 +53,23 @@ class LocalChecks(unittest.TestCase):
 
     def test_status_page_comparison_is_in_ci(self):
         self.assertIn(["tools/registry_report.py", "--out", "$RUNNER_TEMP/status"], ci_commands())
+
+    def test_every_ci_step_is_known(self):
+        doc = yaml.safe_load((ROOT / ".github/workflows/reusable-checks.yml").read_text(encoding="utf-8"))
+        steps = [st for job in doc["jobs"].values() for st in job["steps"]]
+        for st in steps:
+            if "uses" in st:
+                with self.subTest(uses=st["uses"]):
+                    self.assertRegex(st["uses"], r"^actions/(checkout|setup-python)@[0-9a-f]{40}$")
+                if "setup-python" in st["uses"]:
+                    self.assertEqual(str(st["with"]["python-version"]), local_checks.PYTHON_VERSION)
+                continue
+            self.assertNotIn("if", {k for k in st if k == "if" and "BASE" not in str(st["if"])}, st.get("name"))
+            for line in (x.strip() for x in st["run"].splitlines()):
+                if not line or line.startswith("python -I "):
+                    continue
+                with self.subTest(line=line):
+                    self.assertIn(line, KNOWN_SHELL, "new kind of CI step: add it to tools/local_checks.py")
 
     def test_pinned_requirements(self):
         for name in ("requirements.txt", "requirements-workflows.txt"):

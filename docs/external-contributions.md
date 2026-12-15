@@ -33,7 +33,9 @@ Fill in the template:
   request may come from unpublished amendments or working drafts.
 
 Leave "Allow edits by maintainers" ticked. A maintainer can then update the
-branch with `main` for you if that is the only thing missing.
+branch with `main` for you if that is the only thing missing. GitHub does not
+offer this option for forks owned by an organisation; then you update the
+branch yourself.
 
 ## 3 What happens after you open the pull request
 

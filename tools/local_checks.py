@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
-"""Run the checks of the required CI job locally, in the same order (docs/local-validation.md).
+"""Run the checks of the required CI job locally (docs/local-validation.md).
 
   python -I tools/local_checks.py [--base REV] [--workflows] [--keep-going]
 
 --base      baseline of the change for the licence-metadata (REUSE) and format checks; default: the merge base
-            of HEAD and origin/main. The two checks read committed files only: commit first.
---workflows also run actionlint and zizmor (offline) on the workflow files changed since the baseline, if
-            they are installed (tools/requirements-workflows.txt).
+            of HEAD and origin/main. Git sees tracked files only: `git add` new files first.
+--workflows also run actionlint and zizmor (offline) on the workflow files changed since the baseline
+            (tools/requirements-workflows.txt); a missing linter is a failure then.
 
 The list below mirrors .github/workflows/reusable-checks.yml; a unit test keeps them in step. Nothing is
 written to the repository and nothing is sent anywhere.
@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PY = [sys.executable, "-I"]
+PYTHON_VERSION = "3.13"  # the CI job's Python (a unit test compares it with reusable-checks.yml)
 # (name, arguments after "python -I"); "{base}" is replaced by the baseline.
 CHECKS = [
     ("Unit tests", ["-m", "unittest", "discover", "-s", "tools/tests"]),
@@ -73,6 +74,8 @@ def main(argv=None):
     except (subprocess.CalledProcessError, FileNotFoundError) as e:
         print(f"git failed ({e}); pass --base and run inside a clone of the repository")
         return 2
+    if f"{sys.version_info.major}.{sys.version_info.minor}" != PYTHON_VERSION:
+        print(f"note: CI uses Python {PYTHON_VERSION}; this is {sys.version.split()[0]}")
     if git("status", "--porcelain"):
         print("note: uncommitted changes are not seen by the REUSE and format checks; commit them first")
     results = []
@@ -95,12 +98,14 @@ def main(argv=None):
                       if f.endswith((".yml", ".yaml"))]
         if a.workflows:
             for tool, args in (("actionlint", changed_wf), ("zizmor", ["--offline", *changed_wf])):
-                exe = shutil.which(tool)
+                exe = shutil.which(tool) or shutil.which(tool, path=str(Path(sys.executable).parent))
                 if not changed_wf:
                     results.append((tool, None, "skipped: no workflow file changed since the baseline"))
                     continue
                 if not exe:
-                    results.append((tool, None, f"skipped: {tool} not installed (tools/requirements-workflows.txt)"))
+                    results.append((tool, False, f"{tool} is not installed: python -m pip install -r "
+                                                 "tools/requirements-workflows.txt"))
+                    print(f"FAIL  {tool} (not installed)")
                     continue
                 r = subprocess.run([exe, *args], cwd=ROOT, capture_output=True, text=True)
                 results.append((tool, r.returncode == 0, "\n".join((r.stdout + r.stderr).strip().splitlines()[-5:])))
