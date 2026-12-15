@@ -34,7 +34,7 @@ git clone https://github.com/<your-account>/Scene-Description.git
 cd Scene-Description
 git remote add upstream https://github.com/MPEGGroup/Scene-Description.git
 python3 --version            # 3.13 recommended; use the python3.x that your system provides
-python3 -m venv .venv
+python3 -m venv .venv         # Debian/Ubuntu: needs the python3-venv package
 . .venv/bin/activate
 python -m pip install -r tools/requirements.txt
 ```
@@ -51,13 +51,12 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass   # lets this window 
 python -m pip install -r tools/requirements.txt
 ```
 
-The repository uses LF line endings. Git for Windows usually converts them to
-CRLF on checkout (`core.autocrlf true`), and an edited file would then be
-committed with every line changed. `-c core.autocrlf=false` on `git clone`
-keeps LF from the start. In an existing clone, run
-`git config core.autocrlf false` and then `git checkout -- .`, which
-re-checks-out the files and discards uncommitted changes. Editors should
-save with LF.
+`.gitattributes` keeps LF line endings on every platform for `docs/`,
+`tools/`, `registry/`, `.github/`, the top-level Markdown files and the
+other procedure files, whatever `core.autocrlf` says. `-c core.autocrlf=false`
+on `git clone` also leaves the extension folders exactly as they are in the
+repository. Save new files with LF: the format check reads files as they
+are on disk.
 
 Only if you change a file in `.github/workflows/`, also install the workflow
 linters (actionlint and zizmor, pinned):
@@ -76,8 +75,10 @@ python -I tools/check_format.py --help
 ## 2 Run the checks
 
 The licence-metadata and format checks look at the files that differ from
-the baseline, and git sees only tracked files: `git add` new files (or commit
-your change) first. Then run all checks from the root of your clone:
+the baseline, as they are on disk (uncommitted edits included). The format
+check sees only files known to git: `git add` new files. Both checks are
+skipped until the branch has at least one commit of its own. Then run all
+checks from the root of your clone:
 
 ```sh
 git fetch upstream
@@ -101,7 +102,11 @@ FAIL for each:
 | Generated views | `--check` of `dashboard.py`, `traceability.py`, `environment.py`, `contributors.py`; status pages from `registry_report.py` | regenerate instead of editing by hand, for example `python -I tools/environment.py` |
 
 With `--workflows`, actionlint and zizmor also run on the workflow files
-your change touches, if they are installed. With `--keep-going`, every
+your change touches (committed changes); a missing linter is a FAIL. zizmor
+1.33.1 reports a low `self-repository` finding in `ci.yml`,
+`khronos-monitor.yml`, `milestones-deadlines.yml` and `weekly-report.yml`
+on `main` as well: these four are known. A finding that `main` does not
+have is yours to fix. With `--keep-going`, every
 check runs even after a failure.
 
 Generated views (`docs/status/`, `docs/extensions/`,

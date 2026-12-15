@@ -46,15 +46,15 @@ first-time contributors. Until then the pull request shows *workflows
 awaiting approval*, or no checks at all. You don't need to do anything. A
 maintainer reads the changed files first and then approves the runs.
 
-The hold applies again to each new push, until your first pull request is
-merged. After that, checks on your pull requests start by themselves.
+The hold applies again to each new push, and to the check that runs when
+you edit the description, until your first pull request is merged. After that, checks on your pull requests start by themselves.
 
 **Two required checks.**
 
 | Check | What it checks | If it fails |
 | --- | --- | --- |
 | `checks / Register, lifecycle, schemas, publication, licence metadata, generated views` (CI) | the same checks as [local validation](local-validation.md) | yours to fix; the log names the file |
-| `PR quality gate` | the description; lifecycle transitions; whether a maintainer must confirm the change | description problems are yours to fix. "needs the label" or "confirmation is not bound to the head commit" means the change waits for a maintainer, as expected |
+| `PR quality gate` | the description; lifecycle transitions; whether a maintainer must confirm the change | description problems are yours to fix. "consequential changes need the label" or "confirmation is not bound to the head commit" means the change waits for a maintainer, as expected |
 
 The gate's summary names the class of the change:
 
