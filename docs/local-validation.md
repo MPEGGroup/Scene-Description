@@ -21,6 +21,11 @@ other recent Python 3 versions usually work, but 3.13 gives the same results.
 All dependencies are pinned in `tools/requirements.txt`: `jsonschema`,
 `referencing`, `PyYAML`, the REUSE tool (`reuse`) and `pre-commit`. Install
 them into a virtual environment inside your clone. `.venv/` is not committed.
+The local checks below do not use `pre-commit`. It is there for the package
+validation of extension packages (`tools/mpeg_ext_validate.py
+--run-precommit`, also run by the manual `package-validation.yml` workflow),
+which runs the pre-commit hooks of a KhronosGroup/glTF-Community checkout.
+This repository has no pre-commit configuration of its own.
 
 Linux and macOS:
 
