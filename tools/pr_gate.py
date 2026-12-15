@@ -14,7 +14,7 @@ Checks:
    new approval records, publication eligibility changes, procedure and lifecycle-model
    changes, automation changes. If there are any, the label 'human-approval:confirmed'
    must have been set by a maintainer (a human act; labels need triage permission).
-   Branch protection and CODEOWNERS review complete the gate (docs/automation.md#repository-settings-proposed-for-after-adoption).
+   Branch protection and CODEOWNERS review complete the gate (docs/automation.md#repository-settings-for-the-deployment).
 4. No restricted record file is part of the change.
 The gate never approves, merges or labels anything itself.
 """
