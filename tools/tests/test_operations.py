@@ -249,8 +249,15 @@ GOOD_BODY = "## Summary\n\nx\n\n## MPEG basis\n\neditorial\n\n- [x] All content 
 APPROVERS = {"maint"}
 
 
-def review(commit_id, login="maint", state="COMMENTED", body="Checked the records.\n\nhuman-approval:confirmed\n"):
-    return {"login": login, "commit_id": commit_id, "state": state, "body": body}
+_REVIEW_IDS = iter(range(1000, 10 ** 6))
+
+
+def review(commit_id, login="maint", state="COMMENTED", body="Checked the records.\n\nhuman-approval:confirmed\n",
+           at=None):
+    """A review as the workflow writes it (GitHub review metadata); ids and times increase with each call."""
+    i = next(_REVIEW_IDS)
+    return {"id": i, "login": login, "commit_id": commit_id, "state": state, "body": body,
+            "submitted_at": at or f"2026-12-15T12:{(i // 60) % 60:02d}:{i % 60:02d}Z"}
 
 
 class PrGate(unittest.TestCase):
@@ -314,7 +321,8 @@ class PrGate(unittest.TestCase):
         return self.commit(lambda r: (r / "docs/x.md").write_text(text, encoding="utf-8"))
 
     def gate(self, head, labels=(pr_gate.CONFIRM_LABEL,), reviews=(), approvers=APPROVERS):
-        return pr_gate.check(self.repo, self.base, head, GOOD_BODY, list(labels), list(reviews), approvers)
+        return pr_gate.check(self.repo, self.base, head, GOOD_BODY, list(labels),
+                             None if reviews is None else list(reviews), approvers)
 
     def test_label_alone_does_not_confirm(self):
         head = self.doc_change("label only\n")
@@ -346,7 +354,8 @@ class PrGate(unittest.TestCase):
         for r in (review(head, login="someone-else"), review(head, state="DISMISSED"),
                   review(head, state="CHANGES_REQUESTED"), review(head, state="PENDING"),
                   review(head, body="looks fine"), review(head, body="not human-approval:confirmed yet"),
-                  review(head[:12]), review(None), {"login": "maint", "commit_id": head}):
+                  review(head[:12]), review(None), {"login": "maint", "commit_id": head},
+                  {**review(head), "submitted_at": None}, {**review(head), "login": None}):
             with self.subTest(r=r):
                 self.assertFalse(self.gate(head, reviews=[r])["pass"])
 
@@ -361,6 +370,52 @@ class PrGate(unittest.TestCase):
         head = self.commit(lambda r: (r / "README.md").write_text("x\n", encoding="utf-8"))
         self.assertTrue(self.gate(head, labels=())["pass"])
 
+    def test_later_changes_request_withdraws_confirmation(self):
+        head = self.doc_change("changes requested\n")
+        ok, cr = review(head), review(head, state="CHANGES_REQUESTED", body="please fix")
+        self.assertFalse(self.gate(head, reviews=[ok, cr])["pass"])
+        self.assertFalse(self.gate(head, reviews=[cr, ok][::-1])["pass"], "order is submitted_at, not list order")
+        self.assertTrue(self.gate(head, reviews=[ok, cr, review(head)])["pass"])
+        # a changes request on an earlier commit also withdraws a confirmation given before it
+        self.assertFalse(self.gate(head, reviews=[ok, review(self.base, state="CHANGES_REQUESTED")])["pass"])
+        # another person's changes request does not withdraw this approver's confirmation
+        self.assertTrue(self.gate(head, reviews=[ok, review(head, login="x", state="CHANGES_REQUESTED")])["pass"])
+
+    def test_dismissed_or_edited_confirmation_does_not_count(self):
+        head = self.doc_change("dismissed\n")
+        r = review(head)
+        self.assertFalse(self.gate(head, reviews=[{**r, "state": "DISMISSED"}])["pass"])
+        self.assertFalse(self.gate(head, reviews=[{**r, "body": "edited: withdrawn"}])["pass"])
+
+    def test_binding_needs_the_full_head_sha(self):
+        head = self.doc_change("full sha\n")
+        self.assertEqual(pr_gate.binding_reviews([review(head)], head[:12], APPROVERS), set())
+        self.assertEqual(pr_gate.binding_reviews([review(head[:12])], head, APPROVERS), set())
+        self.assertEqual(pr_gate.binding_reviews([review(head.upper())], head, APPROVERS), set())
+        self.assertEqual(pr_gate.binding_reviews([review(head)], head, APPROVERS), {"maint"})
+
+    def test_reviews_unavailable_fail_closed(self):
+        head = self.doc_change("no data\n")
+        res = self.gate(head, reviews=None)
+        self.assertFalse(res["pass"])
+        self.assertTrue(any("fails closed" in p for p in res["problems"]), res)
+        self.assertIsNone(pr_gate.parse_reviews('{"id": 1}\n'))
+        self.assertIsNone(pr_gate.parse_reviews(json.dumps({**review(head), "id": "1"})))
+        self.assertEqual(len(pr_gate.parse_reviews("\n".join(json.dumps(review(head)) for _ in range(250)))), 250)
+
+    def test_approver_list_in_the_pull_request_cannot_authorize_it(self):
+        def mutate(r):
+            (r / ".github").mkdir(exist_ok=True)
+            (r / ".github/approvers.yml").write_text("approvers:\n  - login: attacker\n", encoding="utf-8")
+            (r / "docs/x.md").write_text("self-approved\n", encoding="utf-8")
+        head = self.commit(mutate)
+        trusted = pr_gate.load_approvers()  # the list next to the tool (the trusted base in CI)
+        self.assertNotIn("attacker", trusted)
+        res = pr_gate.check(self.repo, self.base, head, GOOD_BODY, [pr_gate.CONFIRM_LABEL],
+                            [review(head, login="attacker")])
+        self.assertFalse(res["pass"], res)
+        self.assertTrue(any("automation" in c["change"] for c in res["consequential"]), res)
+
     def test_cli_reads_reviews_from_environment(self):
         head = self.doc_change("cli\n")
         with tempfile.TemporaryDirectory() as t:
@@ -370,7 +425,10 @@ class PrGate(unittest.TestCase):
                           encoding="utf-8")
             login = sorted(pr_gate.load_approvers())[0]
             cmd = [sys.executable, "-I", str(TOOLS / "pr_gate.py"), "--root", str(self.repo), "--event", str(ev)]
-            for lines, code in (("", 1), ("not json\n", 1), (json.dumps(review(head, login=login)) + "\n", 0)):
+            good = json.dumps(review(head, login=login)) + "\n"
+            incomplete = json.dumps({k: v for k, v in review(head, login=login).items() if k != "submitted_at"})
+            for lines, code in (("", 1), ("not json\n", 1), (good + incomplete + "\n", 1), (good + "[1]\n", 1),
+                                (good, 0), (json.dumps(review(head, login="someone-else")) + "\n" + good, 0)):
                 rv.write_text(lines, encoding="utf-8")
                 env = {**os.environ, "PR_GATE_REVIEWS": str(rv)}
                 with self.subTest(lines=lines[:20]):
@@ -818,6 +876,17 @@ class SecondReviewRegressions(unittest.TestCase):
         self.assertEqual(wf["jobs"]["gate"]["permissions"], {"contents": "read", "pull-requests": "read"})
         on = wf.get(True) or wf.get("on")
         self.assertEqual(set(on), {"pull_request", "pull_request_review"})
+        self.assertEqual(set(on["pull_request"]["types"]) & {"labeled", "unlabeled", "synchronize"},
+                         {"labeled", "unlabeled", "synchronize"})
+        self.assertEqual(set(on["pull_request_review"]["types"]), {"submitted", "edited", "dismissed"})
+        self.assertIn("--paginate", fetch["run"])
+        self.assertIn("'.[] | {id: .id, login: .user.login", fetch["run"])
+        for k in ("submitted_at", "commit_id", "state", "body"):
+            self.assertIn(k, fetch["run"])
+        text = (ROOT / ".github/workflows/pr-quality-gate.yml").read_text(encoding="utf-8")
+        self.assertNotIn("secrets.", text)
+        self.assertNotIn("write", str(wf["jobs"]["gate"]["permissions"]))
+        self.assertEqual(wf["jobs"]["gate"]["name"], "PR quality gate", "required status check name")
         self.assertTrue((ROOT / ".github/approvers.yml").exists())
         self.assertTrue(pr_gate.load_approvers(), "the trusted approvers list must not be empty")
         for p in (ROOT / ".github/workflows").glob("*.yml"):

@@ -17,7 +17,9 @@ Checks:
    approver listed in .github/approvers.yml (read from the trusted base) must have submitted a
    pull request review containing the line 'human-approval:confirmed' on the head commit
    under test. GitHub records the commit of a review (commit_id) and it cannot be edited, so a
-   push after the review invalidates the confirmation: the label alone stays on the pull
+   push after the review invalidates the confirmation, and so does a later 'request changes'
+   review by the same approver; dismissed reviews do not count; missing or incomplete review
+   data fails closed. The label alone stays on the pull
    request after new pushes and does not bind the approval to the reviewed revision.
    Branch protection and CODEOWNERS review complete the gate (docs/automation.md#repository-settings-for-the-deployment).
 4. No restricted record file is part of the change.
@@ -164,15 +166,47 @@ def load_approvers(path=TRUSTED_APPROVERS):
     return {str(a["login"]).lower() for a in doc.get("approvers", []) if isinstance(a, dict) and a.get("login")}
 
 
+REVIEW_KEYS = {"id", "login", "commit_id", "state", "body", "submitted_at"}
+
+
+def parse_reviews(text):
+    """Reviews from the workflow's JSON lines, or None if any line is unreadable or incomplete (fails closed)."""
+    out = []
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            return None
+        if not isinstance(r, dict) or not REVIEW_KEYS <= set(r) or not isinstance(r["id"], int) \
+                or not isinstance(r["state"], str):
+            return None
+        out.append(r)
+    return out
+
+
 def binding_reviews(reviews, head, approvers):
-    """Logins of approvers whose review on exactly `head` confirms the change."""
-    found = set()
-    for r in reviews or []:
+    """Logins of approvers whose latest decision is a confirmation on exactly `head`.
+
+    Reviews are taken in submission order (GitHub's submitted_at, then id). Per approver, a review in state
+    COMMENTED or APPROVED on `head` containing the confirmation line confirms; a later CHANGES_REQUESTED review
+    (on any commit) withdraws it until a new confirmation follows. Dismissed reviews have state DISMISSED and
+    count for nothing; reviews that are not submitted (no submitted_at) are ignored. The login is GitHub's
+    review metadata (user.login), never text from the review body."""
+    if not head or len(head) != 40:
+        return set()
+    confirmed = {}
+    for r in sorted((r for r in reviews or [] if r.get("submitted_at")), key=lambda r: (r["submitted_at"], r["id"])):
         login = str(r.get("login") or "").lower()
-        if (head and r.get("commit_id") == head and login in approvers and r.get("state") in BINDING_STATES
-                and CONFIRM_LINE.search(r.get("body") or "")):
-            found.add(login)
-    return found
+        if login not in approvers:
+            continue
+        if r.get("state") == "CHANGES_REQUESTED":
+            confirmed[login] = False
+        elif (r.get("state") in BINDING_STATES and r.get("commit_id") == head
+              and CONFIRM_LINE.search(r.get("body") or "")):
+            confirmed[login] = True
+    return {login for login, ok in confirmed.items() if ok}
 
 
 def check(root, base, head, body, labels, reviews=None, approvers=None):
@@ -227,6 +261,9 @@ def check(root, base, head, body, labels, reviews=None, approvers=None):
         if not approvers:
             problems.append("no approvers in the trusted .github/approvers.yml: the confirmation cannot be checked "
                             "(fails closed)")
+        elif reviews is None:
+            problems.append("the pull request reviews are missing, unreadable or incomplete: the confirmation cannot "
+                            "be checked (fails closed)")
         elif not binding_reviews(reviews, head, approvers):
             problems.append(f"the confirmation is not bound to the head commit {(head or 'unknown')[:12]}: an approver "
                             f"must submit a review containing the line '{CONFIRM_LABEL}' on this commit (a review "
@@ -269,12 +306,12 @@ def main(argv=None):
         body = a.body_file.read_text(encoding="utf-8")
     if a.labels:
         labels += [x.strip() for x in a.labels.split(",") if x.strip()]
-    reviews = []
+    reviews = None  # not given or unreadable: fails closed when a confirmation is needed
     if a.reviews:
         try:
-            reviews = [json.loads(x) for x in a.reviews.read_text(encoding="utf-8").splitlines() if x.strip()]
-        except (OSError, ValueError):
-            reviews = []  # unreadable reviews bind nothing: fails closed when a confirmation is needed
+            reviews = parse_reviews(a.reviews.read_text(encoding="utf-8"))
+        except OSError:
+            reviews = None
     res = check(a.root, base, head, body[:MAX_BODY], labels, reviews)
     if a.out:
         a.out.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")

@@ -54,7 +54,8 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews?per_page=100" \
-            --jq '.[] | {login: .user.login, commit_id: .commit_id, state: .state, body: .body}' > "$RUNNER_TEMP/reviews.jsonl"
+            --jq '.[] | {id: .id, login: .user.login, commit_id: .commit_id, state: .state, body: .body, submitted_at: .submitted_at}' \
+            > "$RUNNER_TEMP/reviews.jsonl"
       - name: Quality gate (description, lifecycle transitions, consequential changes, human approval label)
         # 'shell: bash' runs bash -eo pipefail: the gate's exit status, not tee's, decides the check.
         # The reviews are passed in PR_GATE_REVIEWS, not as an option: a trusted-base tool from before the

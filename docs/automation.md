@@ -40,7 +40,10 @@ on the head commit under test, by an approver listed in
 gate reads the approver list from the trusted base commit. GitHub records the
 commit of a review and it cannot be edited; the label stays on a pull request
 after new pushes. A push after the review therefore needs a new review on the
-new head commit: the confirmation is bound to the reviewed revision. Adding
+new head commit: the confirmation is bound to the reviewed revision. A later
+"request changes" review by the same approver withdraws the confirmation
+until a new one follows; a dismissed review counts for nothing; missing or
+incomplete review data fails the gate. Adding
 an approver is an automation change and is itself confirmed in this way.
 
 | Consequential action | Human gate |
