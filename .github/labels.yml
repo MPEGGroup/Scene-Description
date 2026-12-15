@@ -12,7 +12,7 @@ groups:
     description: Issue form that created the issue
     names: [technology-proposal, extension-development, technical-defect, normative-discrepancy, publication,
             khronos-submission, implementation, conformance, procedure-change, maintenance, test-scenario,
-            implementation-evidence]
+            implementation-evidence, extension-migration]
   type:
     color: "c5def5"
     description: Kind of work

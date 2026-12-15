@@ -19,7 +19,7 @@ Back to [operations](operations.md).
 
 | Workflow | Trigger | Permissions | What it does | Writes |
 | --- | --- | --- | --- | --- |
-| `ci.yml` → `reusable-checks.yml` | pull request, push to main, manual | `contents: read` | unit tests; registry validation; lifecycle consistency; dependency checks; schema and example validation; publication eligibility (public rules); licence metadata and format of the files of the change; freshness of status pages, dashboard and traceability | nothing |
+| `ci.yml` → `reusable-checks.yml` | pull request, push to main, manual | `contents: read` | unit tests; registry validation; lifecycle consistency; dependency checks; schema and example validation; publication eligibility (public rules); licence metadata and format of the files of the change; freshness of status pages, dashboard, traceability and the extension-owner view (`tools/contributors.py`) | nothing |
 | `pr-quality-gate.yml` | pull request (opened, edited, synchronised, reopened, labelled, unlabelled) | `contents: read` | description, lifecycle transitions, consequential changes, `human-approval:confirmed` label | nothing |
 | `issue-completeness.yml` | issue opened, edited, reopened | job 1 `contents: read`; job 2 `issues: write` | checks the issue against its form; adds or removes `needs-info` | one fixed label |
 | `dashboard.yml` | push to main (register or generator), manual | build `contents: read`; deploy `pages: write`, `id-token: write` | builds the dashboard artifact; deploys to GitHub Pages only on a manual run with `deploy: true` after environment approval | Pages (gated) |

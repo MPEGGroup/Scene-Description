@@ -130,6 +130,7 @@ deletes or closes anything. Seed issues carry a marker and are created once.
 | Conformance | conformance material, scenarios, assets |
 | Procedure change | changes to procedures, model, schema, automation |
 | Maintenance | changes to published extensions |
+| Extension migration | one extension group: baseline, prepared package, findings, checklist, validation, review request ([extension owners](contributors.md)) |
 
 The forms replace the earlier nine forms of the contributor environment draft (new extension,
 extension update, Khronos migration, Khronos registration, validator,

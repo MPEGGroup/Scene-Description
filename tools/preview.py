@@ -44,6 +44,7 @@ nav.top a:hover,nav.top a.here{background:#3d444d;text-decoration:none}
 NAV = [("index.html", "Home"), ("index.html#1-introduction", "Learn"),
        ("docs/extensions/index.html", "Extensions"), ("docs/implementations.html", "Implementations"),
        ("docs/gaps.html", "Missing deliverables"), ("docs/khronos-status.html", "Khronos"),
+       ("docs/contributors.html", "Extension owners"),
        ("docs/contributor-workflow.html", "Contribute"), ("docs/part24.html", "Part 24"),
        ("docs/repositories.html", "Repositories"), ("site/index.html", "Dashboard")]
 # Adds a row filter above long tables. Served from the output folder (CSP script-src 'self').

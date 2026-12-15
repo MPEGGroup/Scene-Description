@@ -13,7 +13,7 @@ name: Dashboard
 on:
   push:
     branches: [main]
-    paths: ["**.md", registry/**, site/**, tools/dashboard.py, tools/lifecycle.py, tools/deadlines.py,
+    paths: ["**.md", registry/**, site/**, tools/contributors.py, tools/dashboard.py, tools/lifecycle.py, tools/deadlines.py,
             tools/preview.py, tools/requirements-preview.txt]
   workflow_dispatch:
     inputs:
@@ -46,6 +46,7 @@ jobs:
         run: |
           python -I tools/dashboard.py --check
           python -I tools/environment.py --check
+          python -I tools/contributors.py --check
           python -I tools/publication_check.py
       - name: Render the site (pages and dashboard) and check it
         run: |

@@ -25,6 +25,7 @@ and reference software for Scene Description). Both are developed by ISO/IEC JTC
 | Propose a new extension | [How to contribute an extension](#4-how-to-contribute-an-extension) |
 | See which examples, reference software, validator rules and test assets are missing | [Missing deliverables](docs/gaps.md) |
 | Follow Khronos registration and the technical discussions | [Khronos registration and discussions](docs/khronos-status.md) |
+| Prepare my extension for Khronos (extension coordinators): what is prepared, what to change, how to test and request review | [Extension owners](docs/contributors.md) |
 | Propose a test scenario or contribute test assets | [Test scenarios and assets](#7-test-scenarios-and-assets) |
 | Report implementation evidence or a gap | Issue form [Implementation evidence](https://github.com/MPEGGroup/Scene-Description/issues/new?template=12-implementation-evidence.yml) |
 | Report a discrepancy between the standard, a schema and this repository | Issue form [Normative discrepancy](https://github.com/MPEGGroup/Scene-Description/issues/new?template=04-normative-discrepancy.yml); [docs/known-discrepancies.md](docs/known-discrepancies.md) |

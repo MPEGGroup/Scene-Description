@@ -63,3 +63,4 @@ jobs:
           python -I tools/dashboard.py --check
           python -I tools/traceability.py --check
           python -I tools/environment.py --check
+          python -I tools/contributors.py --check
