@@ -52,7 +52,7 @@ Each location keeps its own authoritative content; this page only says where thi
 | Location | Part | Role | Responsible | Audit |
 |---|---|---|---|---|
 | [mpeg-sd.org](https://mpeg-sd.org/) | 23090-14 | Informative introduction to MPEG-I Scene Description (architecture, dynamic scenes, extensions); not normative. | Site maintainer (independent of this repository) | verified (2026-12-11) |
-| [5G-MAG XR Media Integration (Reference Tools)](https://5g-mag.github.io/Getting-Started/pages/xr-media-integration-in-5g/) | 23090-14 | Open-source authoring, content, media access, parsing and playback tools implementing MPEG-I Scene Description; external implementation experience, not MPEG reference or conformance software. | 5G-MAG Reference Tools project | verified (2026-12-11) |
+| [5G-MAG XR Media & 3D Scenes (Reference Tools)](https://www.5g-mag.com/tech/xr/) | 23090-14 | Open-source authoring, content, media access, parsing and playback tools implementing MPEG-I Scene Description; external implementation experience, not MPEG reference or conformance software. | 5G-MAG Reference Tools project | verified (2026-12-15) |
 
 ## Audit details
 
@@ -77,4 +77,4 @@ Each location keeps its own authoritative content; this page only says where thi
 | KhronosGroup/glTF-Community | GitHub API; PR 11 (prefix registration) open; main at 98d8fc9 |
 | KhronosGroup/glTF-Validator | GitHub API (fork relationship of MPEGGroup/glTF-Validator) |
 | mpeg-sd.org | three public pages read; no outgoing links |
-| 5G-MAG XR Media Integration (Reference Tools) | public documentation and GitHub API (see docs/implementations.md) |
+| 5G-MAG XR Media & 3D Scenes (Reference Tools) | public documentation and GitHub API (see docs/implementations.md) |
