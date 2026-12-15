@@ -1,0 +1,20 @@
+Third-party conditions: LicenseRef-MPEG-Logo
+
+Files identified with "LicenseRef-MPEG-Logo" are the official MPEG logo, copied
+unmodified from the MPEG Logo Guidelines page:
+https://www.mpeg.org/mpeg-logo-guidelines/ (retrieved 15 December 2026).
+
+The guidelines state that the copyright of the MPEG logo belongs to MPEG
+(ISO/IEC JTC 1/SC 29 WG 2-8) and that the logo may be used by current active
+participants in at least one MPEG working group, by companies with such
+participants, by those given written permission by AG 3, and by journalists
+and media outlets for editorial purposes. They also set rules for its use:
+a minimum height of 50 px on the web; the standard logo on light backgrounds
+and the inverted logo on dark backgrounds; the logo is kept intact and not
+altered; no text or elements near it that would appear as part of it; it is
+not used to convey negativity toward MPEG; and it is not registered or used as
+part of another logo, name or trademark. The guidelines page is authoritative.
+
+This file records those conditions for REUSE/SPDX purposes only. It is not a
+licence and grants no rights. The licences of this repository do not apply to
+these files. A passing REUSE or SPDX check is not a licensing or legal clearance.
