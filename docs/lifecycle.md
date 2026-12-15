@@ -100,7 +100,8 @@ request, a tool report, an ISO/IEC publication, a WG 3 document number.
 
 Approval records in the register name the record, never the content of a
 restricted document. A pull request that adds an approval record needs the
-`human-approval:confirmed` label from a maintainer who checked the record
+`human-approval:confirmed` label from a maintainer who checked the record,
+confirmed by a review on the head commit
 ([automation](automation.md#human-gates)).
 
 ## Blocked

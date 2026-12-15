@@ -20,7 +20,7 @@ Back to [operations](operations.md).
 | Workflow | Trigger | Permissions | What it does | Writes |
 | --- | --- | --- | --- | --- |
 | `ci.yml` → `reusable-checks.yml` | pull request, push to main, manual | `contents: read` | unit tests; registry validation; lifecycle consistency; dependency checks; schema and example validation; publication eligibility (public rules); licence metadata and format of the files of the change; freshness of status pages, dashboard, traceability and the extension-owner view (`tools/contributors.py`) | nothing |
-| `pr-quality-gate.yml` | pull request (opened, edited, synchronised, reopened, labelled, unlabelled) | `contents: read` | description, lifecycle transitions, consequential changes, `human-approval:confirmed` label | nothing |
+| `pr-quality-gate.yml` | pull request (opened, edited, synchronised, reopened, labelled, unlabelled); pull request review (submitted, edited, dismissed) | `contents: read`, `pull-requests: read` | description, lifecycle transitions, consequential changes, `human-approval:confirmed` label and its binding to the head commit (review by a listed approver) | nothing |
 | `issue-completeness.yml` | issue opened, edited, reopened | job 1 `contents: read`; job 2 `issues: write` | checks the issue against its form; adds or removes `needs-info` | one fixed label |
 | `dashboard.yml` | push to main (register or generator), manual | build `contents: read`; deploy `pages: write`, `id-token: write` | builds the dashboard artifact; deploys to GitHub Pages only on a manual run with `deploy: true` after environment approval | Pages (gated) |
 | `khronos-monitor.yml` → `reusable-report.yml` | weekdays, manual | `contents: read` | reads public pull-request states; reports drift from the register | artifact |
@@ -42,10 +42,53 @@ generated and remains a procedure page.
 
 ## Human gates
 
+A consequential change is confirmed in two parts, both checked by the PR
+quality gate:
+
+1. the label `human-approval:confirmed`, as read from the API when the gate
+   runs (a re-run of an older run does not bring back a removed label); and
+2. a pull request review on the full head commit SHA under test, by an
+   approver listed in `.github/approvers.yml`, containing the line
+   `human-approval:confirmed` (not in a code block, indented code or an HTML
+   comment).
+
+Rules of the confirming review:
+- **Identity.** Approvers are matched by GitHub account id, not login. The
+  gate reads the approver list from the trusted base commit, never from the
+  pull request.
+- **Latest review only.** Only the approver's latest submitted review counts.
+  Any later review by the same approver supersedes the confirmation: a
+  changes request, a plain comment, or a review that was dismissed.
+- **Edits.** A review edited by anyone other than its author does not count.
+- **Pushes.** A push after the review needs a new review on the new head
+  commit, so the confirmation is bound to the reviewed revision.
+- **Own pull requests.** An approver can confirm their own pull request only
+  while `self_confirmation: true` is set in the trusted list. This is a
+  temporary setting while there is a single approver.
+- **Missing data.** Missing or incomplete review or pull-request data fails
+  the gate.
+- **CLI and API confirmations** must name the reviewed commit
+  (`commit_id`); otherwise GitHub records the head at submission time.
+- **Adding an approver** is an automation change and is itself confirmed in
+  this way.
+
+### Temporary limitations (single-maintainer configuration)
+
+Two limitations are accepted only while the repository has a single
+maintainer who reviews pull requests (decision of 2026-12-15):
+
+| Limitation | Why it remains | Closed when |
+| --- | --- | --- |
+| **C.** A pull request can rewrite the gate workflow itself, because GitHub runs the workflow of the pull request | Only a review by someone other than the author can catch it | (1) a second qualified reviewer has agreed and has write access; (2) `.github/CODEOWNERS` names the reviewers for `.github/` and `tools/`; (3) the `main` ruleset requires one approving review, code-owner review, dismissal of stale approvals and approval of the most recent push. All three are verified on the live settings |
+| **D.** The single approver can confirm their own pull request (`self_confirmation: true` in `.github/approvers.yml`) | With one approver, no consequential change could otherwise be merged | The second approver is listed in `.github/approvers.yml` by account id and `self_confirmation` is set to `false`, in the same pull request that adds `CODEOWNERS` (condition C) |
+
+Until then, the confirmation records which maintainer took responsibility for
+the reviewed revision; it is not an independent second review.
+
 | Consequential action | Human gate |
 | --- | --- |
 | Stage change in the register | Pull request; quality gate re-checks the transition; maintainer sets `human-approval:confirmed` after checking the approval records; CODEOWNERS review by register maintainers |
-| New approval record, changed grandfathering or checklist evidence | Same. By procedure, the label is set only after the role named for the gate (`registry/lifecycle.yaml`) has confirmed the record; GitHub cannot enforce who sets a label, so the CODEOWNERS review is the enforced control |
+| New approval record, changed grandfathering or checklist evidence | Same. By procedure, the label is set only after the role named for the gate (`registry/lifecycle.yaml`) has confirmed the record; GitHub cannot enforce who sets a label; the gate enforces that the confirming review comes from a listed approver and is on the head commit, and the CODEOWNERS review completes the control |
 | Change of publication eligibility | Same, plus the local publication check with the restricted record |
 | Procedure, lifecycle model, schema or form change | WG 3 decision first; BoG chair sets the label |
 | External submission (Khronos) | [Submission gate](submission-approval-gate.md); performed by the official WG 3 identity, never by a workflow |
@@ -78,6 +121,11 @@ of the PR quality gate depends on them.
   approvals and require approval of the most recent push (the
   `human-approval:confirmed` label stays on a pull request after new pushes, so
   the review of the last push is what binds it);
+  **current state (2026-12-15):** repository ruleset 29573958 requires a pull
+  request, both checks (strict) and resolved review threads, with no bypass,
+  but 0 approving reviews and no CODEOWNERS review. This is a temporary
+  configuration while there is a single reviewer; there is no `CODEOWNERS`
+  file yet;
 - `CODEOWNERS`: `registry/` and `docs/` → register maintainers team;
   `.github/` and `tools/` → maintainers team (team names to be created by the
   MPEGGroup owners);
@@ -125,8 +173,9 @@ header names the deployed commit.
 - Least privilege: every workflow starts from `permissions: {}`; each job asks
   only for what it needs; only two jobs have any write permission (one fixed
   label; Pages deployment behind an environment).
-- Safe triggers: `pull_request` only, never `pull_request_target` or
-  `workflow_run`; no secrets are used.
+- Safe triggers: `pull_request` (and `pull_request_review` for the quality
+  gate, which runs with the same read-only token for forks), never
+  `pull_request_target` or `workflow_run`; no secrets are used.
 - Untrusted input (issue and pull-request text) is read from the event file by
   the Python tools and never interpolated into shell commands; outputs list
   form labels and rule names, never the submitted text.
