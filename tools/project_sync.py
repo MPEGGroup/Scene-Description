@@ -17,7 +17,9 @@ Classification (docs/operations.md#issue-classification-and-the-project):
 Apply (a maintainer with the 'project' scope; never a workflow):
 - adds missing 'ext:<identifier>' labels to open issues (never removes a label, never edits text, title or
   state);
-- adds open issues to the project and sets Area, Extension, Stage and Readiness.
+- adds open issues to the project and sets Area, Extension, Stage and Readiness;
+- adds open pull requests to the project as coordination items (no labels, no lifecycle fields).
+The project is a coordination and planning tool: it never records an approval and never creates an issue.
 Project fields hold only identifiers and register values (publication rules, docs/publication.md).
 """
 import argparse
@@ -108,9 +110,14 @@ def classify(issue, index, forms):
             "fields": {k: v for k, v in fields.items() if v}}
 
 
-def plan(issues, index, forms, project=None):
-    """Actions for open issues; `project` is {"fields": {name: {"options": {...}}}, "items": {url: {field: value}}}."""
+def plan(issues, index, forms, project=None, prs=()):
+    """Actions for open issues and pull requests; `project` is {"fields": {name: {"options": {...}}},
+    "items": {url: {field: value}}}."""
     actions, report = [], []
+    if project is not None:
+        for pr in sorted(prs, key=lambda p: p["number"]):
+            if str(pr.get("state")).upper() == "OPEN" and pr["url"] not in project["items"]:
+                actions.append(("add-item", pr["number"], pr["url"]))
     for issue in sorted(issues, key=lambda i: i["number"]):
         c = classify(issue, index, forms)
         report.append(c)
@@ -145,6 +152,10 @@ class Gh:
         return json.loads(self.run("issue", "list", "--repo", repo, "--state", "all", "--limit", "1000", "--json",
                                    "number,url,state,labels,milestone,body"))
 
+    def prs(self, repo):
+        return json.loads(self.run("pr", "list", "--repo", repo, "--state", "open", "--limit", "200", "--json",
+                                   "number,url,state"))
+
     def project(self, owner, number):
         view = json.loads(self.run("project", "view", str(number), "--owner", owner, "--format", "json"))
         fields = json.loads(self.run("project", "field-list", str(number), "--owner", owner, "--format", "json",
@@ -176,7 +187,7 @@ class Gh:
 
 
 def apply(actions, gh, repo, owner, number, project, issues):
-    url = {i["number"]: i["url"] for i in issues}
+    url = {i["number"]: i["url"] for i in issues}  # pull requests get no set-field actions
     done = []
     for kind, n, arg in actions:
         if kind == "add-label":
@@ -207,7 +218,8 @@ def main(argv=None, gh=None):
     gh = gh or Gh()
     issues = json.loads(a.issues.read_text(encoding="utf-8")) if a.issues else gh.issues(a.repo)
     project = gh.project(a.owner, a.project) if (a.project and not a.issues) else None
-    actions, report = plan(issues, register_index(a.root), issue_check.forms(a.root), project)
+    prs = gh.prs(a.repo) if project is not None else []
+    actions, report = plan(issues, register_index(a.root), issue_check.forms(a.root), project, prs)
     if a.json:
         print(json.dumps({"actions": actions, "report": report}, indent=1, ensure_ascii=False))
     else:

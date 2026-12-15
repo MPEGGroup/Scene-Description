@@ -9,7 +9,7 @@ labels:
 body:
 - type: markdown
   attributes:
-    value: 'Status: PROPOSED procedure ([PROCEDURES.md](../blob/main/PROCEDURES.md)). An issue does not replace an MPEG input contribution or a WG 3 decision.
+    value: 'Issue reporting is open now: thank you for using it ([Issues and feedback](https://mpeggroup.github.io/Scene-Description/docs/feedback.html)). The formal development procedures are proposals to WG 3 ([PROCEDURES.md](../blob/main/PROCEDURES.md)); an issue does not replace an MPEG input contribution or a WG 3 decision.
 
 
       **This repository is public.** Post only information that is eligible for publication ([docs/publication.md](../blob/main/docs/publication.md)): no identifiers, clause pointers or text of unpublished

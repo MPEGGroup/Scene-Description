@@ -174,6 +174,15 @@ class Classification(unittest.TestCase):
         self.assertNotIn(("set-field", 7, "Area=feedback"), actions, "option missing in the project: not created")
         self.assertFalse([a for a in actions if a[2].startswith("Stage=")], "field missing in the project")
 
+    def test_open_pull_requests_become_coordination_items(self):
+        project = {"id": "P", "fields": {}, "items": {"https://github.com/o/r/pull/9": {"id": "I9"}}}
+        prs = [{"number": 8, "url": "https://github.com/o/r/pull/8", "state": "OPEN"},
+               {"number": 9, "url": "https://github.com/o/r/pull/9", "state": "OPEN"},
+               {"number": 10, "url": "https://github.com/o/r/pull/10", "state": "MERGED"}]
+        actions, _ = ps.plan([], self.INDEX, FORMS, project, prs)
+        self.assertEqual(actions, [("add-item", 8, "https://github.com/o/r/pull/8")])
+        self.assertEqual(ps.plan([], self.INDEX, FORMS, None, prs)[0], [], "no project: no items")
+
     def test_apply_uses_only_additive_calls(self):
         class FakeGh:
             def __init__(self):

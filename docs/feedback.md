@@ -5,11 +5,21 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # Issues and feedback
 
-Status: proposed, not yet approved by WG 3. Back to the [entry point](../README.md).
+Back to the [entry point](../README.md).
 
-Questions, defects, evidence and contributions for MPEG-I Scene Description are tracked as
-GitHub issues in [MPEGGroup/Scene-Description](https://github.com/MPEGGroup/Scene-Description/issues).
-Anyone with a GitHub account can open an issue; you do not need to be an MPEG member.
+> **Open now: please use the issue system.** Questions, feedback, defect reports, implementation
+> evidence, test scenarios and validator reports are welcome today as GitHub issues in
+> [MPEGGroup/Scene-Description](https://github.com/MPEGGroup/Scene-Description/issues).
+> Anyone with a GitHub account can open one; you do not need to be an MPEG member or have any
+> permission in the repository.
+
+**What is operational and what is proposed.** Reporting, discussing and tracking issues is
+operational: issues are read, classified and discussed by the MPEG-I Scene Description ad hoc
+group. The *formal development procedures* that some forms refer to (the extension lifecycle,
+the publication and submission gates, approval records) are proposals to WG 3 and are not yet
+adopted; until WG 3 adopts them, the MPEG output documents remain authoritative
+([PROCEDURES.md](../PROCEDURES.md)). An issue never replaces an MPEG input contribution or a
+WG 3 decision, but it is the right place to raise, prepare and follow one.
 
 **This repository is public.** Post only information that is eligible for publication
 ([publication rules](publication.md)): no identifiers, clause pointers or text of unpublished
