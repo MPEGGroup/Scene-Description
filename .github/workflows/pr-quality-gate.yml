@@ -39,5 +39,7 @@ jobs:
           python-version: "3.13"
       - run: python -I -m pip install --disable-pip-version-check --no-input -r tools/requirements.txt
       - name: Quality gate (description, lifecycle transitions, consequential changes, human approval label)
+        # 'shell: bash' runs bash -eo pipefail: the gate's exit status, not tee's, decides the check.
+        shell: bash
         run: |
           python -I tools/pr_gate.py --root pr --event "$GITHUB_EVENT_PATH" --out "$RUNNER_TEMP/gate.json" | tee -a "$GITHUB_STEP_SUMMARY"

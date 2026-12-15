@@ -468,6 +468,24 @@ class WorkflowPolicy(unittest.TestCase):
     def doc(self, p):
         return yaml.safe_load(p.read_text(encoding="utf-8"))
 
+    def test_pipelines_fail_on_any_command(self):
+        # The default 'run' shell is 'bash -e' without pipefail: in "tool | tee" only tee's status counts, and a
+        # failing check would pass. A step with a pipeline must use 'shell: bash' (bash -eo pipefail) or set it.
+        pipe = re.compile(r"(?<![|])\|(?![|])")
+        for p in self.WF:
+            d = self.doc(p)
+            wf_shell = ((d.get("defaults") or {}).get("run") or {}).get("shell")
+            for job_id, job in (d.get("jobs") or {}).items():
+                job_shell = ((job.get("defaults") or {}).get("run") or {}).get("shell")
+                for i, s in enumerate(job.get("steps") or []):
+                    run = s.get("run", "")
+                    if not pipe.search(run):
+                        continue
+                    shell = s.get("shell") or job_shell or wf_shell
+                    with self.subTest(f"{p.name} {job_id} step {i}"):
+                        self.assertTrue(shell == "bash" or "set -o pipefail" in run,
+                                        f"pipeline without pipefail: {run.strip()[:80]}")
+
     def test_top_level_permissions_empty(self):
         for p in self.WF:
             with self.subTest(p.name):
