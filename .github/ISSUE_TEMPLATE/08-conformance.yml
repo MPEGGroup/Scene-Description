@@ -42,7 +42,7 @@ body:
   attributes:
     label: Conformance status
     options:
-    - none
+    - none yet
     - planned
     - in-progress
     - evidence

@@ -43,7 +43,7 @@ body:
     label: Implementation status
     description: registry/lifecycle.yaml dimension 'implementation'.
     options:
-    - none
+    - none yet
     - tracking
     - path-agreed
     - available
@@ -62,7 +62,7 @@ body:
   attributes:
     label: Validator status
     options:
-    - none
+    - none yet
     - tracking
     - rules
     - upstream
