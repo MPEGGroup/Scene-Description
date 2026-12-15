@@ -6,7 +6,12 @@
 # trusted base commit, never from the pull request, so a change to it takes effect only after it is
 # merged; the change itself is consequential (automation) and needs the confirmation of a listed
 # approver. Additions follow the agreement of the person and the decision of the role that appoints them.
+# Approvers are matched by GitHub account id (users/<login> .id); the login is for readers only.
+# self_confirmation: true lets an approver confirm a pull request they authored. It is a temporary
+# setting while there is only one approver; set it to false once a second approver has agreed.
+self_confirmation: true
 approvers:
-  - login: haudiobe
+  - id: 2828689
+    login: haudiobe
     name: Thomas Stockhammer
     role: MPEG Systems maintainer

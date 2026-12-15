@@ -34,17 +34,39 @@ request, changes the register, records an approval or merges anything.
 ## Human gates
 
 A consequential change is confirmed in two parts, both checked by the PR
-quality gate: the label `human-approval:confirmed`, and a pull request review
-on the head commit under test, by an approver listed in
-`.github/approvers.yml`, containing the line `human-approval:confirmed`. The
-gate reads the approver list from the trusted base commit. GitHub records the
-commit of a review and it cannot be edited; the label stays on a pull request
-after new pushes. A push after the review therefore needs a new review on the
-new head commit: the confirmation is bound to the reviewed revision. A later
-"request changes" review by the same approver withdraws the confirmation
-until a new one follows; a dismissed review counts for nothing; missing or
-incomplete review data fails the gate. Adding
-an approver is an automation change and is itself confirmed in this way.
+quality gate:
+
+1. the label `human-approval:confirmed`, as read from the API when the gate
+   runs (a re-run of an older run does not bring back a removed label); and
+2. a pull request review on the full head commit SHA under test, by an
+   approver listed in `.github/approvers.yml`, containing the line
+   `human-approval:confirmed` (not in a code block, indented code or an HTML
+   comment).
+
+Rules of the confirming review:
+- **Identity.** Approvers are matched by GitHub account id, not login. The
+  gate reads the approver list from the trusted base commit, never from the
+  pull request.
+- **Latest review only.** Only the approver's latest submitted review counts.
+  Any later review by the same approver supersedes the confirmation: a
+  changes request, a plain comment, or a review that was dismissed.
+- **Edits.** A review edited by anyone other than its author does not count.
+- **Pushes.** A push after the review needs a new review on the new head
+  commit, so the confirmation is bound to the reviewed revision.
+- **Own pull requests.** An approver can confirm their own pull request only
+  while `self_confirmation: true` is set in the trusted list. This is a
+  temporary setting while there is a single approver.
+- **Missing data.** Missing or incomplete review or pull-request data fails
+  the gate.
+- **CLI and API confirmations** must name the reviewed commit
+  (`commit_id`); otherwise GitHub records the head at submission time.
+- **Adding an approver** is an automation change and is itself confirmed in
+  this way.
+
+The gate does not protect against a pull request that rewrites the gate
+workflow itself: GitHub runs the workflow of the pull request. That needs
+CODEOWNERS review of `.github/` and `tools/` with at least one required
+approving review (see [repository settings](#repository-settings-for-the-deployment)).
 
 | Consequential action | Human gate |
 | --- | --- |
@@ -82,6 +104,11 @@ of the PR quality gate depends on them.
   approvals and require approval of the most recent push (the
   `human-approval:confirmed` label stays on a pull request after new pushes, so
   the review of the last push is what binds it);
+  **current state (2026-12-15):** repository ruleset 29573958 requires a pull
+  request, both checks (strict) and resolved review threads, with no bypass,
+  but 0 approving reviews and no CODEOWNERS review. This is a temporary
+  configuration while there is a single reviewer; there is no `CODEOWNERS`
+  file yet;
 - `CODEOWNERS`: `registry/` and `docs/` → register maintainers team;
   `.github/` and `tools/` → maintainers team (team names to be created by the
   MPEGGroup owners);
