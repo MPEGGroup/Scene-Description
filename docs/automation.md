@@ -86,16 +86,20 @@ existing Markdown file, and change nothing but:
 - spelling, word for word: one letter, or one swap of two neighbouring
   letters, per word, in words of three or more letters, with no digits; or
 - on the informative pages `docs/ecosystem.md` and `docs/liaison-history.md`
-  only, the wording of link text and descriptions (at most 16 words per
-  line; numbers such as release dates may change).
+  only, the wording of link text and descriptions (at most 32 changed words and
+  punctuation marks per line, removed and added together; numbers such as
+  release dates may change).
 
 These keep the strict class:
 - a protected word on either side of a change, also as part of a hyphenated
   word or a contraction (*non-binding*, *isn't*);
 - a non-ASCII character in a changed word, which also rules out look-alike
   letters;
-- a markup character (`` < > ` * _ ~ | \ [ ] ! # = ``);
-- a change of indentation or of spacing inside a line;
+- a markup character (`` < > ` * _ ~ | \ [ ] ! # = ``), also `_` inside a
+  word;
+- a change of indentation or of spacing, also at the end of a line;
+- a control or line-separator character anywhere in the diff of the page;
+- more than 20 changed pages;
 - a line longer than 2,000 characters.
 
 The protected list is in `tools/pr_gate.py` (`PROTECTED`). It covers:
@@ -104,7 +108,13 @@ The protected list is in `tools/pr_gate.py` (`PROTECTED`). It covers:
   number words);
 - approval, decision, stage, status, publication, licensing and role
   vocabulary;
-- extension identifiers and document numbers.
+- identity, quantity and status words with one-letter neighbours (*same,
+  some, adopt, vote, official, endorsed* and others);
+- extension identifiers (any word with `_`) and document numbers written as
+  one word (*n12345*, *m12345*).
+
+The list cannot catch every one-letter change that alters the meaning:
+that is why the classification is preliminary (below).
 
 Issue forms, `registry/` files, workflows and tools are never editorial. A
 pull request that mixes editorial and other changes keeps the strict class

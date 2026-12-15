@@ -81,6 +81,7 @@ INFORMATIVE_PAGES = ("docs/ecosystem.md", "docs/liaison-history.md")  # describe
 EDITORIAL_MAX_LINES = 10  # changed lines per file
 EDITORIAL_MAX_TOKENS = 16  # changed words per line (wording rule)
 EDITORIAL_MAX_LINE = 2000  # characters per changed line (bounds the cost of the rule)
+EDITORIAL_MAX_FILES = 20  # pages per pull request
 EDITORIAL_MAX_WORD = 64  # characters per word compared by the spelling rule
 EDITORIAL_ROLE = "register-maintainer (maintainer review; no WG 3 decision needed)"
 EDITORIAL_NOTE = ("editorial is a preliminary, automated classification: it does not establish that the meaning is "
@@ -101,6 +102,10 @@ PROTECTED = re.compile(
     # connectives and verbs whose one-letter neighbours change the meaning (than/then, from/form, affect/effect)
     r"if|when|then|than|here|there|where|whether|either|ever|even|now|also|from|form|affect\w*|effect\w*|"
     r"accept\w*|reject\w*|pass|passed|past|fail\w*|fall\w*|open|opened|close|closed|start\w*|end|ends|ended|"
+    # quantity, identity and status words with one-letter neighbours (same/some/sole, adopt/adapt, vote/note)
+    r"some|same|sole|both|other|others|adopt\w*|consent\w*|present\w*|prevent\w*|vote\w*|elect\w*|select\w*|"
+    r"binding|public|private|internal|external|official\w*|endorse\w*|certif\w*|conformant|sponsor\w*|partner\w*|"
+    r"annual\w*|annul\w*|early|yearly|synchronous|asynchronous|record|records|"
     r"(mpeg|khr|ext|ext_)_\w*|\d+(\.\d+)+)$", re.I)
 URL = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)|<(https?://[^>\s]+)>|(https?://[^\s)\]>|]+)")
 SAFE_URL = re.compile(r"^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:[/?#][A-Za-z0-9._%/?#=&+:@-]*)?$")
@@ -108,6 +113,8 @@ INTERNAL_HOSTS = {"github.com", "www.github.com", "api.github.com", "raw.githubu
                   "gist.github.com", "objects.githubusercontent.com"}
 INTERNAL_OWNERS = {"mpeggroup", "khronosgroup"}
 MARKUP = set("<>`*_~|\\[]!#=")
+# Characters that split a line for str.splitlines() or a terminal but not for git: never part of an editorial change.
+LINE_BREAKING = re.compile("[\x00-\x08\x0a-\x1f\x7f\x85\u2028\u2029]")
 TOKEN = re.compile(r"\w[\w'-]*|[^\w\s]")
 
 
@@ -151,7 +158,7 @@ def protected(word):
     """A protected word, also as a part of a hyphenated word or a contraction ("non-binding", "isn't")."""
     if re.search(r"n['’]t$", word, re.I):
         return True
-    return any(PROTECTED.match(p) for p in [word, *re.split(r"[-'’]", word)] if p)
+    return any(PROTECTED.match(p) for p in [word, *re.split(r"[-'’_]", word)] if p)
 
 
 def editorial_line(old, new, informative):
@@ -170,8 +177,8 @@ def editorial_line(old, new, informative):
         if not (re.match(r"https?://", a, re.I) and SAFE_URL.match(b)) or internal_link(a) or internal_link(b):
             return f"a relative, repository-internal or unusual link target changed ({a[:60]})"
     wa, wb = TOKEN.findall(t_old), TOKEN.findall(t_new)
-    if wa == wb and t_old.rstrip() != t_new.rstrip():
-        return "whitespace inside the line changed"
+    if wa == wb and t_old != t_new:
+        return "whitespace in the line changed"
     changed = []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, wa, wb, autojunk=False).get_opcodes():
         if op == "equal":
@@ -182,8 +189,8 @@ def editorial_line(old, new, informative):
                 return f"non-ASCII character in a changed word: {w[:40]!r}"
             if protected(w):
                 return f"protected word changed: {w[:40]!r}"
-            if w in MARKUP or "\x00" in w:
-                return f"markup changed: {w!r}"
+            if w in MARKUP or "_" in w or "\x00" in w:  # "_" inside a word: emphasis or an identifier
+                return f"markup or identifier changed: {w!r}"
         spelling = (op == "replace" and len(rem) == len(add)
                     and all(not re.search(r"\d", x + y) and len(x) >= 3 and edit_distance(x.lower(), y.lower()) <= 1
                             for x, y in zip(rem, add)))
@@ -208,7 +215,9 @@ def editorial_file(root, base, head, path):
     if status != "M":
         return "file added, deleted or renamed"
     hunks, cur = [], None
-    for line in diff.splitlines():
+    for line in diff.split("\n"):  # git's line ends only: splitlines() would also split at \f, \x1c, \u2028 ...
+        if LINE_BREAKING.search(line[:-1] if line.endswith("\r") else line):
+            return "control or line-separator character in the diff"
         if line.startswith("@@"):
             cur = ([], [])
             hunks.append(cur)
@@ -219,7 +228,7 @@ def editorial_file(root, base, head, path):
             cur[0].append(line[1:])
         elif line.startswith("+"):
             cur[1].append(line[1:])
-        elif not line.startswith("\\"):  # "\ No newline at end of file"; anything else is not understood
+        elif line and not line.startswith("\\ "):  # "\ No newline at end of file"; anything else is not understood
             return "unexpected line in the diff"
     if not hunks:
         return "no textual change found"
@@ -438,7 +447,9 @@ def check(root, base, head, body, labels, reviews=None, approvers=None, live=Non
             problems.append(f"{f}: restricted record files must never be committed")
     procedure = [f for f in files if f.startswith(PROCEDURE_PATHS) and not f.startswith(GENERATED)]
     if procedure:
-        strict = {f: editorial_file(root, base, head, f) for f in procedure}
+        many = len(procedure) > EDITORIAL_MAX_FILES  # bounds the git calls; such a change is never editorial
+        strict = {f: "more than %d pages changed" % EDITORIAL_MAX_FILES if many else editorial_file(root, base, head, f)
+                  for f in procedure}
         strict = {f: why for f, why in strict.items() if why}
         if strict:
             cons.append(("procedure, lifecycle model, register schema or form change", "wg3 (via the BoG chair)"))

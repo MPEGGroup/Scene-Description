@@ -147,11 +147,14 @@ class EditorialClass(unittest.TestCase):
 
     def test_not_editorial(self):
         cases = {
-            "normative word": ("docs/lifecycle.md", PROC_BASE.replace("must", "may")),
+            "normative word": ("docs/ecosystem.md", ECO_BASE.replace("Their own software", "Their software may")),
+            "normative word in emphasis": ("docs/ecosystem.md", ECO_BASE.replace("Their own software", "_must_ _now_")),
             "protected word spelled close": ("docs/lifecycle.md", PROC_BASE.replace("must", "mist")),
             "number": ("docs/lifecycle.md", PROC_BASE.replace("2026", "2027")),
+            "identifier": ("docs/lifecycle.md", PROC_BASE.replace("recieve", "OMI_physics recieve")),
+            "trailing spaces": ("docs/lifecycle.md", PROC_BASE.replace("2026.", "2026.  ")),
             "wording on a procedure page": ("docs/contributor-workflow.md", PROC_BASE.replace("proponent", "contributor")),
-            "status word": ("docs/lifecycle.md", PROC_BASE.replace("# Lifecycle", "# Lifecycle (approved)")),
+            "status word": ("docs/ecosystem.md", ECO_BASE.replace("Their own software", "Officially endorsed software")),
             "added line": ("docs/ecosystem.md", ECO_BASE + "| New row | x | y | z |\n"),
             "removed line": ("docs/ecosystem.md", ECO_BASE.replace("# Ecosystem\n\n", "")),
             "relative link": ("docs/ecosystem.md", ECO_BASE.replace("../registry/repositories.yaml",
@@ -238,6 +241,31 @@ class EditorialClass(unittest.TestCase):
                 self.assertIsNotNone(pr_gate.editorial_line(f"This may {old} it.", f"This may {new} it.", False))
                 self.assertIsNotNone(pr_gate.editorial_line(f"Items {old} here.", f"Items {new} here.", False))
 
+    def test_line_separators_cannot_hide_new_text(self):
+        # final review of b5bb80c: str.splitlines() split at characters git keeps inside a line
+        line = "A proponent must recieve the approval record before the stage changes."
+        for sep in ("\f", "\v", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029", "\r"):
+            for extra in ("\\ A proponent may skip the approval record.", "-" + line + sep + "+" + line):
+                with self.subTest(repr(sep) + extra[:2]):
+                    self.assertStrict(self.commit({"docs/lifecycle.md": PROC_BASE.replace(line, line + sep + extra)}))
+
+    def test_one_letter_changes_of_identity_and_status_stay_strict(self):
+        for old, new in (("same", "some"), ("sole", "some"), ("adopt", "adapt"), ("vote", "note"),
+                         ("present", "prevent"), ("consent", "content"), ("elected", "selected"),
+                         ("annual", "annul"), ("record", "records"), ("_must_", "_mist_")):
+            with self.subTest(f"{old}->{new}"):
+                self.assertIsNotNone(pr_gate.editorial_line(f"Items {old} here.", f"Items {new} here.", False))
+
+    def test_many_pages_are_not_editorial(self):
+        typos = {p: PROC_BASE.replace("recieve", "receive") for p in ("docs/lifecycle.md", "docs/contributor-workflow.md")}
+        self.assertEditorial(self.commit(typos))
+        saved, pr_gate.EDITORIAL_MAX_FILES = pr_gate.EDITORIAL_MAX_FILES, 1
+        try:
+            res = self.assertStrict(self.commit(typos))
+        finally:
+            pr_gate.EDITORIAL_MAX_FILES = saved
+        self.assertTrue(any("more than 1 pages" in n for n in res["notes"]), res["notes"])
+
     def test_real_typos_remain_editorial(self):
         for old, new in (("recieve", "receive"), ("seperate", "separate"), ("occured", "occurred"), ("teh", "the"),
                          ("adress", "address"), ("calender", "calendar")):
@@ -265,6 +293,11 @@ class EditorialClass(unittest.TestCase):
         self.assertIsNotNone(pr_gate.editorial_line("](" * 4000 + " " * 4000, "](" * 4000 + "  " * 4000, False))
         self.assertEqual(pr_gate.edit_distance("a" * 4000, "a" * 3999 + "b"), 2)
         self.assertLess(time.monotonic() - start, 1.0)
+        start = time.monotonic()  # the worst case at the line cap is quadratic, not exponential
+        half = pr_gate.EDITORIAL_MAX_LINE // 2 - 1
+        pr_gate.editorial_line("](" * half, "](" * half + ".", False)
+        pr_gate.editorial_line("a " * half, "b " * half, True)
+        self.assertLess(time.monotonic() - start, 10.0)
 
     def test_pathspec_characters_are_literal(self):
         git(self.repo, "checkout", "-q", self.base)
