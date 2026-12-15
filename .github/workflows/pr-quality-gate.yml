@@ -19,8 +19,10 @@ on:
   pull_request_review:
     types: [submitted, edited, dismissed]
 permissions: {}
+# One group per pull request and event: a newer run of the same event supersedes the older one, but a review
+# event never cancels a label or push run (or the reverse). A cancelled run blocks the merge like a failed one.
 concurrency:
-  group: pr-gate-${{ github.event.pull_request.number }}
+  group: pr-gate-${{ github.event.pull_request.number }}-${{ github.event_name }}
   cancel-in-progress: true
 jobs:
   gate:
