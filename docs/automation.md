@@ -20,7 +20,7 @@ Back to [operations](operations.md).
 | Workflow | Trigger | Permissions | What it does | Writes |
 | --- | --- | --- | --- | --- |
 | `ci.yml` → `reusable-checks.yml` | pull request, push to main, manual | `contents: read` | unit tests; registry validation; lifecycle consistency; dependency checks; schema and example validation; publication eligibility (public rules); licence metadata and format of the files of the change; freshness of status pages, dashboard, traceability and the extension-owner view (`tools/contributors.py`) | nothing |
-| `pr-quality-gate.yml` | pull request (opened, edited, synchronised, reopened, labelled, unlabelled) | `contents: read` | description, lifecycle transitions, consequential changes, `human-approval:confirmed` label | nothing |
+| `pr-quality-gate.yml` | pull request (opened, edited, synchronised, reopened, labelled, unlabelled); pull request review (submitted, edited, dismissed) | `contents: read`, `pull-requests: read` | description, lifecycle transitions, consequential changes, `human-approval:confirmed` label and its binding to the head commit (review by a listed approver) | nothing |
 | `issue-completeness.yml` | issue opened, edited, reopened | job 1 `contents: read`; job 2 `issues: write` | checks the issue against its form; adds or removes `needs-info` | one fixed label |
 | `dashboard.yml` | push to main (register or generator), manual | build `contents: read`; deploy `pages: write`, `id-token: write` | builds the dashboard artifact; deploys to GitHub Pages only on a manual run with `deploy: true` after environment approval | Pages (gated) |
 | `khronos-monitor.yml` → `reusable-report.yml` | weekdays, manual | `contents: read` | reads public pull-request states; reports drift from the register | artifact |
@@ -33,10 +33,20 @@ request, changes the register, records an approval or merges anything.
 
 ## Human gates
 
+A consequential change is confirmed in two parts, both checked by the PR
+quality gate: the label `human-approval:confirmed`, and a pull request review
+on the head commit under test, by an approver listed in
+`.github/approvers.yml`, containing the line `human-approval:confirmed`. The
+gate reads the approver list from the trusted base commit. GitHub records the
+commit of a review and it cannot be edited; the label stays on a pull request
+after new pushes. A push after the review therefore needs a new review on the
+new head commit: the confirmation is bound to the reviewed revision. Adding
+an approver is an automation change and is itself confirmed in this way.
+
 | Consequential action | Human gate |
 | --- | --- |
 | Stage change in the register | Pull request; quality gate re-checks the transition; maintainer sets `human-approval:confirmed` after checking the approval records; CODEOWNERS review by register maintainers |
-| New approval record, changed grandfathering or checklist evidence | Same. By procedure, the label is set only after the role named for the gate (`registry/lifecycle.yaml`) has confirmed the record; GitHub cannot enforce who sets a label, so the CODEOWNERS review is the enforced control |
+| New approval record, changed grandfathering or checklist evidence | Same. By procedure, the label is set only after the role named for the gate (`registry/lifecycle.yaml`) has confirmed the record; GitHub cannot enforce who sets a label; the gate enforces that the confirming review comes from a listed approver and is on the head commit, and the CODEOWNERS review completes the control |
 | Change of publication eligibility | Same, plus the local publication check with the restricted record |
 | Procedure, lifecycle model, schema or form change | WG 3 decision first; BoG chair sets the label |
 | External submission (Khronos) | [Submission gate](submission-approval-gate.md); performed by the official WG 3 identity, never by a workflow |
@@ -116,8 +126,9 @@ header names the deployed commit.
 - Least privilege: every workflow starts from `permissions: {}`; each job asks
   only for what it needs; only two jobs have any write permission (one fixed
   label; Pages deployment behind an environment).
-- Safe triggers: `pull_request` only, never `pull_request_target` or
-  `workflow_run`; no secrets are used.
+- Safe triggers: `pull_request` (and `pull_request_review` for the quality
+  gate, which runs with the same read-only token for forks), never
+  `pull_request_target` or `workflow_run`; no secrets are used.
 - Untrusted input (issue and pull-request text) is read from the event file by
   the Python tools and never interpolated into shell commands; outputs list
   form labels and rule names, never the submitted text.
