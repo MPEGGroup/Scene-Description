@@ -1,0 +1,21 @@
+<!--
+SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
+
+Page layout of the public site, filled in by tools/preview.py (Python str.format fields in braces).
+Comments are removed when a page is written. The header, navigation, notice and footer components are
+also inserted into the generated dashboard (site/index.html), so every page shares them.
+-->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title>
+<link rel="stylesheet" href="{up}assets/site.css"></head>
+<body class="{body_class}">
+{header}
+<main id="main">
+{crumbs}{body}
+{source}
+</main>
+{footer}
+<script src="{up}assets/preview.js"></script></body></html>

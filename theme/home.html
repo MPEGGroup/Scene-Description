@@ -1,0 +1,60 @@
+<!--
+SPDX-FileCopyrightText: ISO/IEC JTC 1/SC 29/WG 3 contributors
+SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
+
+Landing portal of the public site (index.html). tools/preview.py places it above the rendered README.md, which
+stays complete below it. Links use repository paths (docs/feedback.md, README.md#anchor) and are rewritten and
+checked like links in Markdown pages. The element with data-slot="glance" is replaced by counts taken from
+site/dashboard.json. Texts summarise the linked pages; they add no status or decision of their own.
+-->
+<section class="hero" aria-labelledby="mpeg-i-scene-description"><div class="wrap">
+<p class="hero-eyebrow">ISO/IEC 23090-14 &#183; ISO/IEC 23090-24 &#183; ISO/IEC JTC 1/SC 29/WG 3 (MPEG Systems)</p>
+<h1 id="mpeg-i-scene-description">MPEG-I Scene Description</h1>
+<p class="hero-lead">MPEG-I Scene Description extends Khronos glTF 2.0 (ISO/IEC 12113) with timed and immersive media: video, audio, point clouds, volumetric video, haptics and more. This is the public entry point for the standard, its glTF extensions, conformance and reference software, and for your questions and contributions.</p>
+<ul class="actions">
+<li><a class="btn btn-primary" href="docs/extensions/README.md">Browse the extensions</a></li>
+<li><a class="btn btn-secondary" href="docs/feedback.md">Ask a question or report an issue</a></li>
+<li><a class="btn btn-secondary" href="docs/contributor-workflow.md">Contribute</a></li>
+</ul>
+</div></section>
+
+<div class="wrap home-body">
+<h2 id="the-standards">The standards</h2>
+<div class="parts">
+<section class="part" aria-labelledby="part-14">
+<p class="part-id">ISO/IEC 23090-14 &#183; Part 14</p>
+<h3 id="part-14">Scene Description</h3>
+<p>The scene description format: glTF 2.0 with MPEG extensions for timed media, a Presentation Engine and a Media Access Function.</p>
+<ul>
+<li><a href="README.md#2-current-specifications-and-projects">Editions, amendments and their status</a></li>
+<li><a href="docs/extensions/README.md">Extension catalogue</a> and <a href="docs/lifecycle.md">extension lifecycle</a></li>
+<li><a href="https://www.mpeg.org/standards/MPEG-I/14/">MPEG-I Part 14 on mpeg.org</a></li>
+</ul>
+</section>
+<section class="part" aria-labelledby="part-24">
+<p class="part-id">ISO/IEC 23090-24 &#183; Part 24</p>
+<h3 id="part-24">Conformance and reference software</h3>
+<p>Reference software, the conformance software (glTF validator with MPEG extensions), test scenarios and test assets.</p>
+<ul>
+<li><a href="docs/part24.md">Part 24 in this repository</a></li>
+<li><a href="README.md#6-reference-software">Reference software</a> and <a href="README.md#7-test-scenarios-and-assets">test scenarios and assets</a></li>
+<li><a href="docs/gaps.md">Missing deliverables</a></li>
+</ul>
+</section>
+</div>
+
+<h2 id="find-your-way">Find your way</h2>
+<ul class="cards">
+<li class="card"><span class="card-tag">Extensions</span><h3><a href="docs/extensions/README.md">Extension catalogue</a></h3><p>Every MPEG_ glTF extension by edition: what it does, its specification and schema, Khronos registration and deliverables.</p></li>
+<li class="card"><span class="card-tag">Open to everyone</span><h3><a href="docs/feedback.md">Issues and feedback</a></h3><p>Ask a question, give feedback or report an issue. The right form for each case; no MPEG membership needed.</p></li>
+<li class="card"><span class="card-tag">Contributors</span><h3><a href="docs/contributor-workflow.md">How to contribute</a></h3><p>Propose an extension or a change, prepare it and request review.</p><a class="more" href="CONTRIBUTING.md">Contributing guidelines</a></li>
+<li class="card"><span class="card-tag">Khronos</span><h3><a href="docs/khronos-status.md">Khronos migration</a></h3><p>Registration of the MPEG_ extensions with Khronos and the technical discussions.</p><a class="more" href="docs/contributors.md">For extension owners</a></li>
+<li class="card"><span class="card-tag">Evidence</span><h3><a href="docs/implementations.md">Implementation and conformance</a></h3><p>Reference software, conformance evidence and external implementations for each extension.</p><a class="more" href="docs/conformance.md">Conformance procedure</a></li>
+<li class="card"><span class="card-tag">Conformance</span><h3><a href="README.md#8-conformance-and-gltf-validation">Validator</a></h3><p>The ISO/IEC 23090-24 glTF validator: published snapshot, rule coverage and the upstream contribution.</p></li>
+<li class="card"><span class="card-tag">Planning</span><h3><a href="https://github.com/orgs/MPEGGroup/projects/2">GitHub Project</a></h3><p>Open issues and pull requests by extension, migration, validator, conformance and meeting cycle.</p></li>
+<li class="card"><span class="card-tag">Status</span><h3><a href="site/index.html">Status dashboard</a></h3><p>Lifecycle stage, readiness and open items of every register entry, with filters.</p></li>
+<li class="card"><span class="card-tag">Where things are</span><h3><a href="docs/repositories.md">Repositories</a></h3><p>Where each repository is and who is responsible for it: GitHub, MPEG GitLab, ISO and Khronos.</p></li>
+</ul>
+
+<div data-slot="glance"></div>
+</div>
