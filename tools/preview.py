@@ -40,6 +40,32 @@ def strip_comments(text):
     return re.sub(r"<!--.*?-->", "", text, flags=re.S)
 
 
+def renderer():
+    """Python-Markdown as the site uses it, with headings as GitHub renders them (CommonMark ATX headings).
+
+    Python-Markdown makes any line that starts with '#' a heading, also without a space after the '#'. A list item
+    or line such as '- #2573 also edits ...' (a pull request or issue reference) then becomes a large heading on
+    the site, while GitHub shows it as text. Here a heading needs a space, a tab or the end of the line after its
+    1 to 6 '#' characters; everything else is Python-Markdown's own heading processor, unchanged.
+    """
+    import markdown
+    from markdown.blockprocessors import HashHeaderProcessor
+    from markdown.extensions import Extension
+    level = "(?P<level>#{1,6})"
+    if level not in HashHeaderProcessor.RE.pattern:
+        raise RuntimeError("unsupported Markdown version: the heading pattern has no " + level)
+
+    class AtxHeading(HashHeaderProcessor):
+        RE = re.compile(HashHeaderProcessor.RE.pattern.replace(level, level + r"(?=[ \t]|\n|$)", 1))
+
+    class GitHubHeadings(Extension):
+        def extendMarkdown(self, md):
+            md.parser.blockprocessors.register(AtxHeading(md.parser), "hashheader", 70)  # replaces the default
+
+    return markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists", GitHubHeadings()],
+                             extension_configs={"toc": {"slugify": slugify}})
+
+
 def theme_text(name):
     return (THEME / name).read_text(encoding="utf-8")
 
@@ -315,8 +341,7 @@ def main(argv=None):
     out.mkdir(parents=True)
     (out / MARKER).write_text("Output of tools/preview.py; this folder is replaced on the next run.\n", encoding="utf-8")
     copied, missing, anchors, ids = set(), [], [], {}
-    md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
-                           extension_configs={"toc": {"slugify": slugify}})
+    md = renderer()
     for rel in pages:
         text = strip_comments((ROOT / rel).read_text(encoding="utf-8"))
         md.reset()
