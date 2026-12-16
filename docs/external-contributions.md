@@ -100,6 +100,45 @@ on the site at the next deployment.
 
 ## 5 For maintainers: processing an external pull request
 
+### Being notified of held runs
+
+GitHub shows held runs only on the pull request and sends no notification of
+its own. The workflow `external-pr-notice.yml` closes that gap. Every hour,
+from `main`, it posts one fixed comment on each open pull request whose
+current head has runs awaiting approval:
+- at most one notice per head (only the bot's own earlier notice counts);
+- at most 5 notices per run;
+- its permissions are `contents: read`, `actions: read` and
+  `pull-requests: write`;
+- it runs no pull request code.
+
+The comment reaches maintainers only through their subscription. Each
+maintainer:
+
+1. **Watches the repository** (Watch → *All Activity*). With *All
+   Activity*, `gh api repos/MPEGGroup/Scene-Description/subscription`
+   shows `"subscribed": true`. *Custom* → *Pull requests* also delivers
+   the comment, but the API does not report it as `subscribed`.
+2. **Receives the notifications.** In GitHub's notification settings,
+   *Watching* is delivered on GitHub, by e-mail, or both.
+
+`python -I tools/external_pr.py held` lists the same pull requests on demand.
+GitHub disables scheduled workflows of a public repository after 60 days
+without activity. If the notice stops, re-enable it under Actions →
+*External PR notice*. If a notice cannot be posted (for example on a
+locked conversation), the run fails and is retried every hour until the
+pull request is handled.
+
+### Steps
+
+The helper `tools/external_pr.py` uses your own GitHub CLI credentials and
+does steps 1, 3 and 4 below for the head you name. It stops if the pull
+request has moved on, and it never merges:
+`status <n>`; `approve-runs <n> --head <sha>`;
+`confirm <n> --head <sha> --message "<what you checked>"`;
+`rerun-stale <n> --head <sha>`. The manual commands are given with each
+step.
+
 1. **Read the diff before approving runs.** Approving runs code from the
    fork in CI. The workflows have read-only tokens and no secrets, but they
    do run the fork's code. Changes to `.github/` or `tools/` need a security

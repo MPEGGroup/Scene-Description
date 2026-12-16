@@ -21,6 +21,7 @@ Back to [operations](operations.md).
 | --- | --- | --- | --- | --- |
 | `ci.yml` → `reusable-checks.yml` | pull request, push to main, manual | `contents: read` | unit tests; registry validation; lifecycle consistency; dependency checks; schema and example validation; publication eligibility (public rules); licence metadata and format of the files of the change; freshness of status pages, dashboard, traceability and the extension-owner view (`tools/contributors.py`) | nothing |
 | `pr-quality-gate.yml` | pull request (opened, edited, synchronised, reopened, labelled, unlabelled); pull request review (submitted, edited, dismissed) | `contents: read`, `pull-requests: read` | description, lifecycle transitions, consequential changes, `human-approval:confirmed` label and its binding to the head commit (review by a listed approver) | nothing |
+| `external-pr-notice.yml` | hourly, manual (never on a pull request event) | `contents: read`, `actions: read`, `pull-requests: write` | lists workflow runs that wait for a maintainer's approval on the head of an open pull request (first-time contributors' forks) and posts one notice per held head (fixed text; the head SHA only in a hidden marker) (`tools/external_pr.py notify`) | one fixed comment |
 | `issue-completeness.yml` | issue opened, edited, reopened | job 1 `contents: read`; job 2 `issues: write` | checks the issue against its form; adds or removes `needs-info` | one fixed label |
 | `dashboard.yml` | push to main (register or generator), manual | build `contents: read`; deploy `pages: write`, `id-token: write` | builds the dashboard artifact; deploys to GitHub Pages only on a manual run with `deploy: true` after environment approval | Pages (gated) |
 | `khronos-monitor.yml` → `reusable-report.yml` | weekdays, manual | `contents: read` | reads public pull-request states; reports drift from the register | artifact |
@@ -30,6 +31,13 @@ Back to [operations](operations.md).
 
 No workflow publishes an extension, opens or comments on a Khronos pull
 request, changes the register, records an approval or merges anything.
+
+Maintainers process pull requests from forks with `tools/external_pr.py`
+(`held`, `status`, `approve-runs`, `confirm`, `rerun-stale`). It uses their
+own GitHub CLI credentials, names the checked head commit in every write,
+refuses to approve runs of a change to `.github/`, `tools/`, `REUSE.toml`
+or `LICENSES/` without `--allow-sensitive`, and never merges. See
+[external-contributions.md](external-contributions.md#5-for-maintainers-processing-an-external-pull-request).
 
 Generated views (`docs/status/`, `site/`, `docs/traceability.md`,
 `docs/contributors.md`, `docs/extensions/`, `docs/gaps.md`,
@@ -255,8 +263,9 @@ header names the deployed commit.
 ## Security
 
 - Least privilege: every workflow starts from `permissions: {}`; each job asks
-  only for what it needs; only two jobs have any write permission (one fixed
-  label; Pages deployment behind an environment).
+  only for what it needs; only three jobs have any write permission (one fixed
+  label; one fixed notice per held pull-request head, from a scheduled job
+  that runs no pull-request code; Pages deployment behind an environment).
 - Safe triggers: `pull_request` (and `pull_request_review` for the quality
   gate, which runs with the same read-only token for forks), never
   `pull_request_target` or `workflow_run`; no secrets are used.
