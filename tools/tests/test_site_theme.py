@@ -95,6 +95,19 @@ class ReferenceAtLineStart(unittest.TestCase):
         self.assertIn('<h2 id="2-known-gaps">2. Known gaps</h2>', out)
         self.assertIn('<h3 id="tabbed">Tabbed</h3>', out)
 
+    def test_a_reference_or_heading_line_in_a_fenced_code_block_stays_code(self):
+        out = self.render("Text\n\n```\n#2573 also edits the legacy extension index\n# comment\n```\n")
+        self.assertNoHeading(out)
+        self.assertIn("<pre><code>#2573 also edits the legacy extension index\n# comment\n</code></pre>", out)
+
+    def test_in_page_anchor_links_and_anchor_style_paragraphs_are_untouched(self):
+        out = self.render("See [the gaps](#known-gaps-and-issues).\n\n#known-gaps-and-issues is the anchor\n\n"
+                          "## Known gaps and issues\n")
+        self.assertIn('<a href="#known-gaps-and-issues">the gaps</a>', out)
+        self.assertIn("<p>#known-gaps-and-issues is the anchor</p>", out)
+        self.assertIn('<h2 id="known-gaps-and-issues">Known gaps and issues</h2>', out)
+        self.assertEqual(len(re.findall(r"<h[1-6]\b", out)), 1, out)
+
 
 @unittest.skipUnless(HAVE_MARKDOWN, "preview dependency (tools/requirements-preview.txt) not installed")
 class ThemedSiteBuild(unittest.TestCase):
