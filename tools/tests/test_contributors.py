@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Tools
 """Extension owner view (tools/contributors.py)."""
 import copy
+import re
 import shutil
 import sys
 import tempfile
@@ -56,6 +57,46 @@ class ContributorView(unittest.TestCase):
             self.assertEqual(contributors.main(["--root", str(root), "--check"]), 1)
             self.assertEqual(contributors.main(["--root", str(root)]), 0)
             self.assertEqual(contributors.main(["--root", str(root), "--check"]), 0)
+
+
+class SiteLayout(unittest.TestCase):
+    """docs/contributors.md has the same lists and code blocks on GitHub and on the site (Python-Markdown)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.page = contributors.render(DATA, "2026-01-01")
+        cls.n = len(DATA["packages"])
+
+    def test_nested_blocks_are_indented_by_four_or_eight_spaces(self):
+        fence = False
+        for ln in self.page.splitlines():
+            if ln.lstrip().startswith("```"):
+                fence = not fence
+                self.assertFalse(ln.startswith(" "), "a fenced block in a list item is not code on the site")
+            if fence or not ln.startswith(" ") or not ln.strip():
+                continue
+            self.assertRegex(ln, r"^(    \S|        \S)", repr(ln[:40]))
+
+    def test_placeholder_in_text_is_not_an_html_tag(self):
+        prose = re.sub(r"`[^`]*`", "", re.sub(r"(?m)^ {8}.*$", "", self.page))
+        prose = re.sub(r"<!--.*?-->|<a id=\"[\w-]+\"></a>", "", prose, flags=re.S)
+        self.assertNotRegex(prose, r"<[A-Za-z]")
+        self.assertIn("ext:&lt;identifier>", self.page)
+        self.assertEqual(contributors.text("a <b> `c <d>`"), "a &lt;b> `c <d>`")
+
+    def test_site_renderer_keeps_lists_and_code_blocks(self):
+        try:
+            import markdown
+        except ImportError:
+            self.skipTest("preview dependency (tools/requirements-preview.txt) not installed")
+        html = markdown.markdown(self.page, extensions=["tables", "fenced_code", "toc", "sane_lists"])
+        self.assertEqual(html.count("<pre><code>"), self.n)  # one test command per group, as a code block
+        self.assertEqual(html.count("<li><strong>What do I need to change?</strong><ol>"),
+                         sum(1 for p in DATA["packages"] if p["to_change"]))
+        for q in ("How do I request review?", "What blocks submission?", "Next action:"):  # items, not paragraph text
+            self.assertEqual(len(re.findall(r"<li>\s*(?:<p>)?<strong>" + re.escape(q), html)), self.n, q)
+        self.assertNotRegex(re.sub(r"<pre>.*?</pre>", "", html, flags=re.S), r"(?m)^\s*(- |\d+\. )")
+        self.assertNotIn("<identifier>", html)
 
 
 if __name__ == "__main__":
