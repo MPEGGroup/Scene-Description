@@ -6,6 +6,7 @@
 """
 import copy
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -106,6 +107,38 @@ class Fragments(unittest.TestCase):
         self.assertFalse(mv._pointer_ok(doc, "/definitions/b"))
         self.assertTrue(mv._pointer_ok(doc, "here"))
         self.assertFalse(mv._pointer_ok(doc, "nowhere"))
+
+
+class CoordinatorActionsNesting(unittest.TestCase):
+    """docs/status/coordinator-actions.md: the actions of an extension are nested under it on GitHub and on the site."""
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as d:
+            rr.gen(rr.load(TOOLS.parent / "registry/extensions.yaml"), Path(d))
+            cls.text = (Path(d) / "coordinator-actions.md").read_text(encoding="utf-8")
+
+    def test_actions_are_indented_by_four_spaces(self):
+        items = [ln for ln in self.text.splitlines() if ln.lstrip().startswith("- ") and not ln.startswith("- ")]
+        self.assertTrue(items)
+        for ln in items:
+            self.assertTrue(ln.startswith("    - ") and not ln.startswith("     "), repr(ln))
+
+    def test_site_renderer_nests_the_actions_under_the_extension(self):
+        try:
+            import markdown  # noqa: F401
+        except ImportError:
+            self.skipTest("preview dependency (tools/requirements-preview.txt) not installed")
+        import preview
+        html = preview.renderer().convert(self.text)  # the renderer of the site build, not a copy of its settings
+        depth, items = 0, {1: 0, 2: 0}
+        for tag in re.findall(r"</?ul>|<li>", html):
+            depth += {"<ul>": 1, "</ul>": -1}.get(tag, 0)
+            if tag == "<li>":
+                items[depth] = items.get(depth, 0) + 1
+        self.assertEqual(items[1], self.text.count("\n- **"), "one top-level item per extension")
+        self.assertEqual(items[2], len([ln for ln in self.text.splitlines() if ln.startswith("    - ")]),
+                         "every action is an item of the nested list under its extension")
 
 
 if __name__ == "__main__":

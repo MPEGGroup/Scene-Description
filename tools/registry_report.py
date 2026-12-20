@@ -319,7 +319,8 @@ def gen(doc, out: Path, meeting=None, internal=False):
     for who in sorted(by):
         lines.append(f"\n## {who}\n")
         for n, acts in by[who]:
-            lines.append(f"\n- **{n}**\n" + "".join(f"  - {a}\n" for a in acts))
+            # 4 spaces: the site renderer (Python-Markdown) nests only items indented by 4; GitHub renders both alike
+            lines.append(f"\n- **{n}**\n" + "".join(f"    - {a}\n" for a in acts))
     (out / "coordinator-actions.md").write_text("".join(lines), encoding="utf-8", newline="\n")
 
     mrows = []

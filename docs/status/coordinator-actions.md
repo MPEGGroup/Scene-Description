@@ -7,162 +7,162 @@ SPDX-License-Identifier: LicenseRef-TBD-MPEG-SD-Docs
 
 # Coordinator action lists
 
-Generated 2026-12-15.
+Generated 2026-12-20.
 
 ## UNASSIGNED
 
 - **MPEG_accessor_timed**
-  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
-  - confirm coordinator (unresolved)
-  - confirm conformance (unresolved)
+    - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+    - confirm coordinator (unresolved)
+    - confirm conformance (unresolved)
 
 - **MPEG_animation_timing**
-  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
-  - confirm coordinator (unresolved)
-  - confirm conformance (unresolved)
+    - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+    - confirm coordinator (unresolved)
+    - confirm conformance (unresolved)
 
 - **MPEG_audio_spatial**
-  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
-  - 2nd edition adds isCluster, clusterProperties, targetSampleRate: submit as a separate single-extension update after migration (entry 23)
-  - confirm coordinator (historical)
-  - confirm conformance (unresolved)
+    - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+    - 2nd edition adds isCluster, clusterProperties, targetSampleRate: submit as a separate single-extension update after migration (entry 23)
+    - confirm coordinator (historical)
+    - confirm conformance (unresolved)
 
 - **MPEG_buffer_circular**
-  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
-  - confirm coordinator (historical)
-  - confirm conformance (unresolved)
+    - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+    - confirm coordinator (historical)
+    - confirm conformance (unresolved)
 
 - **MPEG_media**
-  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
-  - ed.1 schema requires oneOf startTime/autoplay; ed.2 makes both optional: separate single-extension update (entry 24)
-  - confirm coordinator (historical)
-  - confirm conformance (unresolved)
+    - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+    - ed.1 schema requires oneOf startTime/autoplay; ed.2 makes both optional: separate single-extension update (entry 24)
+    - confirm coordinator (historical)
+    - confirm conformance (unresolved)
 
 - **MPEG_mesh_linking**
-  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
-  - confirm coordinator (unresolved)
-  - confirm conformance (unresolved)
+    - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+    - confirm coordinator (unresolved)
+    - confirm conformance (unresolved)
 
 - **MPEG_scene_dynamic**
-  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
-  - confirm coordinator (unresolved)
-  - confirm conformance (unresolved)
+    - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+    - confirm coordinator (unresolved)
+    - confirm conformance (unresolved)
 
 - **MPEG_texture_video**
-  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
-  - confirm coordinator (historical)
-  - confirm conformance (unresolved)
+    - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+    - confirm coordinator (historical)
+    - confirm conformance (unresolved)
 
 - **MPEG_viewport_recommended**
-  - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
-  - confirm coordinator (unresolved)
-  - confirm conformance (unresolved)
+    - Status line in README still cites ISO/IEC FDIS 23090-14 (informative; unchanged in migration)
+    - confirm coordinator (unresolved)
+    - confirm conformance (unresolved)
 
 - **MPEG_anchor**
-  - ed.2 state is not submitted separately; the package carries the consolidated ed.2 + Amd 1 text
-  - $ref case mismatch MPEG_recommendedSpatialComputingConfig vs lowercase file names (#2575): corrected on fix branch (class A, 5 refs)
-  - schema MPEG_anchor.anchor.schema.json (#2575) describes property light as referring to non-existent MPEG_lights_video_based; ed.2 Table 28 says MPEG_lights_texture_based
-  - schema files MPEG_recommendedspatialcomputingconfig.* do not carry the extension name (property schemas)
-  - #2501 closed duplicate; #2276 (2023 draft) open and superseded
-  - trackable schema: type 6 requires geoCoordinate but the property is coordinate; ed.2 Table 29 names it coordinates (WG 3 decision needed)
-  - confirm coordinator (historical)
-  - confirm conformance (historical)
+    - ed.2 state is not submitted separately; the package carries the consolidated ed.2 + Amd 1 text
+    - $ref case mismatch MPEG_recommendedSpatialComputingConfig vs lowercase file names (#2575): corrected on fix branch (class A, 5 refs)
+    - schema MPEG_anchor.anchor.schema.json (#2575) describes property light as referring to non-existent MPEG_lights_video_based; ed.2 Table 28 says MPEG_lights_texture_based
+    - schema files MPEG_recommendedspatialcomputingconfig.* do not carry the extension name (property schemas)
+    - #2501 closed duplicate; #2276 (2023 draft) open and superseded
+    - trackable schema: type 6 requires geoCoordinate but the property is coordinate; ed.2 Table 29 names it coordinates (WG 3 decision needed)
+    - confirm coordinator (historical)
+    - confirm conformance (historical)
 
 - **MPEG_haptic**
-  - README title 'MPEG_haptics' differs from identifier
-  - #2278 (2023 draft, MPEG_material_haptic) open and superseded
-  - confirm coordinator (historical)
-  - confirm conformance (historical)
+    - README title 'MPEG_haptics' differs from identifier
+    - #2278 (2023 draft, MPEG_material_haptic) open and superseded
+    - confirm coordinator (historical)
+    - confirm conformance (historical)
 
 - **MPEG_haptic_material**
-  - README title 'MPEG_haptics_material' differs from identifier
-  - unresolved $ref in MPEG_haptic_material.material.texture.schema.json
-  - confirm coordinator (historical)
-  - confirm conformance (historical)
+    - README title 'MPEG_haptics_material' differs from identifier
+    - unresolved $ref in MPEG_haptic_material.material.texture.schema.json
+    - confirm coordinator (historical)
+    - confirm conformance (historical)
 
 - **MPEG_scene_interactivity**
-  - 6 $ref to MPEG_scene_interactivity.*.schema.json unresolved; files are named MPEG_interactivity.*
-  - Package to be aligned with Amd 1 (under publication) before submission
-  - non-normative avatar/permission properties in action schema
-  - #2279 (2023 draft) open and superseded
-  - README text to be aligned with Amd 1 (under publication) before submission
-  - confirm coordinator (historical)
-  - confirm conformance (historical)
+    - 6 $ref to MPEG_scene_interactivity.*.schema.json unresolved; files are named MPEG_interactivity.*
+    - Package to be aligned with Amd 1 (under publication) before submission
+    - non-normative avatar/permission properties in action schema
+    - #2279 (2023 draft) open and superseded
+    - README text to be aligned with Amd 1 (under publication) before submission
+    - confirm coordinator (historical)
+    - confirm conformance (historical)
 
 - **MPEG_lights_texture_based**
-  - unanswered review question on overlap with KHR_animation_pointer (#2576)
-  - MPEG_lighting/schema/MPEG_lights_texture_based.schema.json in this repository is empty (0 bytes); the schema is in
-  - Scene-Description lights_updates branch (PR #21) identical to #2576
-  - #2280 (2023 draft) open and superseded
-  - confirm coordinator (historical)
-  - confirm conformance (historical)
+    - unanswered review question on overlap with KHR_animation_pointer (#2576)
+    - MPEG_lighting/schema/MPEG_lights_texture_based.schema.json in this repository is empty (0 bytes); the schema is in
+    - Scene-Description lights_updates branch (PR #21) identical to #2576
+    - #2280 (2023 draft) open and superseded
+    - confirm coordinator (historical)
+    - confirm conformance (historical)
 
 - **MPEG_node_avatar**
-  - Coordinator role to be confirmed by WG 3
-  - unanswered review question: comparison with VRM (#2574)
-  - #2277 (2023 draft) open and superseded
-  - confirm coordinator (unresolved)
-  - confirm conformance (historical)
+    - Coordinator role to be confirmed by WG 3
+    - unanswered review question: comparison with VRM (#2574)
+    - #2277 (2023 draft) open and superseded
+    - confirm coordinator (unresolved)
+    - confirm conformance (historical)
 
 - **MPEG_primitive_V3C**
-  - License section missing in source; added with the standard MPEG notice (confirm)
-  - #2281 (2023 draft) open and superseded
-  - package schema differs from the published ISO/IEC 23090-14:2025 schema (electronic insert ed-2/en/MPEG_primitive_V3C/): occupancy map property _MPEG_V3C_OVD_MAP (ISO) vs _MPEG_V3C_OVD_MAPS (package); ISO adds _MPEG_V3C_CAD with MPEG_primitive_V3C.CAD.schema.json; in the atlas object ISO replaces the integer property version by buffer_format (baseline, extended, miv or another string); ISO defines _MPEG_V3C_AD as the atlas object and uses glTFid references where the package uses integers; ISO adds the glTFProperty base to the atlas, attribute and CAD objects. Normative discrepancy: WG 3 to decide the alignment
-  - confirm coordinator (historical)
-  - confirm conformance (unresolved)
+    - License section missing in source; added with the standard MPEG notice (confirm)
+    - #2281 (2023 draft) open and superseded
+    - package schema differs from the published ISO/IEC 23090-14:2025 schema (electronic insert ed-2/en/MPEG_primitive_V3C/): occupancy map property _MPEG_V3C_OVD_MAP (ISO) vs _MPEG_V3C_OVD_MAPS (package); ISO adds _MPEG_V3C_CAD with MPEG_primitive_V3C.CAD.schema.json; in the atlas object ISO replaces the integer property version by buffer_format (baseline, extended, miv or another string); ISO defines _MPEG_V3C_AD as the atlas object and uses glTFid references where the package uses integers; ISO adds the glTFProperty base to the atlas, attribute and CAD objects. Normative discrepancy: WG 3 to decide the alignment
+    - confirm coordinator (historical)
+    - confirm conformance (unresolved)
 
 - **MPEG_sampler_YCbCr**
-  - README says MPEG_MPEG_sampler_YCbCr 9 times (corrected on the fix branch, class B); schema title empty
-  - License section missing in source; added with the standard MPEG notice (confirm)
-  - no conformance/reference-software reference in README
-  - #2282 (2023 draft) open and superseded
-  - package schema lacks the glTFProperty base (allOf) of the published ISO/IEC 23090-14:2025 schema (electronic insert ed-2/en/MPEG_sampler_YCbCr/); otherwise identical. Align the package with the ISO schema (WG 3 to confirm)
-  - confirm coordinator (historical)
-  - confirm conformance (unresolved)
+    - README says MPEG_MPEG_sampler_YCbCr 9 times (corrected on the fix branch, class B); schema title empty
+    - License section missing in source; added with the standard MPEG notice (confirm)
+    - no conformance/reference-software reference in README
+    - #2282 (2023 draft) open and superseded
+    - package schema lacks the glTFProperty base (allOf) of the published ISO/IEC 23090-14:2025 schema (electronic insert ed-2/en/MPEG_sampler_YCbCr/); otherwise identical. Align the package with the ISO schema (WG 3 to confirm)
+    - confirm coordinator (historical)
+    - confirm conformance (unresolved)
 
 - **MPEG_gaussian_splatting_transport**
-  - Package to be aligned with Amd 1 (under publication) before submission
-  - depends on KHR_gaussian_splatting (KhronosGroup/glTF#2490, merged)
-  - #2573 also edits the legacy extension index (not carried over)
-  - confirm coordinator (historical)
-  - confirm conformance (unresolved)
+    - Package to be aligned with Amd 1 (under publication) before submission
+    - depends on KHR_gaussian_splatting (KhronosGroup/glTF#2490, merged)
+    - #2573 also edits the legacy extension index (not carried over)
+    - confirm coordinator (historical)
+    - confirm conformance (unresolved)
 
 - **MPEG_material_stereo**
-  - MPEG_material_stereo.schema.json is invalid JSON (unterminated $schema string) in #2554: needs editorial correction by coordinator
-  - broken schema link repaired mechanically
-  - confirm coordinator (historical)
-  - confirm conformance (historical)
+    - MPEG_material_stereo.schema.json is invalid JSON (unterminated $schema string) in #2554: needs editorial correction by coordinator
+    - broken schema link repaired mechanically
+    - confirm coordinator (historical)
+    - confirm conformance (historical)
 
 - **MPEG_node_mapping**
-  - package to be prepared from the published ISO/IEC Amd 1 schema (no MPEGGroup/glTF branch or pull request yet; details of the amendment text withheld until publication)
-  - confirm source (unresolved)
-  - confirm coordinator (unresolved)
-  - confirm conformance (unresolved)
+    - package to be prepared from the published ISO/IEC Amd 1 schema (no MPEGGroup/glTF branch or pull request yet; details of the amendment text withheld until publication)
+    - confirm source (unresolved)
+    - confirm coordinator (unresolved)
+    - confirm conformance (unresolved)
 
 - **Update to MPEG_audio_spatial (2nd edition)**
-  - isCluster, clusterProperties, targetSampleRate added in ed.2
-  - glTF-Community: an update PR must contain only this one extension
-  - confirm source (unresolved)
-  - confirm coordinator (unresolved)
+    - isCluster, clusterProperties, targetSampleRate added in ed.2
+    - glTF-Community: an update PR must contain only this one extension
+    - confirm source (unresolved)
+    - confirm coordinator (unresolved)
 
 - **Update to MPEG_media (2nd edition)**
-  - startTime/autoplay oneOf relaxed in ed.2
-  - glTF-Community: an update PR must contain only this one extension
-  - confirm source (unresolved)
-  - confirm coordinator (unresolved)
+    - startTime/autoplay oneOf relaxed in ed.2
+    - glTF-Community: an update PR must contain only this one extension
+    - confirm source (unresolved)
+    - confirm coordinator (unresolved)
 
 - **MPEG_node_interactivity**
-  - 6 $ref to MPEG_scene_interactivity.*.schema.json unresolved; files are named MPEG_interactivity.*
-  - Package to be aligned with Amd 1 (under publication) before submission
-  - non-normative avatar/permission properties in action schema
-  - #2279 (2023 draft) open and superseded
-  - README text to be aligned with Amd 1 (under publication) before submission
-  - confirm coordinator (historical)
-  - confirm conformance (historical)
+    - 6 $ref to MPEG_scene_interactivity.*.schema.json unresolved; files are named MPEG_interactivity.*
+    - Package to be aligned with Amd 1 (under publication) before submission
+    - non-normative avatar/permission properties in action schema
+    - #2279 (2023 draft) open and superseded
+    - README text to be aligned with Amd 1 (under publication) before submission
+    - confirm coordinator (historical)
+    - confirm conformance (historical)
 
 - **MPEG_lights_punctual**
-  - unanswered review question on overlap with KHR_animation_pointer (#2576)
-  - Scene-Description lights_updates branch (PR #21) identical to #2576
-  - #2280 (2023 draft) open and superseded
-  - confirm coordinator (historical)
-  - confirm conformance (historical)
+    - unanswered review question on overlap with KHR_animation_pointer (#2576)
+    - Scene-Description lights_updates branch (PR #21) identical to #2576
+    - #2280 (2023 draft) open and superseded
+    - confirm coordinator (historical)
+    - confirm conformance (historical)
