@@ -34,7 +34,8 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install pinned dependencies
-        run: python -I -m pip install --disable-pip-version-check --no-input -r tools/requirements.txt
+        # requirements-preview.txt: the site renderer, so that the site tests in tools/tests run instead of being skipped
+        run: python -I -m pip install --disable-pip-version-check --no-input -r tools/requirements.txt -r tools/requirements-preview.txt
       - name: Unit tests
         run: python -I -m unittest discover -s tools/tests
       - name: Registry validation (schema, model, publication eligibility)
