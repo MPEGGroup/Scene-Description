@@ -54,6 +54,62 @@ class LogoProvenance(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE_MARKDOWN, "preview dependency (tools/requirements-preview.txt) not installed")
+class ReferenceAtLineStart(unittest.TestCase):
+    """A list item or line that starts with an issue or pull request reference is text, as on GitHub, not a heading."""
+
+    def render(self, text):
+        return preview.renderer().convert(text)
+
+    def assertNoHeading(self, out):
+        self.assertNotRegex(out, r"<h[1-6]\b", out)
+
+    def test_list_items_starting_with_a_reference_keep_their_text(self):
+        out = self.render("- Package to be aligned\n- #2573 also edits the legacy extension index (not carried over)\n")
+        self.assertNoHeading(out)
+        self.assertIn("<li>#2573 also edits the legacy extension index (not carried over)</li>", out)
+
+    def test_several_references_ordered_lists_and_nested_items(self):
+        out = self.render("1. #2501 closed duplicate; #2276 (2023 draft) open and superseded\n"
+                          "2. #33 tracking issue\n    - #2280 (2023 draft) open and superseded\n")
+        self.assertNoHeading(out)
+        for item in ("#2501 closed duplicate; #2276 (2023 draft) open and superseded", "#33 tracking issue",
+                     "#2280 (2023 draft) open and superseded"):
+            self.assertIn(item, out)
+
+    def test_links_after_a_leading_reference_are_kept(self):
+        out = self.render("- #2573 see [KhronosGroup/glTF#2573](https://github.com/KhronosGroup/glTF/pull/2573)\n")
+        self.assertNoHeading(out)
+        self.assertIn('<li>#2573 see <a href="https://github.com/KhronosGroup/glTF/pull/2573">KhronosGroup/glTF#2573'
+                      '</a></li>', out)
+
+    def test_reference_at_the_start_of_a_paragraph_or_continuation_line(self):
+        for text in ("#12 opened by the coordinator\n", "Depends on\n#2490 (merged)\n"):
+            with self.subTest(text=text):
+                out = self.render(text)
+                self.assertNoHeading(out)
+                self.assertIn("#" + text.split("#", 1)[1].split(" ", 1)[0], out)
+
+    def test_headings_with_a_space_still_render_with_their_anchors(self):
+        out = self.render("# Title\n\nText\n## 2. Known gaps ##\n\n###\tTabbed\n\n- item\n")
+        self.assertIn('<h1 id="title">Title</h1>', out)
+        self.assertIn('<h2 id="2-known-gaps">2. Known gaps</h2>', out)
+        self.assertIn('<h3 id="tabbed">Tabbed</h3>', out)
+
+    def test_a_reference_or_heading_line_in_a_fenced_code_block_stays_code(self):
+        out = self.render("Text\n\n```\n#2573 also edits the legacy extension index\n# comment\n```\n")
+        self.assertNoHeading(out)
+        self.assertIn("<pre><code>#2573 also edits the legacy extension index\n# comment\n</code></pre>", out)
+
+    def test_in_page_anchor_links_and_anchor_style_paragraphs_are_untouched(self):
+        out = self.render("See [the gaps](#known-gaps-and-issues).\n\n#known-gaps-and-issues is the anchor\n\n"
+                          "## Known gaps and issues\n")
+        self.assertIn('<a href="#known-gaps-and-issues">the gaps</a>', out)
+        self.assertIn("<p>#known-gaps-and-issues is the anchor</p>", out)
+        self.assertIn('<h2 id="known-gaps-and-issues">Known gaps and issues</h2>', out)
+        self.assertEqual(len(re.findall(r"<h[1-6]\b", out)), 1, out)
+
+
+@unittest.skipUnless(HAVE_MARKDOWN, "preview dependency (tools/requirements-preview.txt) not installed")
 class ThemedSiteBuild(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -104,10 +160,15 @@ class ThemedSiteBuild(unittest.TestCase):
             for href in re.findall(r'href="([^"#:]+)(?:#[^"]*)?"', p.read_text(encoding="utf-8")):
                 self.assertTrue((p.parent / href).resolve().is_file(), f"{p.name}: {href}")
 
+    def test_no_page_renders_a_list_item_as_a_heading(self):
+        for p in self.pages():
+            with self.subTest(page=p.relative_to(self.out).as_posix()):
+                self.assertNotRegex(p.read_text(encoding="utf-8"), r"<li>\s*<h[1-6]\b")
+        page = (self.out / "docs/extensions/MPEG_gaussian_splatting_transport.html").read_text(encoding="utf-8")
+        self.assertIn("<li>#2573 also edits the legacy extension index (not carried over)</li>", page)
+
     def test_landing_portal_keeps_the_complete_readme_and_its_anchors(self):
-        import markdown as md_lib
-        md = md_lib.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
-                             extension_configs={"toc": {"slugify": preview.slugify}})
+        md = preview.renderer()
         readme_ids = set(re.findall(r'id="([^"]+)"', md.convert((ROOT / "README.md").read_text(encoding="utf-8"))))
         page = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertLessEqual(readme_ids, set(re.findall(r'id="([^"]+)"', page)))
