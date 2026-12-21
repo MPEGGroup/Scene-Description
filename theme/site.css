@@ -72,7 +72,9 @@ nav.top a.feedback:hover, nav.top a.feedback.here { background: var(--mpeg-navy)
 .menu-toggle { display: none; }
 
 /* Page body */
-main { display: block; max-width: var(--wrap); margin: 0 auto; padding: 20px 24px 64px; }
+/* Long names (schema files, identifiers) break instead of widening the page on narrow screens. break-word, not anywhere:
+   it does not change the minimum width of table columns, so tables keep scrolling in their own region. */
+main { display: block; max-width: var(--wrap); margin: 0 auto; padding: 20px 24px 64px; overflow-wrap: break-word; }
 .crumbs { font-size: 14px; margin: 0 0 8px; color: var(--muted); }
 .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
 .crumbs li + li::before { content: "\203A"; margin: 0 8px; color: var(--muted); }

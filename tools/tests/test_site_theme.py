@@ -53,6 +53,15 @@ class LogoProvenance(unittest.TestCase):
         self.assertTrue((ROOT / "LICENSES/LicenseRef-MPEG-Logo.txt").is_file())
 
 
+class NarrowScreens(unittest.TestCase):
+    def test_long_names_in_the_main_content_break_instead_of_widening_the_page(self):
+        css = re.sub(r"/\*.*?\*/", "", (ROOT / "theme/site.css").read_text(encoding="utf-8"), flags=re.S)
+        rules = re.findall(r"(?:^|\})\s*main\s*\{([^}]*)\}", css)
+        self.assertTrue(rules, "theme/site.css has a rule for main")
+        self.assertRegex(" ".join(rules), r"overflow-wrap:\s*break-word\s*;",
+                         "break-word keeps the minimum width of table columns; 'anywhere' would not")
+
+
 @unittest.skipUnless(HAVE_MARKDOWN, "preview dependency (tools/requirements-preview.txt) not installed")
 class ReferenceAtLineStart(unittest.TestCase):
     """A list item or line that starts with an issue or pull request reference is text, as on GitHub, not a heading."""
