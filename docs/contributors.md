@@ -48,22 +48,21 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `0a36d34` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 86 PASS, 1 FAIL, 3 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
 - **What do I need to change?**
-  1. textureInfo $ref: defect report or package fix (WG 3)
-  2. declare dependencies in README
-  3. confirm reference schemas
-  4. confirm copyright year
-- **How do I test my changes?**
+    1. textureInfo $ref: defect report or package fix (WG 3)
+    2. declare dependencies in README
+    3. confirm reference schemas
+    4. confirm copyright year
+-   **How do I test my changes?**
 
-  ```
-  python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_haptic MPEG_haptic_material --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2502/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2502/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
-  ```
+        python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_haptic MPEG_haptic_material --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2502/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2502/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Normative decision: Route for the unresolved textureInfo reference that is also in the published ISO/IEC schema (defect report or package fix)
-  - Licensing / copyright metadata: Copyright year and licence identifier for 2nd-edition material to be confirmed (metadata only)
+    - Normative decision: Route for the unresolved textureInfo reference that is also in the published ISO/IEC schema (defect report or package fix)
+    - Licensing / copyright metadata: Copyright year and licence identifier for 2nd-edition material to be confirmed (metadata only)
 - **Next action:** Coordinator reviews the prepared package, confirms the reference schemas and proposes the textureInfo route to WG 3.
 
 <a id="interactivity"></a>
@@ -75,25 +74,24 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** Extension coordinator (proposed; not confirmed at AHG 2026-12-14).
 - **What has already been prepared?** Migration candidate `6130e02` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 90 PASS, 8 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
 - **What do I need to change?**
-  1. split into one folder per identifier (WG 3 decision)
-  2. rename schema files / fix 6 $ref
-  3. remove or justify non-normative action properties
-  4. align with Amd 1 after publication
-  5. declare dependencies
-  6. confirm copyright year
-- **How do I test my changes?**
+    1. split into one folder per identifier (WG 3 decision)
+    2. rename schema files / fix 6 $ref
+    3. remove or justify non-normative action properties
+    4. align with Amd 1 after publication
+    5. declare dependencies
+    6. confirm copyright year
+-   **How do I test my changes?**
 
-  ```
-  python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_interactivity --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2503/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2503/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
-  ```
+        python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_interactivity --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2503/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2503/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Normative decision: Folder split and file names; non-normative action properties (WG 3 + coordinator)
-  - Licensing / copyright metadata: Copyright year and licence identifier to be confirmed (metadata only)
-  - Publication restriction: Alignment with Amd 1 depends on its publication (ISO stage 60.60) or WG 3 authorisation
+    - Normative decision: Folder split and file names; non-normative action properties (WG 3 + coordinator)
+    - Licensing / copyright metadata: Copyright year and licence identifier to be confirmed (metadata only)
+    - Publication restriction: Alignment with Amd 1 depends on its publication (ISO stage 60.60) or WG 3 authorisation
 - **Next action:** Confirm the coordinator; the coordinator proposes the folder split and the handling of the non-normative properties to WG 3.
 
 <a id="v3c"></a>
@@ -105,24 +103,23 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `89f1be7` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 60 PASS, 1 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
 - **What do I need to change?**
-  1. record WG 3 naming exception
-  2. align schemas to the published ISO insert (12 corrections)
-  3. decide OVD_MAP type, buffer_format, CAD condition
-  4. file defect reports (ISO errata)
-  5. fix README (9 editorial items)
-  6. confirm copyright year
-- **How do I test my changes?**
+    1. record WG 3 naming exception
+    2. align schemas to the published ISO insert (12 corrections)
+    3. decide OVD_MAP type, buffer_format, CAD condition
+    4. file defect reports (ISO errata)
+    5. fix README (9 editorial items)
+    6. confirm copyright year
+-   **How do I test my changes?**
 
-  ```
-  python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_primitive_V3C --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2535/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2535/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
-  ```
+        python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_primitive_V3C --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2535/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2535/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Normative decision: Package vs published ISO schema (12 corrections, 3 WG 3 decisions, packaging policy row 0.4); naming exception (WG 3 decision, not a normative change)
-  - Licensing / copyright metadata: Copyright year and licence identifier; License section added from the standard notice (confirm)
+    - Normative decision: Package vs published ISO schema (12 corrections, 3 WG 3 decisions, packaging policy row 0.4); naming exception (WG 3 decision, not a normative change)
+    - Licensing / copyright metadata: Copyright year and licence identifier; License section added from the standard notice (confirm)
 - **Next action:** Coordinator confirms the reference-schema case rules and proposes the alignment and defect reports to WG 3; WG 3 records the naming exception.
 
 <a id="ycbcr"></a>
@@ -134,24 +131,23 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `5ead5d2` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 45 PASS, 1 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
 - **What do I need to change?**
-  1. record WG 3 naming exception
-  2. add glTFProperty base (align to ISO)
-  3. file defect reports (example, defaults, cardinality)
-  4. decide value bounds
-  5. fix README (6 editorial items)
-  6. confirm copyright year
-- **How do I test my changes?**
+    1. record WG 3 naming exception
+    2. add glTFProperty base (align to ISO)
+    3. file defect reports (example, defaults, cardinality)
+    4. decide value bounds
+    5. fix README (6 editorial items)
+    6. confirm copyright year
+-   **How do I test my changes?**
 
-  ```
-  python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_sampler_YCbCr --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2536/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2536/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
-  ```
+        python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_sampler_YCbCr --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2536/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2536/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Normative decision: glTFProperty alignment and value-bound decision; packaging policy; naming exception (row 0.2, not a normative change)
-  - Licensing / copyright metadata: Copyright year and licence identifier; License section added from the standard notice (confirm)
+    - Normative decision: glTFProperty alignment and value-bound decision; packaging policy; naming exception (row 0.2, not a normative change)
+    - Licensing / copyright metadata: Copyright year and licence identifier; License section added from the standard notice (confirm)
 - **Next action:** Coordinator aligns the package with the published schema and brings the defect-report candidates and the value-bound question to WG 3.
 
 <a id="material-stereo"></a>
@@ -163,22 +159,21 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** Extension coordinator (proposed; not confirmed at AHG 2026-12-14).
 - **What has already been prepared?** Migration candidate `90d6aa3` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 45 PASS, 0 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
 - **What do I need to change?**
-  1. schema decision after Amd 1 publication (WG 3)
-  2. confirm editorial JSON repair
-  3. confirm copyright year and licence identifier for Amd 1 material
-- **How do I test my changes?**
+    1. schema decision after Amd 1 publication (WG 3)
+    2. confirm editorial JSON repair
+    3. confirm copyright year and licence identifier for Amd 1 material
+-   **How do I test my changes?**
 
-  ```
-  python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_material_stereo --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2554/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2554/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
-  ```
+        python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_material_stereo --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2554/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2554/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Normative decision: Schema decision pending; details held in the MPEG document system pending publication
-  - Licensing / copyright metadata: Copyright year and licence identifier for Amd 1 material
-  - Publication restriction: Amd 1 not yet published; details held in the MPEG document system pending publication
+    - Normative decision: Schema decision pending; details held in the MPEG document system pending publication
+    - Licensing / copyright metadata: Copyright year and licence identifier for Amd 1 material
+    - Publication restriction: Amd 1 not yet published; details held in the MPEG document system pending publication
 - **Next action:** Confirm the coordinator; the schema decision follows publication of Amendment 1.
 
 <a id="gaussian-splatting-transport"></a>
@@ -190,22 +185,21 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `714af29` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 74 PASS, 0 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
 - **What do I need to change?**
-  1. settle the reference schema form
-  2. declare dependencies
-  3. confirm copyright year and licence identifier
-- **How do I test my changes?**
+    1. settle the reference schema form
+    2. declare dependencies
+    3. confirm copyright year and licence identifier
+-   **How do I test my changes?**
 
-  ```
-  python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_gaussian_splatting_transport --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/pr-2573/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/pr-2573/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
-  ```
+        python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_gaussian_splatting_transport --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/pr-2573/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/pr-2573/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Normative decision: Reference schema form to be confirmed
-  - Licensing / copyright metadata: Copyright year and licence identifier for Amd 1 material
-  - Publication restriction: Amd 1 not yet published (ISO stage 60.00); release condition: publication (60.60) or WG 3 authorisation
+    - Normative decision: Reference schema form to be confirmed
+    - Licensing / copyright metadata: Copyright year and licence identifier for Amd 1 material
+    - Publication restriction: Amd 1 not yet published (ISO stage 60.00); release condition: publication (60.60) or WG 3 authorisation
 - **Next action:** Coordinator confirms the reference schema form inside MPEG; dependency declaration follows.
 
 <a id="node-avatar"></a>
@@ -217,20 +211,19 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `e1ee110` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 50 PASS, 0 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
 - **What do I need to change?**
-  1. confirm copyright year
-  2. answer VRM review question (non-blocking)
-  3. rebuild on the PR 14 merge commit
-- **How do I test my changes?**
+    1. confirm copyright year
+    2. answer VRM review question (non-blocking)
+    3. rebuild on the PR 14 merge commit
+-   **How do I test my changes?**
 
-  ```
-  python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_node_avatar --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2574/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2574/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
-  ```
+        python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_node_avatar --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2574/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2574/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Licensing / copyright metadata: Copyright year to be confirmed (metadata only)
+    - Licensing / copyright metadata: Copyright year to be confirmed (metadata only)
 - **Next action:** Coordinator answers the VRM question and confirms the copyright year; after the Edition 1 migration is merged the package is rebuilt and submitted.
 
 <a id="anchor"></a>
@@ -242,25 +235,24 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `077e7af` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 94 PASS, 4 FAIL, 2 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
 - **What do I need to change?**
-  1. decide schema file names
-  2. decide coordinate naming
-  3. correct light reference description
-  4. declare dependency
-  5. align with Amd 1 after publication
-  6. confirm copyright year
-- **How do I test my changes?**
+    1. decide schema file names
+    2. decide coordinate naming
+    3. correct light reference description
+    4. declare dependency
+    5. align with Amd 1 after publication
+    6. confirm copyright year
+-   **How do I test my changes?**
 
-  ```
-  python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_anchor --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2575/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2575/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
-  ```
+        python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_anchor --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2575/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2575/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Normative decision: coordinate/coordinates/geoCoordinate naming; schema file names
-  - Licensing / copyright metadata: Copyright year and licence identifier to be confirmed (metadata only)
-  - Publication restriction: Alignment with Amd 1 depends on its publication (ISO stage 60.60) or WG 3 authorisation
+    - Normative decision: coordinate/coordinates/geoCoordinate naming; schema file names
+    - Licensing / copyright metadata: Copyright year and licence identifier to be confirmed (metadata only)
+    - Publication restriction: Alignment with Amd 1 depends on its publication (ISO stage 60.60) or WG 3 authorisation
 - **Next action:** Coordinator proposes the naming and file-name decisions to WG 3; Amendment 1 alignment follows publication.
 
 <a id="lighting"></a>
@@ -272,25 +264,24 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** Extension coordinator (assignment recorded at AHG 2026-12-14; confirmation pending).
 - **What has already been prepared?** Migration candidate `d111d33` on glTF-Community `8f5d0ff` (held by the MPEG Systems maintainers until the official glTF-Community fork exists; ask on the issue for the package). Packaging validator: 79 PASS, 0 FAIL, 3 NOT RUN. The candidate contains the extension folder with its own `REUSE.toml`; specification and schema content is unchanged from the legacy pull request except for recorded packaging corrections.
 - **What do I need to change?**
-  1. answer KHR_animation_pointer question
-  2. declare dependencies
-  3. defect report: empty insert schema file
-  4. confirm package split
-  5. align MPEG_lights_punctual with Amd 1 after publication
-  6. confirm copyright year
-- **How do I test my changes?**
+    1. answer KHR_animation_pointer question
+    2. declare dependencies
+    3. defect report: empty insert schema file
+    4. confirm package split
+    5. align MPEG_lights_punctual with Amd 1 after publication
+    6. confirm copyright year
+-   **How do I test my changes?**
 
-  ```
-  python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_lights_texture_based MPEG_lights_punctual --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2576/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2576/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
-  ```
+        python -I tools/mpeg_ext_validate.py --repo <glTF-Community checkout> --only MPEG_lights_texture_based MPEG_lights_punctual --gltf-repo <KhronosGroup/glTF clone> --gltf-commit 5fee79829eb718a9a62c5913de82ef0b02f81f05 --source-manifest migration/packages/fix-2576/source-manifest.json --source-repo <KhronosGroup/glTF clone> --changes migration/packages/fix-2576/changes.yaml --registry registry/extensions.yaml --expected-license LicenseRef-ISO-IEC-23090-14 --expected-copyright ISO/IEC --base 8f5d0ff --run-precommit --run-reuse --out <report>
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Normative decision: KHR_animation_pointer question; empty ISO insert schema file (defect report)
-  - Licensing / copyright metadata: Copyright year and licence identifier to be confirmed (metadata only)
-  - Publication restriction: MPEG_lights_punctual alignment with Amd 1 depends on its publication or WG 3 authorisation
+    - Normative decision: KHR_animation_pointer question; empty ISO insert schema file (defect report)
+    - Licensing / copyright metadata: Copyright year and licence identifier to be confirmed (metadata only)
+    - Publication restriction: MPEG_lights_punctual alignment with Amd 1 depends on its publication or WG 3 authorisation
 - **Next action:** Coordinator answers the KHR_animation_pointer question, drafts the dependency declarations and raises the defect report.
 
 <a id="node-mapping"></a>
@@ -302,21 +293,20 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** WG 3 (extension coordinator not yet assigned).
 - **What has already been prepared?** Nothing yet.
 - **What do I need to change?**
-  1. assign coordinator
-  2. licensing decisions for Amd 1 material
-  3. package after Amd 1 publication
-- **How do I test my changes?**
+    1. assign coordinator
+    2. licensing decisions for Amd 1 material
+    3. package after Amd 1 publication
+-   **How do I test my changes?**
 
-  ```
-  not applicable until a package is staged (tools/mpeg_ext_validate.py)
-  ```
+        not applicable until a package is staged (tools/mpeg_ext_validate.py)
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Licensing / copyright metadata: Licence identifier, copyright year and redistribution terms for Amd 1 material to be decided
-  - Publication restriction: Not submitted before Amd 1 is published; details held in the MPEG document system pending publication
+    - Licensing / copyright metadata: Licence identifier, copyright year and redistribution terms for Amd 1 material to be decided
+    - Publication restriction: Not submitted before Amd 1 is published; details held in the MPEG document system pending publication
 - **Next action:** Assign a coordinator; prepare the package after publication of Amendment 1.
 
 <a id="audio-spatial-ed2"></a>
@@ -328,20 +318,19 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** WG 3 (extension coordinator not yet assigned).
 - **What has already been prepared?** Nothing yet.
 - **What do I need to change?**
-  1. assign coordinator
-  2. provide 2nd-edition schema and README
-  3. stage single-extension update after PR 14
-- **How do I test my changes?**
+    1. assign coordinator
+    2. provide 2nd-edition schema and README
+    3. stage single-extension update after PR 14
+-   **How do I test my changes?**
 
-  ```
-  not applicable until a package is staged (tools/mpeg_ext_validate.py)
-  ```
+        not applicable until a package is staged (tools/mpeg_ext_validate.py)
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Licensing / copyright metadata: Copyright and licence status pending decision (register)
+    - Licensing / copyright metadata: Copyright and licence status pending decision (register)
 - **Next action:** Assign a coordinator; provide the 2nd-edition schema and README; stage the update after the Edition 1 migration.
 
 <a id="media-ed2"></a>
@@ -353,20 +342,19 @@ This page is for the coordinator of an MPEG glTF extension, or of a group of ext
 - **What am I responsible for?** WG 3 (extension coordinator not yet assigned).
 - **What has already been prepared?** Nothing yet.
 - **What do I need to change?**
-  1. assign coordinator
-  2. stage 2nd-edition package after PR 14
-  3. confirm copyright year
-- **How do I test my changes?**
+    1. assign coordinator
+    2. stage 2nd-edition package after PR 14
+    3. confirm copyright year
+-   **How do I test my changes?**
 
-  ```
-  not applicable until a package is staged (tools/mpeg_ext_validate.py)
-  ```
+        not applicable until a package is staged (tools/mpeg_ext_validate.py)
 
-  Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
-- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:<identifier>); coordinator review recorded on that issue.
+    Expected result: 0 FAIL and 0 BLOCKED; NOT RUN only for external links (offline run) and runtime conformance, which this tool does not establish.
+
+- **How do I request review?** Issue form extension-migration in MPEGGroup/Scene-Description (labels form:extension-migration, type:khronos, gate:submission, ext:&lt;identifier>); coordinator review recorded on that issue.
 - **Who submits the package to Khronos?** mpeg-systems after approval.
 - **What blocks submission?**
-  - Licensing / copyright metadata: Copyright and licence status pending decision (register)
+    - Licensing / copyright metadata: Copyright and licence status pending decision (register)
 - **Next action:** Assign a coordinator; stage the 2nd-edition package after the Edition 1 migration.
 
 ## Validator contribution

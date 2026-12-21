@@ -481,7 +481,7 @@ def khronos_summary(kh):
                    f"{sub['review_state'].replace('-', ' ')}; {cell(sub.get('scope'))}."
                    + (f" Checks at {cell(sub.get('checks_at'))}: {checks}." if checks else ""))
         for rv in sub.get("reviews") or []:
-            out.append(f"  - Review comment {rv['date']} ([comment]({rv['url']})), {cell(rv['topic'])} "
+            out.append(f"    - Review comment {rv['date']} ([comment]({rv['url']})), {cell(rv['topic'])} "
                        f"({REVIEW_KIND_LABEL[rv['kind']]}): {cell(rv['comment'])} "
                        f"Status: {REVIEW_LABEL[rv['status']]}." + (f" {cell(rv['response'])}" if rv.get("response") else ""))
     tl = kh["timeline"]

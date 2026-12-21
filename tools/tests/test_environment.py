@@ -286,6 +286,13 @@ class ContributorViews(unittest.TestCase):
         kh["submissions"][0]["reviews"][0]["kind"] = "change-request"
         self.assertIn("(formal change request)", "\n".join(env.khronos_summary(kh)))
 
+    def test_review_comments_are_nested_by_four_spaces(self):
+        # the site renderer (Python-Markdown) nests a list item only when it is indented by 4 spaces
+        nested = [ln for ln in self.files["docs/khronos-status.md"].splitlines() if ln.lstrip().startswith("- Review comment")]
+        self.assertTrue(nested)
+        for ln in nested:
+            self.assertTrue(ln.startswith("    - Review comment"), repr(ln[:40]))
+
     def test_extension_page_labels_review_comments_by_review_state(self):
         e = next(x for x in REG["extensions"] if (x.get("lifecycle") or {}).get("submission", {}).get("requested_changes"))
         page = self.files[f"docs/extensions/{env.view_file(e)}"]

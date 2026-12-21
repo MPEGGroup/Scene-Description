@@ -43,6 +43,14 @@ def cell(s):
     return str(s if s is not None else "—").replace("|", "\\|").replace("\n", " ")
 
 
+def text(s):
+    """Free text from the register for a Markdown line: `<` outside code spans is written as `&lt;`, so that a
+    placeholder such as ext:<identifier> is shown as text and not taken as an HTML tag (by GitHub or the site).
+    A code span is closed by a run of as many backticks as opened it; an unmatched or escaped backtick is text."""
+    return re.sub(r"\\[\\`<]|(`+)(?!`).*?(?<!`)\1(?!`)|`+|<",
+                  lambda m: "&lt;" if m[0] in ("<", "\\<") else m[0], str(s), flags=re.S)
+
+
 def validate(data, reg, root):
     v = jsonschema.Draft202012Validator(_json(root / "registry/schema/contributors.schema.json"))
     errs = [f"registry/contributors.yaml: {'/'.join(map(str, e.path)) or '<root>'}: {e.message}"
@@ -143,18 +151,21 @@ def render(data, today):
                 f"- **Extensions:** {', '.join('`'+x+'`' for x in p['extensions'])} (register "
                 f"{', '.join(str(n) for n in p['register_entries'])}); legacy pull request "
                 f"{legacy_link(p['khronos_legacy_pr'])}; issue {issue_link(p)}.",
-                f"- **Specification baseline:** {p['baseline']}.",
-                f"- **What am I responsible for?** {p['responsible_role']}.",
+                f"- **Specification baseline:** {text(p['baseline'])}.",
+                f"- **What am I responsible for?** {text(p['responsible_role'])}.",
                 f"- **What has already been prepared?** {prepared_text(p, data['gltf_community_base'])}",
                 "- **What do I need to change?**"]
-        out += [f"  {i}. {c}" for i, c in enumerate(p["to_change"], 1)] or ["  Nothing."]
-        out += ["- **How do I test my changes?**", "", "  ```", f"  {p['test_command']}", "  ```", "",
-                f"  Expected result: {p['expected_result']}.",
-                f"- **How do I request review?** {p['review_request']}.",
-                f"- **Who submits the package to Khronos?** {p['submitter']}.",
+        # Nested blocks are indented by 4 spaces: the site renderer (Python-Markdown) nests only those, and it
+        # recognises fenced code only outside lists, so the test command is an indented code block (8 spaces;
+        # the item marker "-   " puts the item content at column 4 for GitHub as well). GitHub renders it alike.
+        out += [f"    {i}. {text(c)}" for i, c in enumerate(p["to_change"], 1)] or ["    Nothing."]
+        out += ["-   **How do I test my changes?**", "", f"        {p['test_command']}", "",
+                f"    Expected result: {text(p['expected_result'])}.", "",
+                f"- **How do I request review?** {text(p['review_request'])}.",
+                f"- **Who submits the package to Khronos?** {text(p['submitter'])}.",
                 "- **What blocks submission?**"]
-        out += [f"  - {BLOCKER_LABEL[b['kind']]}: {b['text']}" for b in p["blockers"]] or ["  - Nothing."]
-        out.append(f"- **Next action:** {p['next_action']}")
+        out += [f"    - {BLOCKER_LABEL[b['kind']]}: {text(b['text'])}" for b in p["blockers"]] or ["    - Nothing."]
+        out.append(f"- **Next action:** {text(p['next_action'])}")
     v = data["validator"]
     t, ci, f = v["tests"], v["ci"], v["open_findings"]
     out += ["", "## Validator contribution", "",
