@@ -89,7 +89,9 @@ class SiteLayout(unittest.TestCase):
                                  ("``c ` <d>`` <e>", "``c ` <d>`` &lt;e>"),
                                  ("a ` <b> c", "a ` &lt;b> c"),
                                  ("`` <b> ` <c>", "`` &lt;b> ` &lt;c>"),
-                                 (r"\`<b>\`", r"\`&lt;b>\`")):
+                                 (r"\`<b>\`", r"\`&lt;b>\`"),
+                                 (r"\``c <d>` <e>", r"\``c <d>` &lt;e>"),
+                                 (r"ext:\<b>", "ext:&lt;b>")):
             with self.subTest(source=source):
                 self.assertEqual(contributors.text(source), expected)
 
