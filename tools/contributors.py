@@ -45,9 +45,10 @@ def cell(s):
 
 def text(s):
     """Free text from the register for a Markdown line: `<` outside code spans is written as `&lt;`, so that a
-    placeholder such as ext:<identifier> is shown as text and not taken as an HTML tag (by GitHub or the site)."""
-    parts = re.split(r"(`[^`]*`)", str(s))
-    return "".join(x if x.startswith("`") else x.replace("<", "&lt;") for x in parts)
+    placeholder such as ext:<identifier> is shown as text and not taken as an HTML tag (by GitHub or the site).
+    A code span is closed by a run of as many backticks as opened it; an unmatched or escaped backtick is text."""
+    return re.sub(r"\\[\\`]|(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|<",
+                  lambda m: "&lt;" if m[0] == "<" else m[0], str(s), flags=re.S)
 
 
 def validate(data, reg, root):

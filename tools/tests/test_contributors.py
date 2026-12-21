@@ -82,7 +82,16 @@ class SiteLayout(unittest.TestCase):
         prose = re.sub(r"<!--.*?-->|<a id=\"[\w-]+\"></a>", "", prose, flags=re.S)
         self.assertNotRegex(prose, r"<[A-Za-z]")
         self.assertIn("ext:&lt;identifier>", self.page)
-        self.assertEqual(contributors.text("a <b> `c <d>`"), "a &lt;b> `c <d>`")
+
+    def test_only_complete_code_spans_keep_the_less_than_sign(self):
+        for source, expected in (("a <b> `c <d>` <e>", "a &lt;b> `c <d>` &lt;e>"),
+                                 ("``c <d>`` <e>", "``c <d>`` &lt;e>"),
+                                 ("``c ` <d>`` <e>", "``c ` <d>`` &lt;e>"),
+                                 ("a ` <b> c", "a ` &lt;b> c"),
+                                 ("`` <b> ` <c>", "`` &lt;b> ` &lt;c>"),
+                                 (r"\`<b>\`", r"\`&lt;b>\`")):
+            with self.subTest(source=source):
+                self.assertEqual(contributors.text(source), expected)
 
     def test_site_renderer_keeps_lists_and_code_blocks(self):
         try:
